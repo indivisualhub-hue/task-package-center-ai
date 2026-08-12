@@ -1,0 +1,10 @@
+# 任务中心 V3 · AI 项目驾驶舱
+
+> AI-readable source index for the Task Center V3 interactive prototype. All task data is simulated and must not be treated as confirmed NocoBase capability.
+
+- Complete Markdown source: https://indivisualhub-hue.github.io/task-package-center-ai/ai-source.md
+- Structured JSON source: https://indivisualhub-hue.github.io/task-package-center-ai/ai-source.json
+- Canonical human + AI URL: https://indivisualhub-hue.github.io/task-package-center-ai/
+- Canonical task-detail example: https://indivisualhub-hue.github.io/task-package-center-ai/#/task/task-031
+
+The Markdown file includes all visible copy, page hierarchy, design sizes, colors, layouts, field definitions, simulated tasks, historical execution packages, React markup and CSS.

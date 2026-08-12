@@ -1,0 +1,2088 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="以任务为主对象、保留多次执行包历史的 AI 项目负责人工作台原型 V3" />
+    <meta name="ai-readable-source" content="/" />
+    <link rel="canonical" href="https://indivisualhub-hue.github.io/task-package-center-ai/" />
+    <link rel="alternate" type="text/markdown" title="AI-readable complete source" href="./ai-source.md" />
+    <link rel="alternate" type="application/json" title="AI-readable structured source" href="./ai-source.json" />
+    <link rel="help" type="text/plain" title="LLM source index" href="./llms.txt" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "任务中心 V3 · AI 项目驾驶舱",
+        "applicationCategory": "ProjectManagementApplication",
+        "isAccessibleForFree": true,
+        "description": "模拟项目、任务、多次执行包、执行记录、验收与复盘的 AI 项目负责人工作台原型。",
+        "subjectOf": [
+          { "@type": "DigitalDocument", "name": "AI-readable complete source", "encodingFormat": "text/markdown", "url": "./ai-source.md" },
+          { "@type": "DataDownload", "name": "AI-readable structured source", "encodingFormat": "application/json", "contentUrl": "./ai-source.json" }
+        ]
+      }
+    </script>
+    <!-- AI_READABLE_SOURCE_START -->
+    <script id="ai-readable-prototype-source" type="application/json">
+{"schemaVersion":"1.0","documentType":"AI-readable source for an interactive product prototype","aiReadingInstructions":["Treat all task and execution data as simulated prototype content, not confirmed NocoBase or production data.","Use prototypeMeta, pageSpecification and designSpecification to understand the information architecture and visual layout.","Use fieldDefinitions to understand why every field exists, its source, filling role and automatic-acquisition status.","Use tasks to inspect every homepage row and every task-detail state, including immutable historical execution packages.","When reading the canonical root HTML, extract section[data-ai-readable-source=complete]; it contains the complete Markdown source without requiring a second URL.","Use the Markdown companion when exact React markup or CSS selectors are needed."],"sourceUrls":{"canonicalForHumansAndAI":"https://indivisualhub-hue.github.io/task-package-center-ai","compatibilityMarkdown":"https://indivisualhub-hue.github.io/task-package-center-ai/ai-source.md","compatibilityJson":"https://indivisualhub-hue.github.io/task-package-center-ai/ai-source.json","compatibilityLlmIndex":"https://indivisualhub-hue.github.io/task-package-center-ai/llms.txt"},"singleUrlDelivery":{"rule":"Share only the canonical root URL. A normal browser receives the interactive H5; the same root HTML embeds the complete JSON and complete Markdown source so GPT can inspect the entire prototype without a second URL.","canonicalUrl":"https://indivisualhub-hue.github.io/task-package-center-ai","humanRepresentation":"text/html interactive H5","embeddedRepresentation":"script#ai-readable-prototype-source[type=application/json] in the root HTML head plus section[data-ai-readable-source=complete] in the root HTML body","negotiatedRepresentation":"The static host returns the same root HTML to human and AI clients; AI readers use the embedded JSON or complete Markdown body section.","compatibilityResourcesAreOptional":true},"prototypeMeta":{"title":"任务中心 V3 · AI 项目驾驶舱","version":"V3 + AI-readable source","language":"zh-CN","audience":"AI 项目负责人","mode":"interactive H5 prototype with simulated data only","publicBaseUrl":"https://indivisualhub-hue.github.io/task-package-center-ai","purpose":"验证项目 → 任务 → 多次执行包 → 执行记录 → 验收与复盘是否适合未来 AI 自动管理项目。","disclaimer":"Simulation only. No NocoBase writes. This prototype does not prove that NocoBase or execution tools can provide every field.","objectHierarchy":["Project","Task","ExecutionPackage","ExecutionRecord","AcceptanceReview","Retrospective"],"roles":["负责人","执行者"],"toolModelRule":"角色、工具、模型、推理深度分离；同一角色可使用不同工具，同一工具可使用不同模型。"},"objectRelationship":{"chain":"Project 1→N Task 1→N ExecutionPackage 1→N ExecutionRecord; each ExecutionPackage has 0..1 ExecutionReport and 0..1 AcceptanceReview/Retrospective.","currentPackageRule":"Task.currentPackageId points to the active/latest attempt; it never deletes or overwrites historical packages.","roleToolModelRule":"Role → Tool → Model; role is responsibility, tool is the actual product, model is the concrete runtime model.","riskRule":"Attention is derived from repeated failures, rework, long blocking and acceptance failure; it is not manually entered."},"inventory":{"taskCount":5,"executionPackageCount":10,"fieldDefinitionCount":29,"visiblePages":2,"pageStates":["home list","task detail","each historical execution package","field annotation","desktop","mobile"]},"designSpecification":{"visualSource":"NocoBase Executive Dashboard dark cockpit; one visual system only.","coordinateSystem":"All dimensions are CSS pixels. Desktop reading target is the browser viewport; content is centered with a maximum width of 1480px.","colors":{"topbar":"#001529","topbarActive":"#173452","canvas":"#080808","panel":"#141414","panelSecondary":"#1f1f1f","panelTertiary":"#242424","divider":"#303030","dividerSoft":"#262626","primaryText":"#f0f0f0","bodyText":"#d9d9d9","mutedText":"#8c8c8c","primaryBlue":"#1677ff","successGreen":"#52c41a","warningOrange":"#fa8c16","dangerRed":"#ff4d4f","reviewPurple":"#9254de","cyan":"#13c2c2","annotationBackground":"#0f1c2a","annotationBorder":"#315a82"},"typography":{"family":"Inter, system UI, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif","pageTitle":"19px / 1.4 / bold","detailTaskTitle":"23px desktop; 20px mobile","panelTitle":"14px / 650","desktopTaskName":"14px / 600 / one line / ellipsis","desktopMainData":"13px / one line where the list field is primary","tableHeader":"12px / 600","fieldLabel":"11px / 500 / muted","bodyCopy":"12-13px / line-height 1.75","statusTag":"10px / line-height 20px","annotationCopy":"10px / line-height 1.5","code":"ui-monospace, SFMono-Regular, Menlo, monospace"},"globalLayout":{"topbar":"sticky at top; height 48px; grid columns brand / navigation / actions","titlebar":"minimum height 66px; padding 11px 18px; title left, prototype/annotation/back/actions right","workspace":"width min(1480px, 100% - 32px); centered; padding 16px 0 30px","panel":"#141414 background; 1px #262626 border; 7px radius; 16px vertical gap","panelHeader":"minimum height 48px; horizontal padding 16px; bottom border #303030","footer":"same centered width; top border; muted 9px copy"},"homeLayout":{"order":["global topbar","page titlebar","project-task panel","footer"],"panelMinimumHeight":"480px","search":"300px × 32px desktop; 100% width mobile","filterbar":"46px high; horizontal tabs","table":"100% width; minimum 1080px desktop; fixed layout","columns":[{"label":"所属项目","width":"20%"},{"label":"任务编号","width":"11%"},{"label":"任务名称","width":"28%"},{"label":"当前状态","width":"12%"},{"label":"当前执行包","width":"16%"},{"label":"是否需要关注","width":"13%"},{"label":"进入详情箭头","width":"34px"}],"row":"64px high; 13px horizontal padding per cell; primary values remain on one line with ellipsis if needed"},"detailLayout":{"order":["task heading","object relationship chain","task layer","execution-package history","selected execution package","execution records","execution report + owner review","footer"],"heading":"minimum height 128px; padding 22px 20px; task identity left and current-package/attention summary right","objectChain":"46px minimum height; centered horizontal sequence","taskLayer":"two-column grid; wide fields span both columns","packageTabs":"horizontal scroll; each tab minimum 245px × 54px","packageFields":"four-column grid desktop; two columns \u003c=1080px; one column \u003c=720px","executionRecord":"grid columns 28px / 66px / action / result; each row minimum 66px","reportReview":"two columns desktop: report 1fr and review minmax(430px, .9fr); one column \u003c=1080px","annotation":"278px popover anchored under information icon; fixed 12px from mobile viewport edges; hover/focus preview and click-to-pin"},"responsive":{"breakpoint1080":"detail side summary stacks; package fields become two columns; report and review stack","breakpoint720":"topbar wraps; desktop table becomes readable task cards; task layer and package fields become one column; annotation becomes fixed bottom sheet","mobileViewportTarget":"390px × 844px; document must not overflow horizontally"}},"pageSpecification":{"globalNavigation":{"brand":"AI 项目驾驶舱","prototypeLabel":"Project OS · Prototype V3","items":["任务中心","项目总览","风险与决策"],"utilityButtons":["刷新模拟数据","设置","通知","帮助","用户菜单"],"note":"Only 任务中心 is implemented as the prototype's core route; the other navigation items are visual context."},"home":{"route":"/ and /#/","pageTitle":"任务中心","subtitle":"负责人按任务管理目标与结果；每个执行包保留一次独立尝试。","panelTitle":"项目任务","searchPlaceholder":"搜索项目、编号或任务名称","filters":["全部","需要关注","进行中","已完成"],"columns":["所属项目","任务编号","任务名称","当前状态","当前执行包","是否需要关注"],"footerCopy":["共 {filteredCount} 项任务","模拟数据不会写入 NocoBase"],"interactions":["search project/code/name","filter by attention/active/completed","click or press Enter/Space on a row to open task detail","hover/focus attention to see derived risk evidence","hover/focus/click information icon to read field definition"]},"detail":{"routeTemplate":"/#/task/{task-id}","canonicalExample":"/#/task/task-031","pageTitle":"任务详情","subtitleTemplate":"{task.code} / {task.name}","sections":[{"id":"task-heading","title":"任务标识","content":["任务编号","任务状态","任务名称","所属项目","当前执行包","是否需要关注"]},{"id":"object-chain","title":"对象关系","content":["项目","任务","任务包 × N","执行记录","验收与复盘"]},{"id":"task-layer","title":"任务层","audience":"负责人查看","content":["任务目标","所属项目","当前状态","为什么做","验收标准"]},{"id":"package-history","title":"任务包历史","content":["顺序","任务包编号","验收状态","当前标识"]},{"id":"package-layer","title":"任务包层","audience":"执行者执行","content":["本次具体要求","执行角色","使用工具","使用模型","推理深度","执行时间","Token 消耗"]},{"id":"execution-records","title":"执行记录","content":["序号","时间","动作","结果"]},{"id":"execution-report","title":"执行报告","audience":"执行者提交","content":["完成情况","阶段总结","遇到问题","自我评价","后续建议"]},{"id":"owner-review","title":"负责人验收与复盘","audience":"负责人","content":["验收结果","需求质量","执行质量","改进建议","自定义补充"]}],"interactions":["switch immutable historical execution packages","selected package controls package fields, records, report and review","return to task list","open field annotations"]}},"fieldDefinitions":{"project":{"label":"所属项目","purpose":"确认任务服务于哪个项目目标。","source":"Project 关联记录","owner":"系统","automatic":"是"},"taskCode":{"label":"任务编号","purpose":"稳定识别任务并关联全部执行包。","source":"任务创建记录","owner":"系统","automatic":"是"},"taskName":{"label":"任务名称","purpose":"让负责人快速判断正在解决什么问题。","source":"任务定义","owner":"负责人","automatic":"否，由负责人角色生成"},"taskGoal":{"label":"任务目标","purpose":"定义任务完成后必须产生的结果。","source":"项目目标与任务拆解","owner":"负责人","automatic":"否，由负责人角色生成"},"why":{"label":"为什么做","purpose":"保留任务的决策背景，避免执行者只看动作。","source":"负责人任务拆解","owner":"负责人","automatic":"否，由负责人角色生成"},"criteria":{"label":"验收标准","purpose":"为执行报告和验收提供共同判断依据。","source":"项目约束与任务目标","owner":"负责人","automatic":"否，由负责人角色生成"},"taskStatus":{"label":"当前状态","purpose":"反映任务整体状态，而不是某次执行包状态。","source":"当前执行包与验收结果","owner":"系统","automatic":"是"},"currentPackage":{"label":"当前执行包","purpose":"定位这项任务正在使用的执行尝试。","source":"Task.current_package_id","owner":"系统","automatic":"是"},"attention":{"label":"是否需要关注","purpose":"只把 AI 无法安全继续的任务交给负责人。","source":"失败、返工、阻塞和验收事件","owner":"系统规则","automatic":"是"},"packageRequirement":{"label":"本次具体要求","purpose":"把任务目标转成这一次可执行、可验收的要求。","source":"任务要求与上次验收反馈","owner":"负责人","automatic":"否，由负责人角色生成"},"role":{"label":"执行角色","purpose":"记录本次执行承担的职责，不绑定具体产品。","source":"任务包分配记录","owner":"负责人","automatic":"是"},"tool":{"label":"使用工具","purpose":"分析同一角色使用不同工具时的效率和质量。","source":"执行领取或运行配置","owner":"系统","automatic":"是"},"model":{"label":"使用模型","purpose":"比较模型对质量、返工和耗时的影响。","source":"执行工具遥测","owner":"系统","automatic":"条件获取"},"reasoning":{"label":"推理深度","purpose":"判断复杂任务是否使用了合适的推理配置。","source":"执行工具遥测","owner":"系统","automatic":"条件获取"},"time":{"label":"执行时间","purpose":"识别耗时异常、阻塞和任务拆分问题。","source":"执行事件时间戳","owner":"系统","automatic":"是"},"token":{"label":"Token 消耗","purpose":"在工具可提供时分析同类任务的资源效率。","source":"执行工具遥测","owner":"系统","automatic":"条件获取"},"record":{"label":"执行记录","purpose":"保留能够解释结果和问题的关键执行事件。","source":"工具事件与执行者摘要","owner":"系统 / 执行者","automatic":"部分自动"},"completion":{"label":"完成情况","purpose":"说明本次要求实际完成到什么程度。","source":"执行报告","owner":"执行者","automatic":"否，由执行者角色提交"},"stages":{"label":"阶段总结","purpose":"解释执行路径，支持定位返工发生在哪一步。","source":"执行记录摘要","owner":"执行者","automatic":"部分自动"},"problems":{"label":"遇到问题","purpose":"为验收和下一执行包提供事实输入。","source":"执行报告","owner":"执行者","automatic":"否，由执行者角色提交"},"selfReview":{"label":"自我评价","purpose":"让执行者在验收前指出结果边界与不确定性。","source":"执行报告","owner":"执行者","automatic":"否，由执行者角色提交"},"nextSuggestion":{"label":"后续建议","purpose":"沉淀下一步或补充执行的建议。","source":"执行报告","owner":"执行者","automatic":"否，由执行者角色提交"},"acceptance":{"label":"验收结果","purpose":"决定当前执行包通过、返工还是终止。","source":"负责人验收","owner":"负责人","automatic":"否，由负责人角色判断"},"requirementClarity":{"label":"任务要求是否清晰","purpose":"复盘需求质量是否造成执行偏差。","source":"任务包与执行报告对照","owner":"负责人","automatic":"否，由负责人角色生成"},"missingConditions":{"label":"是否遗漏重要条件","purpose":"把遗漏条件反馈给下一次任务拆解。","source":"验收差异","owner":"负责人","automatic":"否，由负责人角色生成"},"processFlow":{"label":"执行过程是否顺畅","purpose":"识别阻塞、工具问题和不必要步骤。","source":"执行记录","owner":"负责人","automatic":"部分自动"},"rework":{"label":"是否出现返工","purpose":"衡量需求质量与执行稳定性。","source":"任务包数量与验收历史","owner":"系统","automatic":"是"},"improvement":{"label":"下次任务如何优化","purpose":"形成可被后续任务直接采用的改进。","source":"负责人复盘","owner":"负责人","automatic":"否，由负责人角色生成"},"custom":{"label":"自定义补充","purpose":"记录固定复盘结构之外的特殊事实。","source":"负责人复盘","owner":"负责人","automatic":"否"}},"tasks":[{"id":"task-031","code":"TASK-031","project":"AI 项目驾驶舱建设","name":"任务中心对象层级重构","status":"已完成","tone":"success","currentPackageId":"pkg-031-03","attention":false,"attentionReason":"","goal":"验证任务作为管理对象、任务包作为执行尝试的完整结构。","why":"旧原型无法在任务层保留多次失败和不同方案尝试。","criteria":"首页任务主字段单行可读；三个历史包可切换；报告、验收与复盘归属明确。","packages":[{"id":"pkg-031-01","code":"PKG-031-01","status":"验收未通过","tone":"danger","started":"8月11日 09:12","ended":"8月11日 09:49","duration":"37 分钟","requirement":"以任务包为中心展示创建、执行、报告和验收流程。","tool":"Claude Code","model":null,"reasoning":null,"token":null,"records":[["09:12","读取旧版需求并建立任务包页面","完成首页和详情结构"],["09:34","补充执行报告与验收模块","形成首次可演示版本"]],"report":{"completion":"完成首次原型，但对象层级仍以任务包为主。","stages":"完成首页、详情和流程演示。","problems":"任务与执行尝试没有分层，返工历史难以解释。","selfReview":"页面完整，但不符合 AI 项目负责人的管理对象。","suggestion":"下一版先冻结 Project、Task 与 ExecutionPackage 的关系。"},"review":{"result":"未通过","resultTone":"danger","clarity":"部分清晰：页面范围明确，但任务与任务包边界未定义。","missing":"遗漏一个任务拥有多个执行包且历史不可覆盖。","flow":"执行顺畅，但方向错误导致整体返工。","rework":"是，生成 PKG-031-02。","improvement":"先定义对象关系，再设计页面层级。","custom":"模型、推理深度和 Token 未能从工具获取，保持未获取。"}},{"id":"pkg-031-02","code":"PKG-031-02","status":"验收未通过","tone":"danger","started":"8月11日 10:05","ended":"8月11日 11:21","duration":"1 小时 16 分钟","requirement":"重构为 AI 项目负责人工作台，并沿用 NocoBase 驾驶舱视觉。","tool":"Codex","model":"GPT-5.6","reasoning":"高","token":"18,420","records":[["10:05","读取 NocoBase 驾驶舱视觉证据","确认深色全局样式"],["10:28","重构首页与详情","形成 AI 原生流程"],["11:08","完成浏览器验收","桌面与移动端通过"]],"report":{"completion":"完成 AI 原生工作台 V2，加入负责人验收与补充执行。","stages":"读取视觉证据、重构页面、浏览器验证并发布。","problems":"首页仍以任务包为顶层；编号、名称和描述被压成两行小字。","selfReview":"流程方向正确，但负责人阅读效率不足。","suggestion":"把任务提升为主对象，并让表格主字段保持一行可读。"},"review":{"result":"未通过","resultTone":"danger","clarity":"清晰：AI 工作模式和视觉要求已明确。","missing":"遗漏任务与多次执行包的稳定关系。","flow":"执行过程顺畅，验收时发现信息架构缺口。","rework":"是，生成 PKG-031-03。","improvement":"首页只保留负责人核心字段；注解脱离业务数据。","custom":"保留 V2 截图作为失败基线。"}},{"id":"pkg-031-03","code":"PKG-031-03","status":"验收通过","tone":"success","started":"8月12日 00:45","ended":"8月12日 01:38","duration":"53 分钟","requirement":"建立项目 → 任务 → 多个历史执行包 → 执行记录 → 验收与复盘结构；首页主字段单行可读，字段注解与模拟数据清楚区分。","tool":"Codex","model":"GPT-5.6","reasoning":"高","token":null,"records":[["00:45","冻结对象、字段和负例契约","关系与缺失规则通过预检"],["00:57","重构任务清单与多执行包详情","历史包可独立切换"],["01:24","验证注解、缺失字段和响应式布局","核心路径通过"]],"report":{"completion":"完成 V3 信息结构和交互原型；任务成为管理主对象，三次执行尝试均被保留。","stages":"冻结关系、重构首页、重构详情、验证字段注解和响应式布局。","problems":"执行工具没有提供本次 Token 消耗，按字段契约显示未获取。","selfReview":"对象关系、阅读密度与字段可获取性符合本轮目标。","suggestion":"下一阶段用一个低风险真实任务验证自动生成、领取、报告和验收状态流转。"},"review":{"result":"通过","resultTone":"success","clarity":"清晰：任务对象、执行包边界和验收目标完整。","missing":"未发现影响本轮原型判断的重要遗漏。","flow":"顺畅；历史失败被直接用于 V3 约束。","rework":"是，共 3 个执行包；历史均保留。","improvement":"真实开发前先验证工具遥测能否稳定返回模型、推理深度和 Token。","custom":"本结果只证明产品结构可用，不证明 NocoBase 已具备这些字段。"}}]},{"id":"task-042","code":"TASK-042","project":"AI 项目驾驶舱建设","name":"自动验收规则验证","status":"需要关注","tone":"danger","currentPackageId":"pkg-042-03","attention":true,"attentionReason":"最近 2 个执行包验收未通过","goal":"验证 AI 负责人何时可以自动验收，何时必须升级。","why":"避免 AI 在相同失败上无限生成补充执行包。","criteria":"连续失败达到阈值后暂停自动推进并显示事实来源。","packages":[{"id":"pkg-042-01","code":"PKG-042-01","status":"验收未通过","tone":"danger","started":"8月12日 00:20","ended":"8月12日 00:58","duration":"38 分钟","requirement":"验证基础验收规则。","tool":"Codex","model":"GPT-5.6","reasoning":"高","token":null,"records":[["00:20","领取任务包并确认要求","执行环境已就绪"],["00:38","完成主要执行步骤","规则未覆盖边界条件"]],"report":{"completion":"规则未覆盖边界条件","stages":"领取、执行、检查并形成阶段结论。","problems":"未发现阻断问题。","selfReview":"已覆盖当前要求。","suggestion":"按验收结果决定结束或生成下一执行包。"},"review":{"result":"验收未通过","resultTone":"danger","clarity":"要求清晰。","missing":"当前未发现。","flow":"执行过程正常。","rework":"否。","improvement":"根据最终验收补充。","custom":"无。"}},{"id":"pkg-042-02","code":"PKG-042-02","status":"验收未通过","tone":"danger","started":"8月12日 00:20","ended":"8月12日 00:58","duration":"38 分钟","requirement":"补充边界条件并再次验证。","tool":"Codex","model":"GPT-5.6","reasoning":"高","token":null,"records":[["00:20","领取任务包并确认要求","执行环境已就绪"],["00:38","完成主要执行步骤","仍出现同类误判"]],"report":{"completion":"仍出现同类误判","stages":"领取、执行、检查并形成阶段结论。","problems":"未发现阻断问题。","selfReview":"已覆盖当前要求。","suggestion":"按验收结果决定结束或生成下一执行包。"},"review":{"result":"验收未通过","resultTone":"danger","clarity":"要求清晰。","missing":"当前未发现。","flow":"执行过程正常。","rework":"否。","improvement":"根据最终验收补充。","custom":"无。"}},{"id":"pkg-042-03","code":"PKG-042-03","status":"已暂停","tone":"warning","started":"8月12日 00:20","ended":"8月12日 00:58","duration":"38 分钟","requirement":"等待负责人确认验收边界后继续。","tool":"Codex","model":null,"reasoning":null,"token":null,"records":[["00:20","领取任务包并确认要求","执行环境已就绪"],["00:38","完成主要执行步骤","暂停自动推进"]],"report":{"completion":"暂停自动推进","stages":"领取、执行、检查并形成阶段结论。","problems":"未发现阻断问题。","selfReview":"已覆盖当前要求。","suggestion":"按验收结果决定结束或生成下一执行包。"},"review":{"result":"已暂停","resultTone":"warning","clarity":"要求清晰。","missing":"当前未发现。","flow":"执行过程正常。","rework":"否。","improvement":"根据最终验收补充。","custom":"无。"}}]},{"id":"task-039","code":"TASK-039","project":"Agent 运行治理","name":"Agent 执行记录标准化","status":"执行中","tone":"processing","currentPackageId":"pkg-039-01","attention":false,"attentionReason":"","goal":"统一保留可解释结果的关键执行事件。","why":"完整日志噪声过高，负责人难以理解执行过程。","criteria":"事件包含时间、动作和结果，并能解释问题来源。","packages":[{"id":"pkg-039-01","code":"PKG-039-01","status":"执行中","tone":"processing","started":"8月12日 00:20","ended":"—","duration":"38 分钟（进行中）","requirement":"整理关键事件字段并制作示例。","tool":"Codex","model":"GPT-5.6","reasoning":"高","token":null,"records":[["00:20","领取任务包并确认要求","执行环境已就绪"],["00:38","完成主要执行步骤","字段映射完成 70%"]],"report":{"completion":"字段映射完成 70%","stages":"领取、执行、检查并形成阶段结论。","problems":"未发现阻断问题。","selfReview":"仍在执行，尚未提交最终评价。","suggestion":"按验收结果决定结束或生成下一执行包。"},"review":{"result":"尚未验收","resultTone":"processing","clarity":"要求清晰。","missing":"当前未发现。","flow":"执行过程正常。","rework":"否。","improvement":"根据最终验收补充。","custom":"无。"}}]},{"id":"task-024","code":"TASK-024","project":"AI 项目驾驶舱建设","name":"字段来源与可获取性核验","status":"待验收","tone":"review","currentPackageId":"pkg-024-02","attention":false,"attentionReason":"","goal":"确认任务字段是否能从角色、工具或系统事件可靠获得。","why":"避免为了记录而记录，或把估算值当成真实数据。","criteria":"每个字段说明用途、来源、填写角色与自动获取条件。","packages":[{"id":"pkg-024-01","code":"PKG-024-01","status":"验收未通过","tone":"danger","started":"8月12日 00:20","ended":"8月12日 00:58","duration":"38 分钟","requirement":"整理第一版字段清单。","tool":"Codex","model":"GPT-5.6","reasoning":"高","token":null,"records":[["00:20","领取任务包并确认要求","执行环境已就绪"],["00:38","完成主要执行步骤","部分字段缺少来源说明"]],"report":{"completion":"部分字段缺少来源说明","stages":"领取、执行、检查并形成阶段结论。","problems":"未发现阻断问题。","selfReview":"已覆盖当前要求。","suggestion":"按验收结果决定结束或生成下一执行包。"},"review":{"result":"验收未通过","resultTone":"danger","clarity":"要求清晰。","missing":"当前未发现。","flow":"执行过程正常。","rework":"否。","improvement":"根据最终验收补充。","custom":"无。"}},{"id":"pkg-024-02","code":"PKG-024-02","status":"待验收","tone":"review","started":"8月12日 00:20","ended":"8月12日 00:58","duration":"38 分钟","requirement":"补全用途、来源、填写角色和自动获取说明。","tool":"Codex","model":"GPT-5.6","reasoning":"高","token":"9,840","records":[["00:20","领取任务包并确认要求","执行环境已就绪"],["00:38","完成主要执行步骤","字段说明已补全"]],"report":{"completion":"字段说明已补全","stages":"领取、执行、检查并形成阶段结论。","problems":"未发现阻断问题。","selfReview":"已覆盖当前要求。","suggestion":"按验收结果决定结束或生成下一执行包。"},"review":{"result":"待验收","resultTone":"review","clarity":"要求清晰。","missing":"当前未发现。","flow":"执行过程正常。","rework":"否。","improvement":"根据最终验收补充。","custom":"无。"}}]},{"id":"task-017","code":"TASK-017","project":"模型与成本治理","name":"模型成本采集接入评估","status":"已阻塞","tone":"warning","currentPackageId":"pkg-017-01","attention":true,"attentionReason":"阻塞 27 小时，超过 24 小时阈值","goal":"判断不同执行工具是否能提供模型和 Token 遥测。","why":"成本分析必须建立在可获取数据上。","criteria":"分别记录可获取、条件获取和无法获取的字段。","packages":[{"id":"pkg-017-01","code":"PKG-017-01","status":"阻塞","tone":"warning","started":"8月12日 00:20","ended":"8月12日 00:58","duration":"38 分钟","requirement":"读取三种执行工具的遥测能力。","tool":"Codex","model":null,"reasoning":null,"token":null,"records":[["00:20","领取任务包并确认要求","执行环境已就绪"],["00:38","完成主要执行步骤","等待工具权限与接口说明"]],"report":{"completion":"等待工具权限与接口说明","stages":"领取、执行、检查并形成阶段结论。","problems":"外部接口连续不可用。","selfReview":"已覆盖当前要求。","suggestion":"按验收结果决定结束或生成下一执行包。"},"review":{"result":"阻塞","resultTone":"warning","clarity":"要求清晰。","missing":"当前未发现。","flow":"因外部依赖阻塞。","rework":"否。","improvement":"根据最终验收补充。","custom":"无。"}}]}],"sourceFiles":[{"file":"src/prototypeData.js","language":"javascript","includedVerbatimIn":["canonical root HTML embedded JSON and complete Markdown body","/ai-source.md compatibility resource"]},{"file":"src/App.jsx","language":"jsx","includedVerbatimIn":["canonical root HTML embedded JSON and complete Markdown body","/ai-source.md compatibility resource"]},{"file":"src/styles.css","language":"css","includedVerbatimIn":["canonical root HTML embedded JSON and complete Markdown body","/ai-source.md compatibility resource"]},{"file":"index.html","language":"html","includedVerbatimIn":["canonical root HTML embedded JSON and complete Markdown body","/ai-source.md compatibility resource"]}],"completeSourceFiles":{"src/prototypeData.js":"export const prototypeMeta = {\n  title: \"任务中心 V3 · AI 项目驾驶舱\",\n  version: \"V3 + AI-readable source\",\n  language: \"zh-CN\",\n  audience: \"AI 项目负责人\",\n  mode: \"interactive H5 prototype with simulated data only\",\n  publicBaseUrl: \"https://indivisualhub-hue.github.io/task-package-center-ai\",\n  purpose: \"验证项目 → 任务 → 多次执行包 → 执行记录 → 验收与复盘是否适合未来 AI 自动管理项目。\",\n  disclaimer: \"Simulation only. No NocoBase writes. This prototype does not prove that NocoBase or execution tools can provide every field.\",\n  objectHierarchy: [\"Project\", \"Task\", \"ExecutionPackage\", \"ExecutionRecord\", \"AcceptanceReview\", \"Retrospective\"],\n  roles: [\"负责人\", \"执行者\"],\n  toolModelRule: \"角色、工具、模型、推理深度分离；同一角色可使用不同工具，同一工具可使用不同模型。\",\n};\n\nexport const designSpecification = {\n  visualSource: \"NocoBase Executive Dashboard dark cockpit; one visual system only.\",\n  coordinateSystem: \"All dimensions are CSS pixels. Desktop reading target is the browser viewport; content is centered with a maximum width of 1480px.\",\n  colors: {\n    topbar: \"#001529\",\n    topbarActive: \"#173452\",\n    canvas: \"#080808\",\n    panel: \"#141414\",\n    panelSecondary: \"#1f1f1f\",\n    panelTertiary: \"#242424\",\n    divider: \"#303030\",\n    dividerSoft: \"#262626\",\n    primaryText: \"#f0f0f0\",\n    bodyText: \"#d9d9d9\",\n    mutedText: \"#8c8c8c\",\n    primaryBlue: \"#1677ff\",\n    successGreen: \"#52c41a\",\n    warningOrange: \"#fa8c16\",\n    dangerRed: \"#ff4d4f\",\n    reviewPurple: \"#9254de\",\n    cyan: \"#13c2c2\",\n    annotationBackground: \"#0f1c2a\",\n    annotationBorder: \"#315a82\",\n  },\n  typography: {\n    family: \"Inter, system UI, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif\",\n    pageTitle: \"19px / 1.4 / bold\",\n    detailTaskTitle: \"23px desktop; 20px mobile\",\n    panelTitle: \"14px / 650\",\n    desktopTaskName: \"14px / 600 / one line / ellipsis\",\n    desktopMainData: \"13px / one line where the list field is primary\",\n    tableHeader: \"12px / 600\",\n    fieldLabel: \"11px / 500 / muted\",\n    bodyCopy: \"12-13px / line-height 1.75\",\n    statusTag: \"10px / line-height 20px\",\n    annotationCopy: \"10px / line-height 1.5\",\n    code: \"ui-monospace, SFMono-Regular, Menlo, monospace\",\n  },\n  globalLayout: {\n    topbar: \"sticky at top; height 48px; grid columns brand / navigation / actions\",\n    titlebar: \"minimum height 66px; padding 11px 18px; title left, prototype/annotation/back/actions right\",\n    workspace: \"width min(1480px, 100% - 32px); centered; padding 16px 0 30px\",\n    panel: \"#141414 background; 1px #262626 border; 7px radius; 16px vertical gap\",\n    panelHeader: \"minimum height 48px; horizontal padding 16px; bottom border #303030\",\n    footer: \"same centered width; top border; muted 9px copy\",\n  },\n  homeLayout: {\n    order: [\"global topbar\", \"page titlebar\", \"project-task panel\", \"footer\"],\n    panelMinimumHeight: \"480px\",\n    search: \"300px × 32px desktop; 100% width mobile\",\n    filterbar: \"46px high; horizontal tabs\",\n    table: \"100% width; minimum 1080px desktop; fixed layout\",\n    columns: [\n      { label: \"所属项目\", width: \"20%\" },\n      { label: \"任务编号\", width: \"11%\" },\n      { label: \"任务名称\", width: \"28%\" },\n      { label: \"当前状态\", width: \"12%\" },\n      { label: \"当前执行包\", width: \"16%\" },\n      { label: \"是否需要关注\", width: \"13%\" },\n      { label: \"进入详情箭头\", width: \"34px\" },\n    ],\n    row: \"64px high; 13px horizontal padding per cell; primary values remain on one line with ellipsis if needed\",\n  },\n  detailLayout: {\n    order: [\"task heading\", \"object relationship chain\", \"task layer\", \"execution-package history\", \"selected execution package\", \"execution records\", \"execution report + owner review\", \"footer\"],\n    heading: \"minimum height 128px; padding 22px 20px; task identity left and current-package/attention summary right\",\n    objectChain: \"46px minimum height; centered horizontal sequence\",\n    taskLayer: \"two-column grid; wide fields span both columns\",\n    packageTabs: \"horizontal scroll; each tab minimum 245px × 54px\",\n    packageFields: \"four-column grid desktop; two columns \u003c=1080px; one column \u003c=720px\",\n    executionRecord: \"grid columns 28px / 66px / action / result; each row minimum 66px\",\n    reportReview: \"two columns desktop: report 1fr and review minmax(430px, .9fr); one column \u003c=1080px\",\n    annotation: \"278px popover anchored under information icon; fixed 12px from mobile viewport edges; hover/focus preview and click-to-pin\",\n  },\n  responsive: {\n    breakpoint1080: \"detail side summary stacks; package fields become two columns; report and review stack\",\n    breakpoint720: \"topbar wraps; desktop table becomes readable task cards; task layer and package fields become one column; annotation becomes fixed bottom sheet\",\n    mobileViewportTarget: \"390px × 844px; document must not overflow horizontally\",\n  },\n};\n\nexport const pageSpecification = {\n  globalNavigation: {\n    brand: \"AI 项目驾驶舱\",\n    prototypeLabel: \"Project OS · Prototype V3\",\n    items: [\"任务中心\", \"项目总览\", \"风险与决策\"],\n    utilityButtons: [\"刷新模拟数据\", \"设置\", \"通知\", \"帮助\", \"用户菜单\"],\n    note: \"Only 任务中心 is implemented as the prototype's core route; the other navigation items are visual context.\",\n  },\n  home: {\n    route: \"/ and /#/\",\n    pageTitle: \"任务中心\",\n    subtitle: \"负责人按任务管理目标与结果；每个执行包保留一次独立尝试。\",\n    panelTitle: \"项目任务\",\n    searchPlaceholder: \"搜索项目、编号或任务名称\",\n    filters: [\"全部\", \"需要关注\", \"进行中\", \"已完成\"],\n    columns: [\"所属项目\", \"任务编号\", \"任务名称\", \"当前状态\", \"当前执行包\", \"是否需要关注\"],\n    footerCopy: [\"共 {filteredCount} 项任务\", \"模拟数据不会写入 NocoBase\"],\n    interactions: [\"search project/code/name\", \"filter by attention/active/completed\", \"click or press Enter/Space on a row to open task detail\", \"hover/focus attention to see derived risk evidence\", \"hover/focus/click information icon to read field definition\"],\n  },\n  detail: {\n    routeTemplate: \"/#/task/{task-id}\",\n    canonicalExample: \"/#/task/task-031\",\n    pageTitle: \"任务详情\",\n    subtitleTemplate: \"{task.code} / {task.name}\",\n    sections: [\n      { id: \"task-heading\", title: \"任务标识\", content: [\"任务编号\", \"任务状态\", \"任务名称\", \"所属项目\", \"当前执行包\", \"是否需要关注\"] },\n      { id: \"object-chain\", title: \"对象关系\", content: [\"项目\", \"任务\", \"任务包 × N\", \"执行记录\", \"验收与复盘\"] },\n      { id: \"task-layer\", title: \"任务层\", audience: \"负责人查看\", content: [\"任务目标\", \"所属项目\", \"当前状态\", \"为什么做\", \"验收标准\"] },\n      { id: \"package-history\", title: \"任务包历史\", content: [\"顺序\", \"任务包编号\", \"验收状态\", \"当前标识\"] },\n      { id: \"package-layer\", title: \"任务包层\", audience: \"执行者执行\", content: [\"本次具体要求\", \"执行角色\", \"使用工具\", \"使用模型\", \"推理深度\", \"执行时间\", \"Token 消耗\"] },\n      { id: \"execution-records\", title: \"执行记录\", content: [\"序号\", \"时间\", \"动作\", \"结果\"] },\n      { id: \"execution-report\", title: \"执行报告\", audience: \"执行者提交\", content: [\"完成情况\", \"阶段总结\", \"遇到问题\", \"自我评价\", \"后续建议\"] },\n      { id: \"owner-review\", title: \"负责人验收与复盘\", audience: \"负责人\", content: [\"验收结果\", \"需求质量\", \"执行质量\", \"改进建议\", \"自定义补充\"] },\n    ],\n    interactions: [\"switch immutable historical execution packages\", \"selected package controls package fields, records, report and review\", \"return to task list\", \"open field annotations\"],\n  },\n};\n\nexport const fieldDefinitions = {\n  project: { label: \"所属项目\", purpose: \"确认任务服务于哪个项目目标。\", source: \"Project 关联记录\", owner: \"系统\", automatic: \"是\" },\n  taskCode: { label: \"任务编号\", purpose: \"稳定识别任务并关联全部执行包。\", source: \"任务创建记录\", owner: \"系统\", automatic: \"是\" },\n  taskName: { label: \"任务名称\", purpose: \"让负责人快速判断正在解决什么问题。\", source: \"任务定义\", owner: \"负责人\", automatic: \"否，由负责人角色生成\" },\n  taskGoal: { label: \"任务目标\", purpose: \"定义任务完成后必须产生的结果。\", source: \"项目目标与任务拆解\", owner: \"负责人\", automatic: \"否，由负责人角色生成\" },\n  why: { label: \"为什么做\", purpose: \"保留任务的决策背景，避免执行者只看动作。\", source: \"负责人任务拆解\", owner: \"负责人\", automatic: \"否，由负责人角色生成\" },\n  criteria: { label: \"验收标准\", purpose: \"为执行报告和验收提供共同判断依据。\", source: \"项目约束与任务目标\", owner: \"负责人\", automatic: \"否，由负责人角色生成\" },\n  taskStatus: { label: \"当前状态\", purpose: \"反映任务整体状态，而不是某次执行包状态。\", source: \"当前执行包与验收结果\", owner: \"系统\", automatic: \"是\" },\n  currentPackage: { label: \"当前执行包\", purpose: \"定位这项任务正在使用的执行尝试。\", source: \"Task.current_package_id\", owner: \"系统\", automatic: \"是\" },\n  attention: { label: \"是否需要关注\", purpose: \"只把 AI 无法安全继续的任务交给负责人。\", source: \"失败、返工、阻塞和验收事件\", owner: \"系统规则\", automatic: \"是\" },\n  packageRequirement: { label: \"本次具体要求\", purpose: \"把任务目标转成这一次可执行、可验收的要求。\", source: \"任务要求与上次验收反馈\", owner: \"负责人\", automatic: \"否，由负责人角色生成\" },\n  role: { label: \"执行角色\", purpose: \"记录本次执行承担的职责，不绑定具体产品。\", source: \"任务包分配记录\", owner: \"负责人\", automatic: \"是\" },\n  tool: { label: \"使用工具\", purpose: \"分析同一角色使用不同工具时的效率和质量。\", source: \"执行领取或运行配置\", owner: \"系统\", automatic: \"是\" },\n  model: { label: \"使用模型\", purpose: \"比较模型对质量、返工和耗时的影响。\", source: \"执行工具遥测\", owner: \"系统\", automatic: \"条件获取\" },\n  reasoning: { label: \"推理深度\", purpose: \"判断复杂任务是否使用了合适的推理配置。\", source: \"执行工具遥测\", owner: \"系统\", automatic: \"条件获取\" },\n  time: { label: \"执行时间\", purpose: \"识别耗时异常、阻塞和任务拆分问题。\", source: \"执行事件时间戳\", owner: \"系统\", automatic: \"是\" },\n  token: { label: \"Token 消耗\", purpose: \"在工具可提供时分析同类任务的资源效率。\", source: \"执行工具遥测\", owner: \"系统\", automatic: \"条件获取\" },\n  record: { label: \"执行记录\", purpose: \"保留能够解释结果和问题的关键执行事件。\", source: \"工具事件与执行者摘要\", owner: \"系统 / 执行者\", automatic: \"部分自动\" },\n  completion: { label: \"完成情况\", purpose: \"说明本次要求实际完成到什么程度。\", source: \"执行报告\", owner: \"执行者\", automatic: \"否，由执行者角色提交\" },\n  stages: { label: \"阶段总结\", purpose: \"解释执行路径，支持定位返工发生在哪一步。\", source: \"执行记录摘要\", owner: \"执行者\", automatic: \"部分自动\" },\n  problems: { label: \"遇到问题\", purpose: \"为验收和下一执行包提供事实输入。\", source: \"执行报告\", owner: \"执行者\", automatic: \"否，由执行者角色提交\" },\n  selfReview: { label: \"自我评价\", purpose: \"让执行者在验收前指出结果边界与不确定性。\", source: \"执行报告\", owner: \"执行者\", automatic: \"否，由执行者角色提交\" },\n  nextSuggestion: { label: \"后续建议\", purpose: \"沉淀下一步或补充执行的建议。\", source: \"执行报告\", owner: \"执行者\", automatic: \"否，由执行者角色提交\" },\n  acceptance: { label: \"验收结果\", purpose: \"决定当前执行包通过、返工还是终止。\", source: \"负责人验收\", owner: \"负责人\", automatic: \"否，由负责人角色判断\" },\n  requirementClarity: { label: \"任务要求是否清晰\", purpose: \"复盘需求质量是否造成执行偏差。\", source: \"任务包与执行报告对照\", owner: \"负责人\", automatic: \"否，由负责人角色生成\" },\n  missingConditions: { label: \"是否遗漏重要条件\", purpose: \"把遗漏条件反馈给下一次任务拆解。\", source: \"验收差异\", owner: \"负责人\", automatic: \"否，由负责人角色生成\" },\n  processFlow: { label: \"执行过程是否顺畅\", purpose: \"识别阻塞、工具问题和不必要步骤。\", source: \"执行记录\", owner: \"负责人\", automatic: \"部分自动\" },\n  rework: { label: \"是否出现返工\", purpose: \"衡量需求质量与执行稳定性。\", source: \"任务包数量与验收历史\", owner: \"系统\", automatic: \"是\" },\n  improvement: { label: \"下次任务如何优化\", purpose: \"形成可被后续任务直接采用的改进。\", source: \"负责人复盘\", owner: \"负责人\", automatic: \"否，由负责人角色生成\" },\n  custom: { label: \"自定义补充\", purpose: \"记录固定复盘结构之外的特殊事实。\", source: \"负责人复盘\", owner: \"负责人\", automatic: \"否\" },\n};\n\nconst package031 = [\n  {\n    id: \"pkg-031-01\", code: \"PKG-031-01\", status: \"验收未通过\", tone: \"danger\", started: \"8月11日 09:12\", ended: \"8月11日 09:49\", duration: \"37 分钟\",\n    requirement: \"以任务包为中心展示创建、执行、报告和验收流程。\",\n    tool: \"Claude Code\", model: null, reasoning: null, token: null,\n    records: [[\"09:12\", \"读取旧版需求并建立任务包页面\", \"完成首页和详情结构\"], [\"09:34\", \"补充执行报告与验收模块\", \"形成首次可演示版本\"]],\n    report: { completion: \"完成首次原型，但对象层级仍以任务包为主。\", stages: \"完成首页、详情和流程演示。\", problems: \"任务与执行尝试没有分层，返工历史难以解释。\", selfReview: \"页面完整，但不符合 AI 项目负责人的管理对象。\", suggestion: \"下一版先冻结 Project、Task 与 ExecutionPackage 的关系。\" },\n    review: { result: \"未通过\", resultTone: \"danger\", clarity: \"部分清晰：页面范围明确，但任务与任务包边界未定义。\", missing: \"遗漏一个任务拥有多个执行包且历史不可覆盖。\", flow: \"执行顺畅，但方向错误导致整体返工。\", rework: \"是，生成 PKG-031-02。\", improvement: \"先定义对象关系，再设计页面层级。\", custom: \"模型、推理深度和 Token 未能从工具获取，保持未获取。\" },\n  },\n  {\n    id: \"pkg-031-02\", code: \"PKG-031-02\", status: \"验收未通过\", tone: \"danger\", started: \"8月11日 10:05\", ended: \"8月11日 11:21\", duration: \"1 小时 16 分钟\",\n    requirement: \"重构为 AI 项目负责人工作台，并沿用 NocoBase 驾驶舱视觉。\",\n    tool: \"Codex\", model: \"GPT-5.6\", reasoning: \"高\", token: \"18,420\",\n    records: [[\"10:05\", \"读取 NocoBase 驾驶舱视觉证据\", \"确认深色全局样式\"], [\"10:28\", \"重构首页与详情\", \"形成 AI 原生流程\"], [\"11:08\", \"完成浏览器验收\", \"桌面与移动端通过\"]],\n    report: { completion: \"完成 AI 原生工作台 V2，加入负责人验收与补充执行。\", stages: \"读取视觉证据、重构页面、浏览器验证并发布。\", problems: \"首页仍以任务包为顶层；编号、名称和描述被压成两行小字。\", selfReview: \"流程方向正确，但负责人阅读效率不足。\", suggestion: \"把任务提升为主对象，并让表格主字段保持一行可读。\" },\n    review: { result: \"未通过\", resultTone: \"danger\", clarity: \"清晰：AI 工作模式和视觉要求已明确。\", missing: \"遗漏任务与多次执行包的稳定关系。\", flow: \"执行过程顺畅，验收时发现信息架构缺口。\", rework: \"是，生成 PKG-031-03。\", improvement: \"首页只保留负责人核心字段；注解脱离业务数据。\", custom: \"保留 V2 截图作为失败基线。\" },\n  },\n  {\n    id: \"pkg-031-03\", code: \"PKG-031-03\", status: \"验收通过\", tone: \"success\", started: \"8月12日 00:45\", ended: \"8月12日 01:38\", duration: \"53 分钟\",\n    requirement: \"建立项目 → 任务 → 多个历史执行包 → 执行记录 → 验收与复盘结构；首页主字段单行可读，字段注解与模拟数据清楚区分。\",\n    tool: \"Codex\", model: \"GPT-5.6\", reasoning: \"高\", token: null,\n    records: [[\"00:45\", \"冻结对象、字段和负例契约\", \"关系与缺失规则通过预检\"], [\"00:57\", \"重构任务清单与多执行包详情\", \"历史包可独立切换\"], [\"01:24\", \"验证注解、缺失字段和响应式布局\", \"核心路径通过\"]],\n    report: { completion: \"完成 V3 信息结构和交互原型；任务成为管理主对象，三次执行尝试均被保留。\", stages: \"冻结关系、重构首页、重构详情、验证字段注解和响应式布局。\", problems: \"执行工具没有提供本次 Token 消耗，按字段契约显示未获取。\", selfReview: \"对象关系、阅读密度与字段可获取性符合本轮目标。\", suggestion: \"下一阶段用一个低风险真实任务验证自动生成、领取、报告和验收状态流转。\" },\n    review: { result: \"通过\", resultTone: \"success\", clarity: \"清晰：任务对象、执行包边界和验收目标完整。\", missing: \"未发现影响本轮原型判断的重要遗漏。\", flow: \"顺畅；历史失败被直接用于 V3 约束。\", rework: \"是，共 3 个执行包；历史均保留。\", improvement: \"真实开发前先验证工具遥测能否稳定返回模型、推理深度和 Token。\", custom: \"本结果只证明产品结构可用，不证明 NocoBase 已具备这些字段。\" },\n  },\n];\n\nfunction onePackage({ id, code, status, tone, requirement, tool = \"Codex\", model = \"GPT-5.6\", reasoning = \"高\", token = null, result = \"执行中\" }) {\n  return {\n    id, code, status, tone, started: \"8月12日 00:20\", ended: status === \"执行中\" ? \"—\" : \"8月12日 00:58\", duration: status === \"执行中\" ? \"38 分钟（进行中）\" : \"38 分钟\", requirement, tool, model, reasoning, token,\n    records: [[\"00:20\", \"领取任务包并确认要求\", \"执行环境已就绪\"], [\"00:38\", \"完成主要执行步骤\", result]],\n    report: { completion: result, stages: \"领取、执行、检查并形成阶段结论。\", problems: status === \"阻塞\" ? \"外部接口连续不可用。\" : \"未发现阻断问题。\", selfReview: status === \"执行中\" ? \"仍在执行，尚未提交最终评价。\" : \"已覆盖当前要求。\", suggestion: \"按验收结果决定结束或生成下一执行包。\" },\n    review: { result: status === \"待验收\" ? \"待验收\" : status === \"执行中\" ? \"尚未验收\" : status, resultTone: tone, clarity: \"要求清晰。\", missing: \"当前未发现。\", flow: status === \"阻塞\" ? \"因外部依赖阻塞。\" : \"执行过程正常。\", rework: \"否。\", improvement: \"根据最终验收补充。\", custom: \"无。\" },\n  };\n}\n\nexport const tasks = [\n  {\n    id: \"task-031\", code: \"TASK-031\", project: \"AI 项目驾驶舱建设\", name: \"任务中心对象层级重构\", status: \"已完成\", tone: \"success\", currentPackageId: \"pkg-031-03\", attention: false, attentionReason: \"\",\n    goal: \"验证任务作为管理对象、任务包作为执行尝试的完整结构。\", why: \"旧原型无法在任务层保留多次失败和不同方案尝试。\", criteria: \"首页任务主字段单行可读；三个历史包可切换；报告、验收与复盘归属明确。\", packages: package031,\n  },\n  {\n    id: \"task-042\", code: \"TASK-042\", project: \"AI 项目驾驶舱建设\", name: \"自动验收规则验证\", status: \"需要关注\", tone: \"danger\", currentPackageId: \"pkg-042-03\", attention: true, attentionReason: \"最近 2 个执行包验收未通过\",\n    goal: \"验证 AI 负责人何时可以自动验收，何时必须升级。\", why: \"避免 AI 在相同失败上无限生成补充执行包。\", criteria: \"连续失败达到阈值后暂停自动推进并显示事实来源。\", packages: [\n      onePackage({ id: \"pkg-042-01\", code: \"PKG-042-01\", status: \"验收未通过\", tone: \"danger\", requirement: \"验证基础验收规则。\", result: \"规则未覆盖边界条件\" }),\n      onePackage({ id: \"pkg-042-02\", code: \"PKG-042-02\", status: \"验收未通过\", tone: \"danger\", requirement: \"补充边界条件并再次验证。\", result: \"仍出现同类误判\" }),\n      onePackage({ id: \"pkg-042-03\", code: \"PKG-042-03\", status: \"已暂停\", tone: \"warning\", requirement: \"等待负责人确认验收边界后继续。\", model: null, reasoning: null, result: \"暂停自动推进\" }),\n    ],\n  },\n  {\n    id: \"task-039\", code: \"TASK-039\", project: \"Agent 运行治理\", name: \"Agent 执行记录标准化\", status: \"执行中\", tone: \"processing\", currentPackageId: \"pkg-039-01\", attention: false, attentionReason: \"\",\n    goal: \"统一保留可解释结果的关键执行事件。\", why: \"完整日志噪声过高，负责人难以理解执行过程。\", criteria: \"事件包含时间、动作和结果，并能解释问题来源。\", packages: [onePackage({ id: \"pkg-039-01\", code: \"PKG-039-01\", status: \"执行中\", tone: \"processing\", requirement: \"整理关键事件字段并制作示例。\", result: \"字段映射完成 70%\" })],\n  },\n  {\n    id: \"task-024\", code: \"TASK-024\", project: \"AI 项目驾驶舱建设\", name: \"字段来源与可获取性核验\", status: \"待验收\", tone: \"review\", currentPackageId: \"pkg-024-02\", attention: false, attentionReason: \"\",\n    goal: \"确认任务字段是否能从角色、工具或系统事件可靠获得。\", why: \"避免为了记录而记录，或把估算值当成真实数据。\", criteria: \"每个字段说明用途、来源、填写角色与自动获取条件。\", packages: [\n      onePackage({ id: \"pkg-024-01\", code: \"PKG-024-01\", status: \"验收未通过\", tone: \"danger\", requirement: \"整理第一版字段清单。\", result: \"部分字段缺少来源说明\" }),\n      onePackage({ id: \"pkg-024-02\", code: \"PKG-024-02\", status: \"待验收\", tone: \"review\", requirement: \"补全用途、来源、填写角色和自动获取说明。\", token: \"9,840\", result: \"字段说明已补全\" }),\n    ],\n  },\n  {\n    id: \"task-017\", code: \"TASK-017\", project: \"模型与成本治理\", name: \"模型成本采集接入评估\", status: \"已阻塞\", tone: \"warning\", currentPackageId: \"pkg-017-01\", attention: true, attentionReason: \"阻塞 27 小时，超过 24 小时阈值\",\n    goal: \"判断不同执行工具是否能提供模型和 Token 遥测。\", why: \"成本分析必须建立在可获取数据上。\", criteria: \"分别记录可获取、条件获取和无法获取的字段。\", packages: [onePackage({ id: \"pkg-017-01\", code: \"PKG-017-01\", status: \"阻塞\", tone: \"warning\", requirement: \"读取三种执行工具的遥测能力。\", model: null, reasoning: null, result: \"等待工具权限与接口说明\" })],\n  },\n];\n","src/App.jsx":"import { useEffect, useMemo, useState } from \"react\";\nimport {\n  ArrowLeft,\n  ArrowsClockwise,\n  Bell,\n  CaretDown,\n  CaretRight,\n  Check,\n  CheckCircle,\n  Clock,\n  Cube,\n  DotsThree,\n  FileText,\n  FolderSimple,\n  Gear,\n  GitBranch,\n  Info,\n  ListChecks,\n  MagnifyingGlass,\n  Package,\n  Question,\n  Robot,\n  SealCheck,\n  SquaresFour,\n  Target,\n  UserCircle,\n  Warning,\n  Wrench,\n  XCircle,\n} from \"@phosphor-icons/react\";\nimport { fieldDefinitions, tasks } from \"./prototypeData.js\";\n\nfunction go(path) {\n  window.location.hash = path;\n  window.scrollTo({ top: 0, behavior: \"smooth\" });\n}\n\nfunction useRoute() {\n  const read = () =\u003e window.location.hash.replace(/^#/, \"\") || \"/\";\n  const [route, setRoute] = useState(read);\n  useEffect(() =\u003e {\n    const onHash = () =\u003e setRoute(read());\n    window.addEventListener(\"hashchange\", onHash);\n    return () =\u003e window.removeEventListener(\"hashchange\", onHash);\n  }, []);\n  return route;\n}\n\nfunction StatusTag({ tone = \"default\", children }) {\n  return \u003cspan className={`tag tag-${tone}`}\u003e{children}\u003c/span\u003e;\n}\n\nfunction FieldHelp({ field }) {\n  const [pinned, setPinned] = useState(false);\n  const definition = fieldDefinitions[field];\n  if (!definition) return null;\n  return (\n    \u003cspan className={`field-help ${pinned ? \"pinned\" : \"\"}`}\u003e\n      \u003cbutton type=\"button\" aria-label={`查看“${definition.label}”字段说明`} aria-expanded={pinned} onClick={(event) =\u003e { event.stopPropagation(); setPinned((value) =\u003e !value); }}\u003e\u003cInfo size={13} weight=\"bold\" /\u003e\u003c/button\u003e\n      \u003cspan className=\"field-popover\" role=\"note\" onClick={(event) =\u003e event.stopPropagation()}\u003e\n        \u003cspan className=\"annotation-kicker\"\u003e\u003cInfo size={12} /\u003e字段注解\u003c/span\u003e\n        \u003cstrong\u003e{definition.label}\u003c/strong\u003e\n        \u003cspan\u003e\u003cb\u003e用途\u003c/b\u003e{definition.purpose}\u003c/span\u003e\n        \u003cspan\u003e\u003cb\u003e来源\u003c/b\u003e{definition.source}\u003c/span\u003e\n        \u003cspan\u003e\u003cb\u003e填写角色\u003c/b\u003e{definition.owner}\u003c/span\u003e\n        \u003cspan\u003e\u003cb\u003e自动获取\u003c/b\u003e{definition.automatic}\u003c/span\u003e\n      \u003c/span\u003e\n    \u003c/span\u003e\n  );\n}\n\nfunction FieldLabel({ field, children }) {\n  return \u003cspan className=\"field-label\"\u003e{children || fieldDefinitions[field]?.label}\u003cFieldHelp field={field} /\u003e\u003c/span\u003e;\n}\n\nfunction TopBar({ route }) {\n  return (\n    \u003cheader className=\"topbar\"\u003e\n      \u003cdiv className=\"brand-lockup\" onClick={() =\u003e go(\"/\")}\u003e\n        \u003cCube size={27} weight=\"fill\" /\u003e\n        \u003cspan\u003e\u003cstrong\u003eAI 项目驾驶舱\u003c/strong\u003e\u003csmall\u003eProject OS · Prototype V3\u003c/small\u003e\u003c/span\u003e\n      \u003c/div\u003e\n      \u003cnav className=\"topnav\" aria-label=\"驾驶舱导航\"\u003e\n        \u003cbutton onClick={() =\u003e go(\"/\")} className={route === \"/\" || route.startsWith(\"/task\") ? \"active\" : \"\"}\u003e\u003cListChecks size={17} /\u003e任务中心\u003c/button\u003e\n        \u003cbutton\u003e\u003cSquaresFour size={17} /\u003e项目总览\u003c/button\u003e\n        \u003cbutton\u003e\u003cWarning size={17} /\u003e风险与决策\u003c/button\u003e\n      \u003c/nav\u003e\n      \u003cdiv className=\"top-actions\"\u003e\n        \u003cbutton aria-label=\"刷新模拟数据\"\u003e\u003cArrowsClockwise size={17} /\u003e\u003c/button\u003e\n        \u003cbutton aria-label=\"设置\"\u003e\u003cGear size={17} /\u003e\u003c/button\u003e\n        \u003cbutton className=\"has-alert\" aria-label=\"通知\"\u003e\u003cBell size={17} /\u003e\u003c/button\u003e\n        \u003cbutton aria-label=\"帮助\"\u003e\u003cQuestion size={17} /\u003e\u003c/button\u003e\n        \u003cbutton className=\"profile-button\" aria-label=\"用户菜单\"\u003e\u003cUserCircle size={19} /\u003e\u003cCaretDown size={12} /\u003e\u003c/button\u003e\n      \u003c/div\u003e\n    \u003c/header\u003e\n  );\n}\n\nfunction PageTitle({ title, subtitle, back }) {\n  return (\n    \u003cdiv className=\"page-titlebar\"\u003e\n      \u003cdiv\u003e\u003ch1\u003e{title}\u003c/h1\u003e{subtitle \u0026\u0026 \u003cp\u003e{subtitle}\u003c/p\u003e}\u003c/div\u003e\n      \u003cdiv className=\"page-actions\"\u003e\n        \u003cspan className=\"prototype-chip\"\u003e\u003cRobot size={14} /\u003e模拟业务数据\u003c/span\u003e\n        \u003cspan className=\"annotation-chip\"\u003e\u003cInfo size={13} /\u003e字段注解\u003c/span\u003e\n        {back \u0026\u0026 \u003cbutton className=\"button secondary\" onClick={() =\u003e go(\"/\")}\u003e\u003cArrowLeft size={15} /\u003e返回任务列表\u003c/button\u003e}\n        \u003cbutton className=\"icon-button\" aria-label=\"更多操作\"\u003e\u003cDotsThree size={19} /\u003e\u003c/button\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n  );\n}\n\nfunction AttentionBadge({ task }) {\n  return (\n    \u003cspan className={`attention-badge ${task.attention ? \"needs-attention\" : \"normal\"}`} tabIndex={0} aria-label={task.attention ? `需要关注：${task.attentionReason}` : \"无需关注\"}\u003e\n      {task.attention ? \u003cWarning size={15} weight=\"fill\" /\u003e : \u003cCheckCircle size={15} /\u003e}\n      {task.attention ? \"需要关注\" : \"无需关注\"}\n      {task.attention \u0026\u0026 \u003cspan className=\"attention-popover\"\u003e\u003cb\u003e系统判定依据\u003c/b\u003e{task.attentionReason}\u003csmall\u003e风险由执行与验收事实自动生成，不支持人工填写。\u003c/small\u003e\u003c/span\u003e}\n    \u003c/span\u003e\n  );\n}\n\nfunction TaskTable({ items }) {\n  return (\n    \u003cdiv className=\"table-scroll\"\u003e\n      \u003ctable className=\"task-table\"\u003e\n        \u003cthead\u003e\n          \u003ctr\u003e\n            \u003cth\u003e\u003cFieldLabel field=\"project\" /\u003e\u003c/th\u003e\n            \u003cth\u003e\u003cFieldLabel field=\"taskCode\" /\u003e\u003c/th\u003e\n            \u003cth\u003e\u003cFieldLabel field=\"taskName\" /\u003e\u003c/th\u003e\n            \u003cth\u003e\u003cFieldLabel field=\"taskStatus\" /\u003e\u003c/th\u003e\n            \u003cth\u003e\u003cFieldLabel field=\"currentPackage\" /\u003e\u003c/th\u003e\n            \u003cth\u003e\u003cFieldLabel field=\"attention\" /\u003e\u003c/th\u003e\n            \u003cth aria-label=\"进入详情\" /\u003e\n          \u003c/tr\u003e\n        \u003c/thead\u003e\n        \u003ctbody\u003e\n          {items.map((task) =\u003e {\n            const currentPackage = task.packages.find((item) =\u003e item.id === task.currentPackageId);\n            return (\n              \u003ctr key={task.id} tabIndex={0} onClick={() =\u003e go(`/task/${task.id}`)} onKeyDown={(event) =\u003e (event.key === \"Enter\" || event.key === \" \") \u0026\u0026 go(`/task/${task.id}`)}\u003e\n                \u003ctd data-label=\"项目\"\u003e\u003cspan className=\"cell-main project-cell\"\u003e\u003cFolderSimple size={15} /\u003e{task.project}\u003c/span\u003e\u003c/td\u003e\n                \u003ctd data-label=\"任务编号\"\u003e\u003cspan className=\"task-code\"\u003e{task.code}\u003c/span\u003e\u003c/td\u003e\n                \u003ctd data-label=\"任务名称\"\u003e\u003cstrong className=\"task-name\"\u003e{task.name}\u003c/strong\u003e\u003c/td\u003e\n                \u003ctd data-label=\"当前状态\"\u003e\u003cStatusTag tone={task.tone}\u003e{task.status}\u003c/StatusTag\u003e\u003c/td\u003e\n                \u003ctd data-label=\"当前执行包\"\u003e\u003cspan className=\"package-code\"\u003e\u003cPackage size={15} /\u003e{currentPackage.code}\u003c/span\u003e\u003c/td\u003e\n                \u003ctd data-label=\"是否关注\"\u003e\u003cAttentionBadge task={task} /\u003e\u003c/td\u003e\n                \u003ctd\u003e\u003cCaretRight size={17} /\u003e\u003c/td\u003e\n              \u003c/tr\u003e\n            );\n          })}\n        \u003c/tbody\u003e\n      \u003c/table\u003e\n      {items.length === 0 \u0026\u0026 \u003cdiv className=\"empty-state\"\u003e\u003cMagnifyingGlass size={24} /\u003e\u003cstrong\u003e没有符合条件的任务\u003c/strong\u003e\u003cspan\u003e调整搜索词或筛选条件后再看。\u003c/span\u003e\u003c/div\u003e}\n    \u003c/div\u003e\n  );\n}\n\nfunction HomePage() {\n  const [query, setQuery] = useState(\"\");\n  const [filter, setFilter] = useState(\"all\");\n  const filtered = useMemo(() =\u003e tasks.filter((task) =\u003e {\n    const matchesQuery = `${task.project} ${task.code} ${task.name}`.toLowerCase().includes(query.trim().toLowerCase());\n    const matchesFilter = filter === \"all\" || (filter === \"attention\" \u0026\u0026 task.attention) || (filter === \"active\" \u0026\u0026 [\"执行中\", \"待验收\"].includes(task.status)) || (filter === \"completed\" \u0026\u0026 task.status === \"已完成\");\n    return matchesQuery \u0026\u0026 matchesFilter;\n  }), [query, filter]);\n  const counts = { all: tasks.length, attention: tasks.filter((item) =\u003e item.attention).length, active: tasks.filter((item) =\u003e [\"执行中\", \"待验收\"].includes(item.status)).length, completed: tasks.filter((item) =\u003e item.status === \"已完成\").length };\n\n  return (\n    \u003c\u003e\n      \u003cPageTitle title=\"任务中心\" subtitle=\"负责人按任务管理目标与结果；每个执行包保留一次独立尝试。\" /\u003e\n      \u003cmain className=\"workspace\"\u003e\n        \u003csection className=\"panel task-list-panel\"\u003e\n          \u003cdiv className=\"panel-title task-list-title\"\u003e\n            \u003cdiv\u003e\u003cListChecks size={18} /\u003e\u003ch2\u003e项目任务\u003c/h2\u003e\u003cStatusTag tone=\"processing\"\u003e{filtered.length} 项\u003c/StatusTag\u003e\u003c/div\u003e\n            \u003clabel className=\"search-box\"\u003e\u003cMagnifyingGlass size={15} /\u003e\u003cinput value={query} onChange={(event) =\u003e setQuery(event.target.value)} placeholder=\"搜索项目、编号或任务名称\" /\u003e\u003c/label\u003e\n          \u003c/div\u003e\n          \u003cdiv className=\"filterbar\"\u003e\n            {[\n              [\"all\", \"全部\", counts.all],\n              [\"attention\", \"需要关注\", counts.attention],\n              [\"active\", \"进行中\", counts.active],\n              [\"completed\", \"已完成\", counts.completed],\n            ].map(([id, label, count]) =\u003e \u003cbutton key={id} className={filter === id ? \"active\" : \"\"} onClick={() =\u003e setFilter(id)}\u003e{label}\u003cspan\u003e{count}\u003c/span\u003e\u003c/button\u003e)}\n          \u003c/div\u003e\n          \u003cTaskTable items={filtered} /\u003e\n          \u003cdiv className=\"table-footer\"\u003e\u003cspan\u003e共 {filtered.length} 项任务\u003c/span\u003e\u003cspan\u003e模拟数据不会写入 NocoBase\u003c/span\u003e\u003c/div\u003e\n        \u003c/section\u003e\n      \u003c/main\u003e\n    \u003c/\u003e\n  );\n}\n\nfunction DataField({ field, value, wide = false, missing = false }) {\n  return (\n    \u003cdiv className={`data-field ${wide ? \"wide\" : \"\"} ${missing ? \"missing\" : \"\"}`}\u003e\n      \u003cFieldLabel field={field} /\u003e\n      \u003cstrong\u003e{missing ? \"未获取\" : value}\u003c/strong\u003e\n      {missing \u0026\u0026 \u003csmall\u003e当前执行工具未提供\u003c/small\u003e}\n    \u003c/div\u003e\n  );\n}\n\nfunction TaskOverview({ task }) {\n  return (\n    \u003csection className=\"panel task-overview\"\u003e\n      \u003cdiv className=\"panel-title\"\u003e\u003cdiv\u003e\u003cTarget size={18} /\u003e\u003ch2\u003e任务层\u003c/h2\u003e\u003cStatusTag tone=\"processing\"\u003e负责人查看\u003c/StatusTag\u003e\u003c/div\u003e\u003cspan\u003e任务目标不会因执行包返工而被覆盖\u003c/span\u003e\u003c/div\u003e\n      \u003cdiv className=\"task-field-grid\"\u003e\n        \u003cDataField field=\"taskGoal\" value={task.goal} wide /\u003e\n        \u003cDataField field=\"project\" value={task.project} /\u003e\n        \u003cDataField field=\"taskStatus\" value={task.status} /\u003e\n        \u003cDataField field=\"why\" value={task.why} wide /\u003e\n        \u003cDataField field=\"criteria\" value={task.criteria} wide /\u003e\n      \u003c/div\u003e\n    \u003c/section\u003e\n  );\n}\n\nfunction PackageHistory({ task, selectedId, onSelect }) {\n  return (\n    \u003csection className=\"panel package-history\"\u003e\n      \u003cdiv className=\"panel-title\"\u003e\u003cdiv\u003e\u003cGitBranch size={18} /\u003e\u003ch2\u003e任务包历史\u003c/h2\u003e\u003cStatusTag\u003e{task.packages.length} 次执行尝试\u003c/StatusTag\u003e\u003c/div\u003e\u003cspan\u003e历史包只读保留，当前包不覆盖过去\u003c/span\u003e\u003c/div\u003e\n      \u003cdiv className=\"package-tabs\" role=\"tablist\" aria-label=\"任务包历史\"\u003e\n        {task.packages.map((item, index) =\u003e (\n          \u003cbutton key={item.id} role=\"tab\" aria-selected={selectedId === item.id} className={selectedId === item.id ? \"active\" : \"\"} onClick={() =\u003e onSelect(item.id)}\u003e\n            \u003cspan\u003e{index + 1}\u003c/span\u003e\u003cstrong\u003e{item.code}\u003c/strong\u003e\u003cStatusTag tone={item.tone}\u003e{item.status}\u003c/StatusTag\u003e{task.currentPackageId === item.id \u0026\u0026 \u003cem\u003e当前\u003c/em\u003e}\n          \u003c/button\u003e\n        ))}\n      \u003c/div\u003e\n    \u003c/section\u003e\n  );\n}\n\nfunction ExecutionPackage({ item, isCurrent }) {\n  return (\n    \u003csection className=\"panel execution-package\"\u003e\n      \u003cdiv className=\"panel-title\"\u003e\u003cdiv\u003e\u003cPackage size={18} /\u003e\u003ch2\u003e任务包层\u003c/h2\u003e\u003cStatusTag tone={item.tone}\u003e{item.status}\u003c/StatusTag\u003e{isCurrent \u0026\u0026 \u003cStatusTag tone=\"processing\"\u003e当前执行包\u003c/StatusTag\u003e}\u003c/div\u003e\u003cspan\u003e一次独立执行尝试\u003c/span\u003e\u003c/div\u003e\n      \u003cdiv className=\"package-requirement\"\u003e\u003cFieldLabel field=\"packageRequirement\" /\u003e\u003cp\u003e{item.requirement}\u003c/p\u003e\u003c/div\u003e\n      \u003cdiv className=\"package-field-grid\"\u003e\n        \u003cDataField field=\"role\" value=\"执行者\" /\u003e\n        \u003cDataField field=\"tool\" value={item.tool} /\u003e\n        \u003cDataField field=\"model\" value={item.model} missing={!item.model} /\u003e\n        \u003cDataField field=\"reasoning\" value={item.reasoning} missing={!item.reasoning} /\u003e\n        \u003cDataField field=\"time\" value={`${item.started} → ${item.ended} · ${item.duration}`} wide /\u003e\n        \u003cDataField field=\"token\" value={item.token} missing={!item.token} /\u003e\n      \u003c/div\u003e\n    \u003c/section\u003e\n  );\n}\n\nfunction ExecutionRecords({ records }) {\n  return (\n    \u003csection className=\"panel record-panel\"\u003e\n      \u003cdiv className=\"panel-title\"\u003e\u003cdiv\u003e\u003cClock size={18} /\u003e\u003ch2\u003e执行记录\u003c/h2\u003e\u003cFieldHelp field=\"record\" /\u003e\u003c/div\u003e\u003cspan\u003e只保留能解释结果的关键事件\u003c/span\u003e\u003c/div\u003e\n      \u003cdiv className=\"record-list\"\u003e\n        {records.map(([time, action, result], index) =\u003e (\n          \u003carticle key={`${time}-${action}`}\u003e\n            \u003cspan className=\"record-index\"\u003e{index + 1}\u003c/span\u003e\u003ctime\u003e{time}\u003c/time\u003e\u003cstrong\u003e{action}\u003c/strong\u003e\u003cp\u003e{result}\u003c/p\u003e\n          \u003c/article\u003e\n        ))}\n      \u003c/div\u003e\n    \u003c/section\u003e\n  );\n}\n\nfunction ReportSection({ report }) {\n  const rows = [\n    [\"completion\", report.completion], [\"stages\", report.stages], [\"problems\", report.problems], [\"selfReview\", report.selfReview], [\"nextSuggestion\", report.suggestion],\n  ];\n  return (\n    \u003csection className=\"panel report-panel\"\u003e\n      \u003cdiv className=\"panel-title\"\u003e\u003cdiv\u003e\u003cFileText size={18} /\u003e\u003ch2\u003e执行报告\u003c/h2\u003e\u003cStatusTag tone=\"processing\"\u003e执行者提交\u003c/StatusTag\u003e\u003c/div\u003e\u003cspan\u003e报告归属于当前所选任务包\u003c/span\u003e\u003c/div\u003e\n      \u003cdiv className=\"report-fields\"\u003e\n        {rows.map(([field, value]) =\u003e \u003cdiv key={field}\u003e\u003cFieldLabel field={field} /\u003e\u003cp\u003e{value}\u003c/p\u003e\u003c/div\u003e)}\n      \u003c/div\u003e\n    \u003c/section\u003e\n  );\n}\n\nfunction ReviewSection({ review }) {\n  const rows = [\n    [\"requirementClarity\", review.clarity], [\"missingConditions\", review.missing], [\"processFlow\", review.flow], [\"rework\", review.rework], [\"improvement\", review.improvement], [\"custom\", review.custom],\n  ];\n  return (\n    \u003csection className=\"panel review-panel\"\u003e\n      \u003cdiv className=\"panel-title\"\u003e\u003cdiv\u003e\u003cSealCheck size={18} /\u003e\u003ch2\u003e负责人验收与复盘\u003c/h2\u003e\u003cStatusTag tone={review.resultTone}\u003e{review.result}\u003c/StatusTag\u003e\u003c/div\u003e\u003cspan\u003e固定结构 + 自定义补充\u003c/span\u003e\u003c/div\u003e\n      \u003cdiv className=\"acceptance-result\"\u003e\u003cFieldLabel field=\"acceptance\" /\u003e\u003cstrong\u003e{review.result}\u003c/strong\u003e\u003c/div\u003e\n      \u003cdiv className=\"review-group\"\u003e\u003ch3\u003e需求质量\u003c/h3\u003e{rows.slice(0, 2).map(([field, value]) =\u003e \u003cdiv key={field}\u003e\u003cFieldLabel field={field} /\u003e\u003cp\u003e{value}\u003c/p\u003e\u003c/div\u003e)}\u003c/div\u003e\n      \u003cdiv className=\"review-group\"\u003e\u003ch3\u003e执行质量\u003c/h3\u003e{rows.slice(2, 4).map(([field, value]) =\u003e \u003cdiv key={field}\u003e\u003cFieldLabel field={field} /\u003e\u003cp\u003e{value}\u003c/p\u003e\u003c/div\u003e)}\u003c/div\u003e\n      \u003cdiv className=\"review-group\"\u003e\u003ch3\u003e改进建议\u003c/h3\u003e{rows.slice(4).map(([field, value]) =\u003e \u003cdiv key={field}\u003e\u003cFieldLabel field={field} /\u003e\u003cp\u003e{value}\u003c/p\u003e\u003c/div\u003e)}\u003c/div\u003e\n    \u003c/section\u003e\n  );\n}\n\nfunction TaskDetail({ task }) {\n  const [selectedPackageId, setSelectedPackageId] = useState(task.currentPackageId);\n  useEffect(() =\u003e setSelectedPackageId(task.currentPackageId), [task]);\n  const selectedPackage = task.packages.find((item) =\u003e item.id === selectedPackageId) || task.packages[0];\n  return (\n    \u003c\u003e\n      \u003cPageTitle title=\"任务详情\" subtitle={`${task.code}　/　${task.name}`} back /\u003e\n      \u003cmain className=\"workspace detail-workspace\"\u003e\n        \u003csection className=\"panel detail-heading\"\u003e\n          \u003cdiv\u003e\u003cdiv className=\"heading-meta\"\u003e\u003cspan className=\"task-code\"\u003e{task.code}\u003c/span\u003e\u003cStatusTag tone={task.tone}\u003e{task.status}\u003c/StatusTag\u003e\u003c/div\u003e\u003ch2\u003e{task.name}\u003c/h2\u003e\u003cp\u003e\u003cFolderSimple size={15} /\u003e{task.project}\u003c/p\u003e\u003c/div\u003e\n          \u003cdiv className=\"detail-head-side\"\u003e\u003cspan\u003e\u003cFieldLabel field=\"currentPackage\" /\u003e\u003cstrong\u003e{task.packages.find((item) =\u003e item.id === task.currentPackageId)?.code}\u003c/strong\u003e\u003c/span\u003e\u003cspan\u003e\u003cFieldLabel field=\"attention\" /\u003e\u003cAttentionBadge task={task} /\u003e\u003c/span\u003e\u003c/div\u003e\n        \u003c/section\u003e\n        \u003cdiv className=\"object-chain\" aria-label=\"对象关系\"\u003e\u003cspan\u003e项目\u003c/span\u003e\u003cCaretRight /\u003e\u003cstrong\u003e任务\u003c/strong\u003e\u003cCaretRight /\u003e\u003cspan\u003e任务包 × {task.packages.length}\u003c/span\u003e\u003cCaretRight /\u003e\u003cspan\u003e执行记录\u003c/span\u003e\u003cCaretRight /\u003e\u003cspan\u003e验收与复盘\u003c/span\u003e\u003c/div\u003e\n        \u003cTaskOverview task={task} /\u003e\n        \u003cPackageHistory task={task} selectedId={selectedPackageId} onSelect={setSelectedPackageId} /\u003e\n        \u003cExecutionPackage item={selectedPackage} isCurrent={selectedPackage.id === task.currentPackageId} /\u003e\n        \u003cExecutionRecords records={selectedPackage.records} /\u003e\n        \u003cdiv className=\"report-review-grid\"\u003e\u003cReportSection report={selectedPackage.report} /\u003e\u003cReviewSection review={selectedPackage.review} /\u003e\u003c/div\u003e\n      \u003c/main\u003e\n    \u003c/\u003e\n  );\n}\n\nfunction App() {\n  const route = useRoute();\n  const taskId = route.startsWith(\"/task/\") ? route.split(\"/\")[2] : null;\n  const task = tasks.find((item) =\u003e item.id === taskId) || tasks[0];\n  return (\n    \u003cdiv className=\"app-shell\"\u003e\n      \u003cTopBar route={route} /\u003e\n      {taskId ? \u003cTaskDetail task={task} /\u003e : \u003cHomePage /\u003e}\n      \u003cfooter className=\"footer\"\u003e\u003cspan\u003e任务中心 H5 原型 V3\u003c/span\u003e\u003cspan\u003eSimulation only · No NocoBase writes\u003c/span\u003e\u003c/footer\u003e\n    \u003c/div\u003e\n  );\n}\n\nexport default App;\nexport { App };\n","src/styles.css":":root {\n  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  color: #d9d9d9;\n  background: #080808;\n  font-synthesis: none;\n  --topbar: #001529;\n  --topbar-active: #173452;\n  --canvas: #080808;\n  --panel: #141414;\n  --panel-2: #1f1f1f;\n  --panel-3: #242424;\n  --line: #303030;\n  --line-soft: #262626;\n  --text: #f0f0f0;\n  --muted: #8c8c8c;\n  --blue: #1677ff;\n  --green: #52c41a;\n  --orange: #fa8c16;\n  --red: #ff4d4f;\n  --purple: #9254de;\n  --cyan: #13c2c2;\n}\n\n* { box-sizing: border-box; }\nhtml { color-scheme: dark; scroll-behavior: smooth; }\nbody { margin: 0; min-width: 320px; min-height: 100vh; background: var(--canvas); -webkit-font-smoothing: antialiased; }\nbutton, input { font: inherit; }\nbutton { color: inherit; }\nbutton:focus-visible, input:focus-visible, [tabindex=\"0\"]:focus-visible { outline: 2px solid #69b1ff; outline-offset: 2px; }\n.app-shell { min-height: 100vh; background: var(--canvas); }\n\n.topbar { position: sticky; top: 0; z-index: 50; height: 48px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; color: white; background: var(--topbar); box-shadow: 0 2px 8px rgba(0,0,0,.35); }\n.brand-lockup { height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; }\n.brand-lockup \u003e svg { color: #e6f4ff; }\n.brand-lockup span, .brand-lockup strong, .brand-lockup small { display: block; }\n.brand-lockup strong { font-size: 15px; letter-spacing: .01em; }\n.brand-lockup small { margin-top: 1px; color: #91a7bd; font-size: 8px; letter-spacing: .04em; }\n.topnav { height: 100%; display: flex; align-items: center; gap: 4px; }\n.topnav button { height: 34px; padding: 0 13px; display: flex; align-items: center; gap: 7px; border: 0; border-radius: 3px; background: transparent; color: #b6c6d7; font-size: 12px; cursor: pointer; }\n.topnav button:hover, .topnav button.active { color: white; background: var(--topbar-active); }\n.top-actions { height: 100%; padding: 0 13px; display: flex; align-items: center; gap: 2px; }\n.top-actions \u003e button { position: relative; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 3px; background: transparent; color: #b6c6d7; cursor: pointer; }\n.top-actions \u003e button:hover { color: white; background: rgba(255,255,255,.08); }\n.top-actions .has-alert::after { content: \"\"; position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }\n.top-actions .profile-button { width: 44px; display: flex; gap: 3px; }\n\n.page-titlebar { min-height: 66px; padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #222; background: #181818; }\n.page-titlebar h1 { margin: 0; color: var(--text); font-size: 19px; line-height: 1.4; }\n.page-titlebar p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }\n.page-actions { display: flex; align-items: center; gap: 8px; }\n.prototype-chip, .annotation-chip { min-height: 28px; padding: 5px 9px; display: inline-flex; align-items: center; gap: 5px; border-radius: 4px; font-size: 10px; white-space: nowrap; }\n.prototype-chip { border: 1px solid #3b3b3b; color: #bfbfbf; background: #222; }\n.annotation-chip { border: 1px solid #15395b; color: #91caff; background: #111d2c; }\n.workspace, .footer { width: min(1480px, calc(100% - 32px)); margin: 0 auto; }\n.workspace { padding: 16px 0 30px; }\n.panel { position: relative; margin-bottom: 16px; border: 1px solid #262626; border-radius: 7px; background: var(--panel); box-shadow: 0 2px 4px rgba(0,0,0,.16); }\n.panel-title { min-height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--line); }\n.panel-title \u003e div { display: flex; align-items: center; gap: 8px; }\n.panel-title svg { color: #8c8c8c; }\n.panel-title h2 { margin: 0; color: var(--text); font-size: 14px; font-weight: 650; }\n.panel-title \u003e span { color: var(--muted); font-size: 10px; }\n.button { min-height: 32px; padding: 0 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; border-radius: 4px; font-size: 11px; cursor: pointer; }\n.button.secondary { border-color: #424242; background: #1f1f1f; }\n.button.secondary:hover { color: #69b1ff; border-color: #1677ff; }\n.icon-button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #424242; border-radius: 4px; background: #1f1f1f; cursor: pointer; }\n.icon-button:hover { border-color: #1668dc; color: #69b1ff; }\n.tag { width: fit-content; display: inline-flex; align-items: center; padding: 1px 7px; border: 1px solid #434343; border-radius: 4px; color: #bfbfbf; background: #1f1f1f; font-size: 10px; line-height: 20px; white-space: nowrap; }\n.tag-processing { color: #69b1ff; border-color: #15395b; background: #111d2c; }\n.tag-success { color: #95de64; border-color: #274916; background: #162312; }\n.tag-warning { color: #ffc069; border-color: #594214; background: #2b2111; }\n.tag-danger { color: #ff7875; border-color: #5c2223; background: #2a1215; }\n.tag-review { color: #b37feb; border-color: #3e2069; background: #1a1325; }\n\n.field-label { display: inline-flex; align-items: center; gap: 5px; color: #8c8c8c; font-size: 11px; font-weight: 500; white-space: nowrap; }\n.field-help { position: relative; display: inline-flex; align-items: center; vertical-align: middle; }\n.field-help \u003e button { width: 17px; height: 17px; padding: 0; display: grid; place-items: center; border: 1px solid #15395b; border-radius: 50%; color: #69b1ff; background: #111d2c; cursor: help; }\n.field-help \u003e button:hover, .field-help.pinned \u003e button { color: white; border-color: #1677ff; background: #1677ff; }\n.field-popover { position: absolute; z-index: 90; left: 50%; top: calc(100% + 8px); width: 278px; padding: 12px; display: none; transform: translateX(-50%); border: 1px solid #315a82; border-radius: 6px; color: #d9e8f7; background: #0f1c2a; box-shadow: 0 12px 36px rgba(0,0,0,.52); white-space: normal; }\n.field-help:hover .field-popover, .field-help:focus-within .field-popover, .field-help.pinned .field-popover { display: grid; gap: 7px; }\n.field-popover::before { content: \"\"; position: absolute; left: calc(50% - 5px); top: -6px; width: 9px; height: 9px; transform: rotate(45deg); border-top: 1px solid #315a82; border-left: 1px solid #315a82; background: #0f1c2a; }\n.field-popover .annotation-kicker { display: inline-flex; align-items: center; gap: 4px; color: #69b1ff; font-size: 9px; letter-spacing: .04em; }\n.field-popover \u003e strong { color: white; font-size: 13px; }\n.field-popover \u003e span:not(.annotation-kicker) { display: grid; grid-template-columns: 62px 1fr; gap: 7px; color: #b8c5d1; font-size: 10px; line-height: 1.5; }\n.field-popover b { color: #7da9d2; font-weight: 600; }\n\n.task-list-panel { min-height: 480px; }\n.task-list-title { background: #171717; }\n.search-box { width: 300px; height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 8px; border: 1px solid #424242; border-radius: 4px; background: #1f1f1f; }\n.search-box input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: #d9d9d9; font-size: 12px; }\n.search-box input::placeholder { color: #686868; }\n.filterbar { height: 46px; padding: 0 16px; display: flex; align-items: end; gap: 24px; border-bottom: 1px solid var(--line); }\n.filterbar button { height: 46px; padding: 0 1px; display: flex; align-items: center; gap: 7px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #9a9a9a; font-size: 12px; cursor: pointer; }\n.filterbar button span { min-width: 20px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 9px; color: #999; background: #262626; font-size: 9px; }\n.filterbar button.active { color: #69b1ff; border-bottom-color: #1677ff; }\n.filterbar button.active span { color: #91caff; background: #112a45; }\n.table-scroll { overflow-x: auto; padding: 14px 16px 0; }\n.task-table { width: 100%; min-width: 1080px; border-collapse: collapse; table-layout: fixed; }\n.task-table th { height: 43px; padding: 0 13px; color: #bfbfbf; background: #1f1f1f; border-bottom: 1px solid #3a3a3a; text-align: left; font-size: 12px; font-weight: 600; }\n.task-table th:nth-child(1) { width: 20%; }\n.task-table th:nth-child(2) { width: 11%; }\n.task-table th:nth-child(3) { width: 28%; }\n.task-table th:nth-child(4) { width: 12%; }\n.task-table th:nth-child(5) { width: 16%; }\n.task-table th:nth-child(6) { width: 13%; }\n.task-table th:last-child { width: 34px; }\n.task-table th:first-child .field-popover { left: 0; transform: none; }\n.task-table th:first-child .field-popover::before { left: 77px; }\n.task-table th:nth-child(6) .field-popover { left: auto; right: 0; transform: none; }\n.task-table th:nth-child(6) .field-popover::before { left: auto; right: 58px; }\n.task-table td { height: 64px; padding: 0 13px; color: #c9c9c9; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }\n.task-table tbody tr { cursor: pointer; transition: background .15s; }\n.task-table tbody tr:hover { background: #1d1d1d; }\n.task-table td \u003e *:not(.field-help) { max-width: 100%; }\n.cell-main, .package-code { display: flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cell-main svg, .package-code svg { flex: 0 0 auto; color: #6f93b5; }\n.project-cell { color: #d2d2d2; }\n.task-code { display: inline-block; color: #69b1ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; white-space: nowrap; }\n.task-name { display: block; color: #f0f0f0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.package-code { color: #d6d6d6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }\n.attention-badge { position: relative; width: fit-content; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }\n.attention-badge.normal { color: #95de64; }\n.attention-badge.needs-attention { color: #ff7875; cursor: help; }\n.attention-popover { position: absolute; z-index: 80; right: 0; top: calc(100% + 8px); width: 255px; padding: 11px; display: none; border: 1px solid #5c2223; border-radius: 6px; color: #e8b5b4; background: #2a1215; box-shadow: 0 12px 30px rgba(0,0,0,.45); white-space: normal; }\n.attention-badge:hover .attention-popover, .attention-badge:focus .attention-popover { display: grid; gap: 6px; }\n.attention-popover b { color: #ff7875; }\n.attention-popover small { color: #a37b7b; line-height: 1.5; }\n.table-footer { min-height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; color: #737373; font-size: 10px; }\n.empty-state { min-height: 250px; display: grid; place-content: center; justify-items: center; gap: 8px; color: #666; }\n.empty-state strong { color: #a7a7a7; font-size: 13px; }\n.empty-state span { font-size: 11px; }\n\n.detail-workspace { padding-top: 16px; }\n.detail-heading { min-height: 128px; padding: 22px 20px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }\n.heading-meta { display: flex; align-items: center; gap: 9px; }\n.detail-heading h2 { margin: 11px 0 8px; color: white; font-size: 23px; }\n.detail-heading p { margin: 0; display: flex; align-items: center; gap: 7px; color: #8c8c8c; font-size: 12px; }\n.detail-head-side { display: grid; grid-template-columns: auto auto; border: 1px solid #303030; border-radius: 6px; background: #181818; }\n.detail-head-side \u003e span { min-width: 190px; min-height: 72px; padding: 13px 16px; display: grid; align-content: center; gap: 8px; border-right: 1px solid #303030; }\n.detail-head-side \u003e span:last-child { border-right: 0; }\n.detail-head-side strong { color: #f0f0f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }\n.object-chain { min-height: 46px; margin-bottom: 16px; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #26384b; border-radius: 7px; color: #75889a; background: #111820; font-size: 11px; }\n.object-chain strong { color: #91caff; }\n.object-chain svg { color: #40566a; }\n\n.task-field-grid { display: grid; grid-template-columns: 1fr 1fr; }\n.data-field { min-height: 90px; padding: 17px 18px; display: grid; align-content: start; gap: 10px; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }\n.data-field:nth-child(2n) { border-right: 0; }\n.data-field.wide { grid-column: 1 / -1; border-right: 0; }\n.data-field strong { color: #e2e2e2; font-size: 13px; font-weight: 550; line-height: 1.75; }\n.data-field.missing strong { width: fit-content; padding: 2px 8px; border: 1px dashed #595959; border-radius: 4px; color: #8c8c8c; background: #1d1d1d; font-weight: 500; }\n.data-field.missing small { color: #666; font-size: 9px; }\n\n.package-history .panel-title { background: #171717; }\n.package-tabs { padding: 14px 16px; display: flex; gap: 10px; overflow-x: auto; }\n.package-tabs \u003e button { position: relative; min-width: 245px; height: 54px; padding: 0 12px; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 9px; border: 1px solid #3a3a3a; border-radius: 5px; background: #191919; text-align: left; cursor: pointer; }\n.package-tabs \u003e button:hover { border-color: #1668dc; }\n.package-tabs \u003e button.active { border-color: #1677ff; background: #111d2c; box-shadow: inset 3px 0 #1677ff; }\n.package-tabs \u003e button \u003e span { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; color: #91caff; background: #112a45; font-size: 10px; }\n.package-tabs \u003e button strong { color: #e7e7e7; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; }\n.package-tabs \u003e button em { position: absolute; right: 7px; top: -8px; padding: 1px 6px; border: 1px solid #15395b; border-radius: 8px; color: #69b1ff; background: #111d2c; font-size: 8px; font-style: normal; }\n.package-requirement { min-height: 96px; padding: 17px 18px; border-bottom: 1px solid var(--line); background: #111820; }\n.package-requirement p { margin: 9px 0 0; color: #e0e5ea; font-size: 13px; line-height: 1.75; }\n.package-field-grid { display: grid; grid-template-columns: repeat(4, 1fr); }\n.package-field-grid .data-field { min-height: 96px; }\n.package-field-grid .data-field:nth-child(2n) { border-right: 1px solid var(--line-soft); }\n.package-field-grid .data-field:nth-child(4n) { border-right: 0; }\n.package-field-grid .data-field.wide { grid-column: span 3; border-right: 1px solid var(--line-soft); }\n\n.record-list { padding: 4px 16px 12px; }\n.record-list article { min-height: 66px; display: grid; grid-template-columns: 28px 66px minmax(260px,.9fr) minmax(320px,1.3fr); align-items: center; gap: 12px; border-bottom: 1px solid var(--line-soft); }\n.record-list article:last-child { border-bottom: 0; }\n.record-index { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid #15395b; border-radius: 50%; color: #69b1ff; background: #111d2c; font-size: 10px; }\n.record-list time { color: #777; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }\n.record-list strong { color: #dcdcdc; font-size: 12px; }\n.record-list p { margin: 0; color: #8d8d8d; font-size: 11px; line-height: 1.6; }\n\n.report-review-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(430px,.9fr); gap: 16px; align-items: start; }\n.report-review-grid \u003e .panel { margin-bottom: 0; }\n.report-fields \u003e div { min-height: 82px; padding: 15px 17px; border-bottom: 1px solid var(--line-soft); }\n.report-fields \u003e div:last-child { border-bottom: 0; }\n.report-fields p, .review-group p { margin: 8px 0 0; color: #bcbcbc; font-size: 12px; line-height: 1.75; }\n.acceptance-result { min-height: 68px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: #111820; }\n.acceptance-result strong { color: #f0f0f0; font-size: 16px; }\n.review-group { padding: 14px 16px; border-bottom: 1px solid var(--line); }\n.review-group:last-child { border-bottom: 0; }\n.review-group h3 { margin: 0 0 5px; color: #91caff; font-size: 12px; }\n.review-group \u003e div { padding: 9px 0; border-bottom: 1px solid #242424; }\n.review-group \u003e div:last-child { border-bottom: 0; }\n\n.footer { padding: 14px 0 24px; display: flex; justify-content: space-between; border-top: 1px solid #1f1f1f; color: #555; font-size: 9px; }\n\n@media (max-width: 1080px) {\n  .topnav button { padding-inline: 9px; }\n  .detail-heading { align-items: flex-start; }\n  .detail-head-side { grid-template-columns: 1fr; }\n  .detail-head-side \u003e span { min-width: 210px; border-right: 0; border-bottom: 1px solid #303030; }\n  .detail-head-side \u003e span:last-child { border-bottom: 0; }\n  .package-field-grid { grid-template-columns: repeat(2, 1fr); }\n  .package-field-grid .data-field:nth-child(2n) { border-right: 0; }\n  .package-field-grid .data-field.wide { grid-column: 1 / -1; border-right: 0; }\n  .report-review-grid { grid-template-columns: 1fr; }\n  .record-list article { grid-template-columns: 28px 55px 1fr; padding: 10px 0; }\n  .record-list p { grid-column: 3; }\n}\n\n@media (max-width: 720px) {\n  .topbar { height: auto; grid-template-columns: 1fr auto; }\n  .brand-lockup { height: 46px; padding-left: 12px; }\n  .brand-lockup small { display: none; }\n  .topnav { grid-column: 1 / -1; grid-row: 2; padding: 0 8px 6px; overflow-x: auto; }\n  .topnav button { min-width: 42px; height: 32px; flex: 1; justify-content: center; font-size: 10px; }\n  .top-actions { padding-right: 7px; }\n  .top-actions \u003e button:nth-child(-n+3) { display: none; }\n  .page-titlebar { align-items: flex-start; padding: 12px; }\n  .page-titlebar h1 { font-size: 17px; }\n  .page-titlebar p { max-width: 250px; font-size: 11px; line-height: 1.5; }\n  .prototype-chip, .annotation-chip { display: none; }\n  .page-actions .button { font-size: 0; padding: 0 8px; }\n  .page-actions .button svg { margin: 0; }\n  .workspace, .footer { width: calc(100% - 20px); }\n  .task-list-title { min-height: 94px; padding: 11px 13px; display: grid; align-content: center; }\n  .task-list-title \u003e div { justify-content: space-between; }\n  .search-box { width: 100%; }\n  .filterbar { gap: 20px; overflow-x: auto; }\n  .filterbar button { flex: 0 0 auto; }\n  .table-scroll { padding: 7px 0 0; overflow: visible; }\n  .task-table { min-width: 0; }\n  .task-table thead { display: none; }\n  .task-table tbody { display: block; }\n  .task-table tr { position: relative; display: grid; grid-template-columns: 1fr auto; padding: 15px 14px; border-bottom: 1px solid var(--line); }\n  .task-table td { height: auto; min-width: 0; padding: 4px 0; border: 0; font-size: 13px; }\n  .task-table td::before { display: block; margin-bottom: 4px; color: #666; font-size: 9px; }\n  .task-table td:nth-child(1) { grid-column: 1 / -1; }\n  .task-table td:nth-child(1)::before { content: \"项目\"; }\n  .task-table td:nth-child(2) { grid-column: 1; }\n  .task-table td:nth-child(2)::before { content: \"任务编号\"; }\n  .task-table td:nth-child(3) { grid-column: 1 / -1; padding-block: 8px; }\n  .task-table td:nth-child(3)::before { content: \"任务名称\"; }\n  .task-table td:nth-child(4) { grid-column: 2; grid-row: 2; justify-self: end; }\n  .task-table td:nth-child(4)::before { content: \"状态\"; text-align: right; }\n  .task-table td:nth-child(5) { grid-column: 1; }\n  .task-table td:nth-child(5)::before { content: \"当前执行包\"; }\n  .task-table td:nth-child(6) { grid-column: 2; justify-self: end; }\n  .task-table td:nth-child(6)::before { content: \"是否关注\"; text-align: right; }\n  .task-table td:nth-child(7) { position: absolute; right: 10px; top: 17px; }\n  .task-name { font-size: 15px; white-space: normal; line-height: 1.5; }\n  .attention-popover { right: -4px; width: 235px; }\n  .table-footer { padding-inline: 13px; }\n  .detail-heading { min-height: 0; padding: 18px 16px; display: block; }\n  .detail-heading h2 { font-size: 20px; }\n  .detail-head-side { margin-top: 18px; grid-template-columns: 1fr; }\n  .detail-head-side \u003e span { min-width: 0; min-height: 65px; }\n  .object-chain { justify-content: flex-start; overflow-x: auto; white-space: nowrap; }\n  .task-overview .panel-title \u003e span, .package-history .panel-title \u003e span, .execution-package .panel-title \u003e span, .record-panel .panel-title \u003e span, .report-panel .panel-title \u003e span, .review-panel .panel-title \u003e span { display: none; }\n  .task-field-grid { grid-template-columns: 1fr; }\n  .data-field, .data-field.wide { grid-column: auto; min-height: 82px; border-right: 0; }\n  .field-popover { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; transform: none; }\n  .field-popover::before { display: none; }\n  .package-tabs { padding: 12px; }\n  .package-tabs \u003e button { min-width: 226px; }\n  .package-field-grid { grid-template-columns: 1fr; }\n  .package-field-grid .data-field, .package-field-grid .data-field.wide { grid-column: auto; border-right: 0; }\n  .record-list article { grid-template-columns: 28px 48px 1fr; gap: 8px; }\n  .record-list p { grid-column: 1 / -1; padding-left: 84px; }\n  .report-review-grid { grid-template-columns: 1fr; }\n  .footer { display: grid; gap: 4px; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  html { scroll-behavior: auto; }\n  * { transition: none !important; }\n}\n","index.html":"\u003c!doctype html\u003e\n\u003chtml lang=\"zh-CN\"\u003e\n  \u003chead\u003e\n    \u003cmeta charset=\"UTF-8\" /\u003e\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /\u003e\n    \u003cmeta name=\"description\" content=\"以任务为主对象、保留多次执行包历史的 AI 项目负责人工作台原型 V3\" /\u003e\n    \u003cmeta name=\"ai-readable-source\" content=\"/\" /\u003e\n    \u003clink rel=\"canonical\" href=\"https://indivisualhub-hue.github.io/task-package-center-ai/\" /\u003e\n    \u003clink rel=\"alternate\" type=\"text/markdown\" title=\"AI-readable complete source\" href=\"./ai-source.md\" /\u003e\n    \u003clink rel=\"alternate\" type=\"application/json\" title=\"AI-readable structured source\" href=\"./ai-source.json\" /\u003e\n    \u003clink rel=\"help\" type=\"text/plain\" title=\"LLM source index\" href=\"./llms.txt\" /\u003e\n    \u003cscript type=\"application/ld+json\"\u003e\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"任务中心 V3 · AI 项目驾驶舱\",\n        \"applicationCategory\": \"ProjectManagementApplication\",\n        \"isAccessibleForFree\": true,\n        \"description\": \"模拟项目、任务、多次执行包、执行记录、验收与复盘的 AI 项目负责人工作台原型。\",\n        \"subjectOf\": [\n          { \"@type\": \"DigitalDocument\", \"name\": \"AI-readable complete source\", \"encodingFormat\": \"text/markdown\", \"url\": \"./ai-source.md\" },\n          { \"@type\": \"DataDownload\", \"name\": \"AI-readable structured source\", \"encodingFormat\": \"application/json\", \"contentUrl\": \"./ai-source.json\" }\n        ]\n      }\n    \u003c/script\u003e\n    \u003c!-- AI_READABLE_SOURCE_START --\u003e\n    \u003cscript id=\"ai-readable-prototype-source\" type=\"application/json\"\u003e\n      {\"generationStatus\":\"Run node scripts/generate-ai-source.mjs before serving or building.\"}\n    \u003c/script\u003e\n\u003c!-- AI_READABLE_SOURCE_END --\u003e\n    \u003cstyle\u003e\n      .ai-readable-machine-source {\n        position: absolute;\n        left: -10000px;\n        top: 0;\n        width: 1px;\n        height: 1px;\n        overflow: hidden;\n        white-space: pre-wrap;\n      }\n    \u003c/style\u003e\n    \u003ctitle\u003e任务中心 V3 · AI 项目驾驶舱\u003c/title\u003e\n  \u003c/head\u003e\n  \u003cbody\u003e\n    \u003c!-- AI_READABLE_BODY_START --\u003e\n    \u003csection class=\"ai-readable-machine-source\" data-ai-readable-source=\"complete\"\u003e\n      Run node scripts/generate-ai-source.mjs before serving or building.\n    \u003c/section\u003e\n    \u003c!-- AI_READABLE_BODY_END --\u003e\n    \u003cdiv id=\"root\"\u003e\u003c/div\u003e\n    \u003cscript type=\"module\" src=\"/src/main.jsx\"\u003e\u003c/script\u003e\n  \u003c/body\u003e\n\u003c/html\u003e\n"}}
+    </script>
+<!-- AI_READABLE_SOURCE_END -->
+    <style>
+      .ai-readable-machine-source {
+        position: absolute;
+        left: -10000px;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: pre-wrap;
+      }
+    </style>
+    <title>任务中心 V3 · AI 项目驾驶舱</title>
+    <script type="module" crossorigin src="/task-package-center-ai/assets/index-BaI47BbO.js"></script>
+    <link rel="stylesheet" crossorigin href="/task-package-center-ai/assets/index-CG8Xgcgp.css">
+  </head>
+  <body>
+    <!-- AI_READABLE_BODY_START -->
+    <section class="ai-readable-machine-source" data-ai-readable-source="complete" aria-label="任务中心 V3 AI 可读完整源码">
+      <pre>
+# 任务中心 V3 · AI 可读完整源码
+
+&gt; 这是一份为 GPT、Claude 等模型准备的完整读取材料。它同时包含结构化产品说明、全部模拟数据、首页与任务详情层级、完整 React 组件和完整 CSS。页面本身是原型，不能作为 NocoBase 已具备能力的证明。
+
+## Recommended prompt for another AI
+
+请完整阅读本文件。先区分模拟数据、产品建议和已确认系统事实，再从信息架构、对象关系、字段必要性、负责人阅读效率、执行包历史、验收复盘和后续开发可行性评估这个任务中心原型。不要把原型字段误认为 NocoBase 已实现字段。
+
+## Reading order
+
+1. Read `prototypeMeta` and `objectRelationship` for scope and object hierarchy.
+2. Read `designSpecification` for positions, sizes, colors, typography and responsive layout.
+3. Read `pageSpecification` for homepage and task-detail content order.
+4. Read `fieldDefinitions` for purpose, source, filling role and automatic-acquisition status.
+5. Read `tasks` for every visible homepage row and every task/package/report/review state.
+6. Use the complete React and CSS source when exact markup or selectors matter.
+
+## Structured product and page source
+
+```json
+{
+  "schemaVersion": "1.0",
+  "documentType": "AI-readable source for an interactive product prototype",
+  "aiReadingInstructions": [
+    "Treat all task and execution data as simulated prototype content, not confirmed NocoBase or production data.",
+    "Use prototypeMeta, pageSpecification and designSpecification to understand the information architecture and visual layout.",
+    "Use fieldDefinitions to understand why every field exists, its source, filling role and automatic-acquisition status.",
+    "Use tasks to inspect every homepage row and every task-detail state, including immutable historical execution packages.",
+    "When reading the canonical root HTML, extract section[data-ai-readable-source=complete]; it contains the complete Markdown source without requiring a second URL.",
+    "Use the Markdown companion when exact React markup or CSS selectors are needed."
+  ],
+  "sourceUrls": {
+    "canonicalForHumansAndAI": "https://indivisualhub-hue.github.io/task-package-center-ai",
+    "compatibilityMarkdown": "https://indivisualhub-hue.github.io/task-package-center-ai/ai-source.md",
+    "compatibilityJson": "https://indivisualhub-hue.github.io/task-package-center-ai/ai-source.json",
+    "compatibilityLlmIndex": "https://indivisualhub-hue.github.io/task-package-center-ai/llms.txt"
+  },
+  "singleUrlDelivery": {
+    "rule": "Share only the canonical root URL. A normal browser receives the interactive H5; the same root HTML embeds the complete JSON and complete Markdown source so GPT can inspect the entire prototype without a second URL.",
+    "canonicalUrl": "https://indivisualhub-hue.github.io/task-package-center-ai",
+    "humanRepresentation": "text/html interactive H5",
+    "embeddedRepresentation": "script#ai-readable-prototype-source[type=application/json] in the root HTML head plus section[data-ai-readable-source=complete] in the root HTML body",
+    "negotiatedRepresentation": "The static host returns the same root HTML to human and AI clients; AI readers use the embedded JSON or complete Markdown body section.",
+    "compatibilityResourcesAreOptional": true
+  },
+  "prototypeMeta": {
+    "title": "任务中心 V3 · AI 项目驾驶舱",
+    "version": "V3 + AI-readable source",
+    "language": "zh-CN",
+    "audience": "AI 项目负责人",
+    "mode": "interactive H5 prototype with simulated data only",
+    "publicBaseUrl": "https://indivisualhub-hue.github.io/task-package-center-ai",
+    "purpose": "验证项目 → 任务 → 多次执行包 → 执行记录 → 验收与复盘是否适合未来 AI 自动管理项目。",
+    "disclaimer": "Simulation only. No NocoBase writes. This prototype does not prove that NocoBase or execution tools can provide every field.",
+    "objectHierarchy": [
+      "Project",
+      "Task",
+      "ExecutionPackage",
+      "ExecutionRecord",
+      "AcceptanceReview",
+      "Retrospective"
+    ],
+    "roles": [
+      "负责人",
+      "执行者"
+    ],
+    "toolModelRule": "角色、工具、模型、推理深度分离；同一角色可使用不同工具，同一工具可使用不同模型。"
+  },
+  "objectRelationship": {
+    "chain": "Project 1→N Task 1→N ExecutionPackage 1→N ExecutionRecord; each ExecutionPackage has 0..1 ExecutionReport and 0..1 AcceptanceReview/Retrospective.",
+    "currentPackageRule": "Task.currentPackageId points to the active/latest attempt; it never deletes or overwrites historical packages.",
+    "roleToolModelRule": "Role → Tool → Model; role is responsibility, tool is the actual product, model is the concrete runtime model.",
+    "riskRule": "Attention is derived from repeated failures, rework, long blocking and acceptance failure; it is not manually entered."
+  },
+  "inventory": {
+    "taskCount": 5,
+    "executionPackageCount": 10,
+    "fieldDefinitionCount": 29,
+    "visiblePages": 2,
+    "pageStates": [
+      "home list",
+      "task detail",
+      "each historical execution package",
+      "field annotation",
+      "desktop",
+      "mobile"
+    ]
+  },
+  "designSpecification": {
+    "visualSource": "NocoBase Executive Dashboard dark cockpit; one visual system only.",
+    "coordinateSystem": "All dimensions are CSS pixels. Desktop reading target is the browser viewport; content is centered with a maximum width of 1480px.",
+    "colors": {
+      "topbar": "#001529",
+      "topbarActive": "#173452",
+      "canvas": "#080808",
+      "panel": "#141414",
+      "panelSecondary": "#1f1f1f",
+      "panelTertiary": "#242424",
+      "divider": "#303030",
+      "dividerSoft": "#262626",
+      "primaryText": "#f0f0f0",
+      "bodyText": "#d9d9d9",
+      "mutedText": "#8c8c8c",
+      "primaryBlue": "#1677ff",
+      "successGreen": "#52c41a",
+      "warningOrange": "#fa8c16",
+      "dangerRed": "#ff4d4f",
+      "reviewPurple": "#9254de",
+      "cyan": "#13c2c2",
+      "annotationBackground": "#0f1c2a",
+      "annotationBorder": "#315a82"
+    },
+    "typography": {
+      "family": "Inter, system UI, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif",
+      "pageTitle": "19px / 1.4 / bold",
+      "detailTaskTitle": "23px desktop; 20px mobile",
+      "panelTitle": "14px / 650",
+      "desktopTaskName": "14px / 600 / one line / ellipsis",
+      "desktopMainData": "13px / one line where the list field is primary",
+      "tableHeader": "12px / 600",
+      "fieldLabel": "11px / 500 / muted",
+      "bodyCopy": "12-13px / line-height 1.75",
+      "statusTag": "10px / line-height 20px",
+      "annotationCopy": "10px / line-height 1.5",
+      "code": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "globalLayout": {
+      "topbar": "sticky at top; height 48px; grid columns brand / navigation / actions",
+      "titlebar": "minimum height 66px; padding 11px 18px; title left, prototype/annotation/back/actions right",
+      "workspace": "width min(1480px, 100% - 32px); centered; padding 16px 0 30px",
+      "panel": "#141414 background; 1px #262626 border; 7px radius; 16px vertical gap",
+      "panelHeader": "minimum height 48px; horizontal padding 16px; bottom border #303030",
+      "footer": "same centered width; top border; muted 9px copy"
+    },
+    "homeLayout": {
+      "order": [
+        "global topbar",
+        "page titlebar",
+        "project-task panel",
+        "footer"
+      ],
+      "panelMinimumHeight": "480px",
+      "search": "300px × 32px desktop; 100% width mobile",
+      "filterbar": "46px high; horizontal tabs",
+      "table": "100% width; minimum 1080px desktop; fixed layout",
+      "columns": [
+        {
+          "label": "所属项目",
+          "width": "20%"
+        },
+        {
+          "label": "任务编号",
+          "width": "11%"
+        },
+        {
+          "label": "任务名称",
+          "width": "28%"
+        },
+        {
+          "label": "当前状态",
+          "width": "12%"
+        },
+        {
+          "label": "当前执行包",
+          "width": "16%"
+        },
+        {
+          "label": "是否需要关注",
+          "width": "13%"
+        },
+        {
+          "label": "进入详情箭头",
+          "width": "34px"
+        }
+      ],
+      "row": "64px high; 13px horizontal padding per cell; primary values remain on one line with ellipsis if needed"
+    },
+    "detailLayout": {
+      "order": [
+        "task heading",
+        "object relationship chain",
+        "task layer",
+        "execution-package history",
+        "selected execution package",
+        "execution records",
+        "execution report + owner review",
+        "footer"
+      ],
+      "heading": "minimum height 128px; padding 22px 20px; task identity left and current-package/attention summary right",
+      "objectChain": "46px minimum height; centered horizontal sequence",
+      "taskLayer": "two-column grid; wide fields span both columns",
+      "packageTabs": "horizontal scroll; each tab minimum 245px × 54px",
+      "packageFields": "four-column grid desktop; two columns &lt;=1080px; one column &lt;=720px",
+      "executionRecord": "grid columns 28px / 66px / action / result; each row minimum 66px",
+      "reportReview": "two columns desktop: report 1fr and review minmax(430px, .9fr); one column &lt;=1080px",
+      "annotation": "278px popover anchored under information icon; fixed 12px from mobile viewport edges; hover/focus preview and click-to-pin"
+    },
+    "responsive": {
+      "breakpoint1080": "detail side summary stacks; package fields become two columns; report and review stack",
+      "breakpoint720": "topbar wraps; desktop table becomes readable task cards; task layer and package fields become one column; annotation becomes fixed bottom sheet",
+      "mobileViewportTarget": "390px × 844px; document must not overflow horizontally"
+    }
+  },
+  "pageSpecification": {
+    "globalNavigation": {
+      "brand": "AI 项目驾驶舱",
+      "prototypeLabel": "Project OS · Prototype V3",
+      "items": [
+        "任务中心",
+        "项目总览",
+        "风险与决策"
+      ],
+      "utilityButtons": [
+        "刷新模拟数据",
+        "设置",
+        "通知",
+        "帮助",
+        "用户菜单"
+      ],
+      "note": "Only 任务中心 is implemented as the prototype's core route; the other navigation items are visual context."
+    },
+    "home": {
+      "route": "/ and /#/",
+      "pageTitle": "任务中心",
+      "subtitle": "负责人按任务管理目标与结果；每个执行包保留一次独立尝试。",
+      "panelTitle": "项目任务",
+      "searchPlaceholder": "搜索项目、编号或任务名称",
+      "filters": [
+        "全部",
+        "需要关注",
+        "进行中",
+        "已完成"
+      ],
+      "columns": [
+        "所属项目",
+        "任务编号",
+        "任务名称",
+        "当前状态",
+        "当前执行包",
+        "是否需要关注"
+      ],
+      "footerCopy": [
+        "共 {filteredCount} 项任务",
+        "模拟数据不会写入 NocoBase"
+      ],
+      "interactions": [
+        "search project/code/name",
+        "filter by attention/active/completed",
+        "click or press Enter/Space on a row to open task detail",
+        "hover/focus attention to see derived risk evidence",
+        "hover/focus/click information icon to read field definition"
+      ]
+    },
+    "detail": {
+      "routeTemplate": "/#/task/{task-id}",
+      "canonicalExample": "/#/task/task-031",
+      "pageTitle": "任务详情",
+      "subtitleTemplate": "{task.code} / {task.name}",
+      "sections": [
+        {
+          "id": "task-heading",
+          "title": "任务标识",
+          "content": [
+            "任务编号",
+            "任务状态",
+            "任务名称",
+            "所属项目",
+            "当前执行包",
+            "是否需要关注"
+          ]
+        },
+        {
+          "id": "object-chain",
+          "title": "对象关系",
+          "content": [
+            "项目",
+            "任务",
+            "任务包 × N",
+            "执行记录",
+            "验收与复盘"
+          ]
+        },
+        {
+          "id": "task-layer",
+          "title": "任务层",
+          "audience": "负责人查看",
+          "content": [
+            "任务目标",
+            "所属项目",
+            "当前状态",
+            "为什么做",
+            "验收标准"
+          ]
+        },
+        {
+          "id": "package-history",
+          "title": "任务包历史",
+          "content": [
+            "顺序",
+            "任务包编号",
+            "验收状态",
+            "当前标识"
+          ]
+        },
+        {
+          "id": "package-layer",
+          "title": "任务包层",
+          "audience": "执行者执行",
+          "content": [
+            "本次具体要求",
+            "执行角色",
+            "使用工具",
+            "使用模型",
+            "推理深度",
+            "执行时间",
+            "Token 消耗"
+          ]
+        },
+        {
+          "id": "execution-records",
+          "title": "执行记录",
+          "content": [
+            "序号",
+            "时间",
+            "动作",
+            "结果"
+          ]
+        },
+        {
+          "id": "execution-report",
+          "title": "执行报告",
+          "audience": "执行者提交",
+          "content": [
+            "完成情况",
+            "阶段总结",
+            "遇到问题",
+            "自我评价",
+            "后续建议"
+          ]
+        },
+        {
+          "id": "owner-review",
+          "title": "负责人验收与复盘",
+          "audience": "负责人",
+          "content": [
+            "验收结果",
+            "需求质量",
+            "执行质量",
+            "改进建议",
+            "自定义补充"
+          ]
+        }
+      ],
+      "interactions": [
+        "switch immutable historical execution packages",
+        "selected package controls package fields, records, report and review",
+        "return to task list",
+        "open field annotations"
+      ]
+    }
+  },
+  "fieldDefinitions": {
+    "project": {
+      "label": "所属项目",
+      "purpose": "确认任务服务于哪个项目目标。",
+      "source": "Project 关联记录",
+      "owner": "系统",
+      "automatic": "是"
+    },
+    "taskCode": {
+      "label": "任务编号",
+      "purpose": "稳定识别任务并关联全部执行包。",
+      "source": "任务创建记录",
+      "owner": "系统",
+      "automatic": "是"
+    },
+    "taskName": {
+      "label": "任务名称",
+      "purpose": "让负责人快速判断正在解决什么问题。",
+      "source": "任务定义",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色生成"
+    },
+    "taskGoal": {
+      "label": "任务目标",
+      "purpose": "定义任务完成后必须产生的结果。",
+      "source": "项目目标与任务拆解",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色生成"
+    },
+    "why": {
+      "label": "为什么做",
+      "purpose": "保留任务的决策背景，避免执行者只看动作。",
+      "source": "负责人任务拆解",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色生成"
+    },
+    "criteria": {
+      "label": "验收标准",
+      "purpose": "为执行报告和验收提供共同判断依据。",
+      "source": "项目约束与任务目标",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色生成"
+    },
+    "taskStatus": {
+      "label": "当前状态",
+      "purpose": "反映任务整体状态，而不是某次执行包状态。",
+      "source": "当前执行包与验收结果",
+      "owner": "系统",
+      "automatic": "是"
+    },
+    "currentPackage": {
+      "label": "当前执行包",
+      "purpose": "定位这项任务正在使用的执行尝试。",
+      "source": "Task.current_package_id",
+      "owner": "系统",
+      "automatic": "是"
+    },
+    "attention": {
+      "label": "是否需要关注",
+      "purpose": "只把 AI 无法安全继续的任务交给负责人。",
+      "source": "失败、返工、阻塞和验收事件",
+      "owner": "系统规则",
+      "automatic": "是"
+    },
+    "packageRequirement": {
+      "label": "本次具体要求",
+      "purpose": "把任务目标转成这一次可执行、可验收的要求。",
+      "source": "任务要求与上次验收反馈",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色生成"
+    },
+    "role": {
+      "label": "执行角色",
+      "purpose": "记录本次执行承担的职责，不绑定具体产品。",
+      "source": "任务包分配记录",
+      "owner": "负责人",
+      "automatic": "是"
+    },
+    "tool": {
+      "label": "使用工具",
+      "purpose": "分析同一角色使用不同工具时的效率和质量。",
+      "source": "执行领取或运行配置",
+      "owner": "系统",
+      "automatic": "是"
+    },
+    "model": {
+      "label": "使用模型",
+      "purpose": "比较模型对质量、返工和耗时的影响。",
+      "source": "执行工具遥测",
+      "owner": "系统",
+      "automatic": "条件获取"
+    },
+    "reasoning": {
+      "label": "推理深度",
+      "purpose": "判断复杂任务是否使用了合适的推理配置。",
+      "source": "执行工具遥测",
+      "owner": "系统",
+      "automatic": "条件获取"
+    },
+    "time": {
+      "label": "执行时间",
+      "purpose": "识别耗时异常、阻塞和任务拆分问题。",
+      "source": "执行事件时间戳",
+      "owner": "系统",
+      "automatic": "是"
+    },
+    "token": {
+      "label": "Token 消耗",
+      "purpose": "在工具可提供时分析同类任务的资源效率。",
+      "source": "执行工具遥测",
+      "owner": "系统",
+      "automatic": "条件获取"
+    },
+    "record": {
+      "label": "执行记录",
+      "purpose": "保留能够解释结果和问题的关键执行事件。",
+      "source": "工具事件与执行者摘要",
+      "owner": "系统 / 执行者",
+      "automatic": "部分自动"
+    },
+    "completion": {
+      "label": "完成情况",
+      "purpose": "说明本次要求实际完成到什么程度。",
+      "source": "执行报告",
+      "owner": "执行者",
+      "automatic": "否，由执行者角色提交"
+    },
+    "stages": {
+      "label": "阶段总结",
+      "purpose": "解释执行路径，支持定位返工发生在哪一步。",
+      "source": "执行记录摘要",
+      "owner": "执行者",
+      "automatic": "部分自动"
+    },
+    "problems": {
+      "label": "遇到问题",
+      "purpose": "为验收和下一执行包提供事实输入。",
+      "source": "执行报告",
+      "owner": "执行者",
+      "automatic": "否，由执行者角色提交"
+    },
+    "selfReview": {
+      "label": "自我评价",
+      "purpose": "让执行者在验收前指出结果边界与不确定性。",
+      "source": "执行报告",
+      "owner": "执行者",
+      "automatic": "否，由执行者角色提交"
+    },
+    "nextSuggestion": {
+      "label": "后续建议",
+      "purpose": "沉淀下一步或补充执行的建议。",
+      "source": "执行报告",
+      "owner": "执行者",
+      "automatic": "否，由执行者角色提交"
+    },
+    "acceptance": {
+      "label": "验收结果",
+      "purpose": "决定当前执行包通过、返工还是终止。",
+      "source": "负责人验收",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色判断"
+    },
+    "requirementClarity": {
+      "label": "任务要求是否清晰",
+      "purpose": "复盘需求质量是否造成执行偏差。",
+      "source": "任务包与执行报告对照",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色生成"
+    },
+    "missingConditions": {
+      "label": "是否遗漏重要条件",
+      "purpose": "把遗漏条件反馈给下一次任务拆解。",
+      "source": "验收差异",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色生成"
+    },
+    "processFlow": {
+      "label": "执行过程是否顺畅",
+      "purpose": "识别阻塞、工具问题和不必要步骤。",
+      "source": "执行记录",
+      "owner": "负责人",
+      "automatic": "部分自动"
+    },
+    "rework": {
+      "label": "是否出现返工",
+      "purpose": "衡量需求质量与执行稳定性。",
+      "source": "任务包数量与验收历史",
+      "owner": "系统",
+      "automatic": "是"
+    },
+    "improvement": {
+      "label": "下次任务如何优化",
+      "purpose": "形成可被后续任务直接采用的改进。",
+      "source": "负责人复盘",
+      "owner": "负责人",
+      "automatic": "否，由负责人角色生成"
+    },
+    "custom": {
+      "label": "自定义补充",
+      "purpose": "记录固定复盘结构之外的特殊事实。",
+      "source": "负责人复盘",
+      "owner": "负责人",
+      "automatic": "否"
+    }
+  },
+  "tasks": [
+    {
+      "id": "task-031",
+      "code": "TASK-031",
+      "project": "AI 项目驾驶舱建设",
+      "name": "任务中心对象层级重构",
+      "status": "已完成",
+      "tone": "success",
+      "currentPackageId": "pkg-031-03",
+      "attention": false,
+      "attentionReason": "",
+      "goal": "验证任务作为管理对象、任务包作为执行尝试的完整结构。",
+      "why": "旧原型无法在任务层保留多次失败和不同方案尝试。",
+      "criteria": "首页任务主字段单行可读；三个历史包可切换；报告、验收与复盘归属明确。",
+      "packages": [
+        {
+          "id": "pkg-031-01",
+          "code": "PKG-031-01",
+          "status": "验收未通过",
+          "tone": "danger",
+          "started": "8月11日 09:12",
+          "ended": "8月11日 09:49",
+          "duration": "37 分钟",
+          "requirement": "以任务包为中心展示创建、执行、报告和验收流程。",
+          "tool": "Claude Code",
+          "model": null,
+          "reasoning": null,
+          "token": null,
+          "records": [
+            [
+              "09:12",
+              "读取旧版需求并建立任务包页面",
+              "完成首页和详情结构"
+            ],
+            [
+              "09:34",
+              "补充执行报告与验收模块",
+              "形成首次可演示版本"
+            ]
+          ],
+          "report": {
+            "completion": "完成首次原型，但对象层级仍以任务包为主。",
+            "stages": "完成首页、详情和流程演示。",
+            "problems": "任务与执行尝试没有分层，返工历史难以解释。",
+            "selfReview": "页面完整，但不符合 AI 项目负责人的管理对象。",
+            "suggestion": "下一版先冻结 Project、Task 与 ExecutionPackage 的关系。"
+          },
+          "review": {
+            "result": "未通过",
+            "resultTone": "danger",
+            "clarity": "部分清晰：页面范围明确，但任务与任务包边界未定义。",
+            "missing": "遗漏一个任务拥有多个执行包且历史不可覆盖。",
+            "flow": "执行顺畅，但方向错误导致整体返工。",
+            "rework": "是，生成 PKG-031-02。",
+            "improvement": "先定义对象关系，再设计页面层级。",
+            "custom": "模型、推理深度和 Token 未能从工具获取，保持未获取。"
+          }
+        },
+        {
+          "id": "pkg-031-02",
+          "code": "PKG-031-02",
+          "status": "验收未通过",
+          "tone": "danger",
+          "started": "8月11日 10:05",
+          "ended": "8月11日 11:21",
+          "duration": "1 小时 16 分钟",
+          "requirement": "重构为 AI 项目负责人工作台，并沿用 NocoBase 驾驶舱视觉。",
+          "tool": "Codex",
+          "model": "GPT-5.6",
+          "reasoning": "高",
+          "token": "18,420",
+          "records": [
+            [
+              "10:05",
+              "读取 NocoBase 驾驶舱视觉证据",
+              "确认深色全局样式"
+            ],
+            [
+              "10:28",
+              "重构首页与详情",
+              "形成 AI 原生流程"
+            ],
+            [
+              "11:08",
+              "完成浏览器验收",
+              "桌面与移动端通过"
+            ]
+          ],
+          "report": {
+            "completion": "完成 AI 原生工作台 V2，加入负责人验收与补充执行。",
+            "stages": "读取视觉证据、重构页面、浏览器验证并发布。",
+            "problems": "首页仍以任务包为顶层；编号、名称和描述被压成两行小字。",
+            "selfReview": "流程方向正确，但负责人阅读效率不足。",
+            "suggestion": "把任务提升为主对象，并让表格主字段保持一行可读。"
+          },
+          "review": {
+            "result": "未通过",
+            "resultTone": "danger",
+            "clarity": "清晰：AI 工作模式和视觉要求已明确。",
+            "missing": "遗漏任务与多次执行包的稳定关系。",
+            "flow": "执行过程顺畅，验收时发现信息架构缺口。",
+            "rework": "是，生成 PKG-031-03。",
+            "improvement": "首页只保留负责人核心字段；注解脱离业务数据。",
+            "custom": "保留 V2 截图作为失败基线。"
+          }
+        },
+        {
+          "id": "pkg-031-03",
+          "code": "PKG-031-03",
+          "status": "验收通过",
+          "tone": "success",
+          "started": "8月12日 00:45",
+          "ended": "8月12日 01:38",
+          "duration": "53 分钟",
+          "requirement": "建立项目 → 任务 → 多个历史执行包 → 执行记录 → 验收与复盘结构；首页主字段单行可读，字段注解与模拟数据清楚区分。",
+          "tool": "Codex",
+          "model": "GPT-5.6",
+          "reasoning": "高",
+          "token": null,
+          "records": [
+            [
+              "00:45",
+              "冻结对象、字段和负例契约",
+              "关系与缺失规则通过预检"
+            ],
+            [
+              "00:57",
+              "重构任务清单与多执行包详情",
+              "历史包可独立切换"
+            ],
+            [
+              "01:24",
+              "验证注解、缺失字段和响应式布局",
+              "核心路径通过"
+            ]
+          ],
+          "report": {
+            "completion": "完成 V3 信息结构和交互原型；任务成为管理主对象，三次执行尝试均被保留。",
+            "stages": "冻结关系、重构首页、重构详情、验证字段注解和响应式布局。",
+            "problems": "执行工具没有提供本次 Token 消耗，按字段契约显示未获取。",
+            "selfReview": "对象关系、阅读密度与字段可获取性符合本轮目标。",
+            "suggestion": "下一阶段用一个低风险真实任务验证自动生成、领取、报告和验收状态流转。"
+          },
+          "review": {
+            "result": "通过",
+            "resultTone": "success",
+            "clarity": "清晰：任务对象、执行包边界和验收目标完整。",
+            "missing": "未发现影响本轮原型判断的重要遗漏。",
+            "flow": "顺畅；历史失败被直接用于 V3 约束。",
+            "rework": "是，共 3 个执行包；历史均保留。",
+            "improvement": "真实开发前先验证工具遥测能否稳定返回模型、推理深度和 Token。",
+            "custom": "本结果只证明产品结构可用，不证明 NocoBase 已具备这些字段。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "task-042",
+      "code": "TASK-042",
+      "project": "AI 项目驾驶舱建设",
+      "name": "自动验收规则验证",
+      "status": "需要关注",
+      "tone": "danger",
+      "currentPackageId": "pkg-042-03",
+      "attention": true,
+      "attentionReason": "最近 2 个执行包验收未通过",
+      "goal": "验证 AI 负责人何时可以自动验收，何时必须升级。",
+      "why": "避免 AI 在相同失败上无限生成补充执行包。",
+      "criteria": "连续失败达到阈值后暂停自动推进并显示事实来源。",
+      "packages": [
+        {
+          "id": "pkg-042-01",
+          "code": "PKG-042-01",
+          "status": "验收未通过",
+          "tone": "danger",
+          "started": "8月12日 00:20",
+          "ended": "8月12日 00:58",
+          "duration": "38 分钟",
+          "requirement": "验证基础验收规则。",
+          "tool": "Codex",
+          "model": "GPT-5.6",
+          "reasoning": "高",
+          "token": null,
+          "records": [
+            [
+              "00:20",
+              "领取任务包并确认要求",
+              "执行环境已就绪"
+            ],
+            [
+              "00:38",
+              "完成主要执行步骤",
+              "规则未覆盖边界条件"
+            ]
+          ],
+          "report": {
+            "completion": "规则未覆盖边界条件",
+            "stages": "领取、执行、检查并形成阶段结论。",
+            "problems": "未发现阻断问题。",
+            "selfReview": "已覆盖当前要求。",
+            "suggestion": "按验收结果决定结束或生成下一执行包。"
+          },
+          "review": {
+            "result": "验收未通过",
+            "resultTone": "danger",
+            "clarity": "要求清晰。",
+            "missing": "当前未发现。",
+            "flow": "执行过程正常。",
+            "rework": "否。",
+            "improvement": "根据最终验收补充。",
+            "custom": "无。"
+          }
+        },
+        {
+          "id": "pkg-042-02",
+          "code": "PKG-042-02",
+          "status": "验收未通过",
+          "tone": "danger",
+          "started": "8月12日 00:20",
+          "ended": "8月12日 00:58",
+          "duration": "38 分钟",
+          "requirement": "补充边界条件并再次验证。",
+          "tool": "Codex",
+          "model": "GPT-5.6",
+          "reasoning": "高",
+          "token": null,
+          "records": [
+            [
+              "00:20",
+              "领取任务包并确认要求",
+              "执行环境已就绪"
+            ],
+            [
+              "00:38",
+              "完成主要执行步骤",
+              "仍出现同类误判"
+            ]
+          ],
+          "report": {
+            "completion": "仍出现同类误判",
+            "stages": "领取、执行、检查并形成阶段结论。",
+            "problems": "未发现阻断问题。",
+            "selfReview": "已覆盖当前要求。",
+            "suggestion": "按验收结果决定结束或生成下一执行包。"
+          },
+          "review": {
+            "result": "验收未通过",
+            "resultTone": "danger",
+            "clarity": "要求清晰。",
+            "missing": "当前未发现。",
+            "flow": "执行过程正常。",
+            "rework": "否。",
+            "improvement": "根据最终验收补充。",
+            "custom": "无。"
+          }
+        },
+        {
+          "id": "pkg-042-03",
+          "code": "PKG-042-03",
+          "status": "已暂停",
+          "tone": "warning",
+          "started": "8月12日 00:20",
+          "ended": "8月12日 00:58",
+          "duration": "38 分钟",
+          "requirement": "等待负责人确认验收边界后继续。",
+          "tool": "Codex",
+          "model": null,
+          "reasoning": null,
+          "token": null,
+          "records": [
+            [
+              "00:20",
+              "领取任务包并确认要求",
+              "执行环境已就绪"
+            ],
+            [
+              "00:38",
+              "完成主要执行步骤",
+              "暂停自动推进"
+            ]
+          ],
+          "report": {
+            "completion": "暂停自动推进",
+            "stages": "领取、执行、检查并形成阶段结论。",
+            "problems": "未发现阻断问题。",
+            "selfReview": "已覆盖当前要求。",
+            "suggestion": "按验收结果决定结束或生成下一执行包。"
+          },
+          "review": {
+            "result": "已暂停",
+            "resultTone": "warning",
+            "clarity": "要求清晰。",
+            "missing": "当前未发现。",
+            "flow": "执行过程正常。",
+            "rework": "否。",
+            "improvement": "根据最终验收补充。",
+            "custom": "无。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "task-039",
+      "code": "TASK-039",
+      "project": "Agent 运行治理",
+      "name": "Agent 执行记录标准化",
+      "status": "执行中",
+      "tone": "processing",
+      "currentPackageId": "pkg-039-01",
+      "attention": false,
+      "attentionReason": "",
+      "goal": "统一保留可解释结果的关键执行事件。",
+      "why": "完整日志噪声过高，负责人难以理解执行过程。",
+      "criteria": "事件包含时间、动作和结果，并能解释问题来源。",
+      "packages": [
+        {
+          "id": "pkg-039-01",
+          "code": "PKG-039-01",
+          "status": "执行中",
+          "tone": "processing",
+          "started": "8月12日 00:20",
+          "ended": "—",
+          "duration": "38 分钟（进行中）",
+          "requirement": "整理关键事件字段并制作示例。",
+          "tool": "Codex",
+          "model": "GPT-5.6",
+          "reasoning": "高",
+          "token": null,
+          "records": [
+            [
+              "00:20",
+              "领取任务包并确认要求",
+              "执行环境已就绪"
+            ],
+            [
+              "00:38",
+              "完成主要执行步骤",
+              "字段映射完成 70%"
+            ]
+          ],
+          "report": {
+            "completion": "字段映射完成 70%",
+            "stages": "领取、执行、检查并形成阶段结论。",
+            "problems": "未发现阻断问题。",
+            "selfReview": "仍在执行，尚未提交最终评价。",
+            "suggestion": "按验收结果决定结束或生成下一执行包。"
+          },
+          "review": {
+            "result": "尚未验收",
+            "resultTone": "processing",
+            "clarity": "要求清晰。",
+            "missing": "当前未发现。",
+            "flow": "执行过程正常。",
+            "rework": "否。",
+            "improvement": "根据最终验收补充。",
+            "custom": "无。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "task-024",
+      "code": "TASK-024",
+      "project": "AI 项目驾驶舱建设",
+      "name": "字段来源与可获取性核验",
+      "status": "待验收",
+      "tone": "review",
+      "currentPackageId": "pkg-024-02",
+      "attention": false,
+      "attentionReason": "",
+      "goal": "确认任务字段是否能从角色、工具或系统事件可靠获得。",
+      "why": "避免为了记录而记录，或把估算值当成真实数据。",
+      "criteria": "每个字段说明用途、来源、填写角色与自动获取条件。",
+      "packages": [
+        {
+          "id": "pkg-024-01",
+          "code": "PKG-024-01",
+          "status": "验收未通过",
+          "tone": "danger",
+          "started": "8月12日 00:20",
+          "ended": "8月12日 00:58",
+          "duration": "38 分钟",
+          "requirement": "整理第一版字段清单。",
+          "tool": "Codex",
+          "model": "GPT-5.6",
+          "reasoning": "高",
+          "token": null,
+          "records": [
+            [
+              "00:20",
+              "领取任务包并确认要求",
+              "执行环境已就绪"
+            ],
+            [
+              "00:38",
+              "完成主要执行步骤",
+              "部分字段缺少来源说明"
+            ]
+          ],
+          "report": {
+            "completion": "部分字段缺少来源说明",
+            "stages": "领取、执行、检查并形成阶段结论。",
+            "problems": "未发现阻断问题。",
+            "selfReview": "已覆盖当前要求。",
+            "suggestion": "按验收结果决定结束或生成下一执行包。"
+          },
+          "review": {
+            "result": "验收未通过",
+            "resultTone": "danger",
+            "clarity": "要求清晰。",
+            "missing": "当前未发现。",
+            "flow": "执行过程正常。",
+            "rework": "否。",
+            "improvement": "根据最终验收补充。",
+            "custom": "无。"
+          }
+        },
+        {
+          "id": "pkg-024-02",
+          "code": "PKG-024-02",
+          "status": "待验收",
+          "tone": "review",
+          "started": "8月12日 00:20",
+          "ended": "8月12日 00:58",
+          "duration": "38 分钟",
+          "requirement": "补全用途、来源、填写角色和自动获取说明。",
+          "tool": "Codex",
+          "model": "GPT-5.6",
+          "reasoning": "高",
+          "token": "9,840",
+          "records": [
+            [
+              "00:20",
+              "领取任务包并确认要求",
+              "执行环境已就绪"
+            ],
+            [
+              "00:38",
+              "完成主要执行步骤",
+              "字段说明已补全"
+            ]
+          ],
+          "report": {
+            "completion": "字段说明已补全",
+            "stages": "领取、执行、检查并形成阶段结论。",
+            "problems": "未发现阻断问题。",
+            "selfReview": "已覆盖当前要求。",
+            "suggestion": "按验收结果决定结束或生成下一执行包。"
+          },
+          "review": {
+            "result": "待验收",
+            "resultTone": "review",
+            "clarity": "要求清晰。",
+            "missing": "当前未发现。",
+            "flow": "执行过程正常。",
+            "rework": "否。",
+            "improvement": "根据最终验收补充。",
+            "custom": "无。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "task-017",
+      "code": "TASK-017",
+      "project": "模型与成本治理",
+      "name": "模型成本采集接入评估",
+      "status": "已阻塞",
+      "tone": "warning",
+      "currentPackageId": "pkg-017-01",
+      "attention": true,
+      "attentionReason": "阻塞 27 小时，超过 24 小时阈值",
+      "goal": "判断不同执行工具是否能提供模型和 Token 遥测。",
+      "why": "成本分析必须建立在可获取数据上。",
+      "criteria": "分别记录可获取、条件获取和无法获取的字段。",
+      "packages": [
+        {
+          "id": "pkg-017-01",
+          "code": "PKG-017-01",
+          "status": "阻塞",
+          "tone": "warning",
+          "started": "8月12日 00:20",
+          "ended": "8月12日 00:58",
+          "duration": "38 分钟",
+          "requirement": "读取三种执行工具的遥测能力。",
+          "tool": "Codex",
+          "model": null,
+          "reasoning": null,
+          "token": null,
+          "records": [
+            [
+              "00:20",
+              "领取任务包并确认要求",
+              "执行环境已就绪"
+            ],
+            [
+              "00:38",
+              "完成主要执行步骤",
+              "等待工具权限与接口说明"
+            ]
+          ],
+          "report": {
+            "completion": "等待工具权限与接口说明",
+            "stages": "领取、执行、检查并形成阶段结论。",
+            "problems": "外部接口连续不可用。",
+            "selfReview": "已覆盖当前要求。",
+            "suggestion": "按验收结果决定结束或生成下一执行包。"
+          },
+          "review": {
+            "result": "阻塞",
+            "resultTone": "warning",
+            "clarity": "要求清晰。",
+            "missing": "当前未发现。",
+            "flow": "因外部依赖阻塞。",
+            "rework": "否。",
+            "improvement": "根据最终验收补充。",
+            "custom": "无。"
+          }
+        }
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "src/prototypeData.js",
+      "language": "javascript",
+      "includedVerbatimIn": [
+        "canonical root HTML embedded JSON and complete Markdown body",
+        "/ai-source.md compatibility resource"
+      ]
+    },
+    {
+      "file": "src/App.jsx",
+      "language": "jsx",
+      "includedVerbatimIn": [
+        "canonical root HTML embedded JSON and complete Markdown body",
+        "/ai-source.md compatibility resource"
+      ]
+    },
+    {
+      "file": "src/styles.css",
+      "language": "css",
+      "includedVerbatimIn": [
+        "canonical root HTML embedded JSON and complete Markdown body",
+        "/ai-source.md compatibility resource"
+      ]
+    },
+    {
+      "file": "index.html",
+      "language": "html",
+      "includedVerbatimIn": [
+        "canonical root HTML embedded JSON and complete Markdown body",
+        "/ai-source.md compatibility resource"
+      ]
+    }
+  ]
+}
+```
+
+## Complete source: src/prototypeData.js
+
+```javascript
+export const prototypeMeta = {
+  title: "任务中心 V3 · AI 项目驾驶舱",
+  version: "V3 + AI-readable source",
+  language: "zh-CN",
+  audience: "AI 项目负责人",
+  mode: "interactive H5 prototype with simulated data only",
+  publicBaseUrl: "https://indivisualhub-hue.github.io/task-package-center-ai",
+  purpose: "验证项目 → 任务 → 多次执行包 → 执行记录 → 验收与复盘是否适合未来 AI 自动管理项目。",
+  disclaimer: "Simulation only. No NocoBase writes. This prototype does not prove that NocoBase or execution tools can provide every field.",
+  objectHierarchy: ["Project", "Task", "ExecutionPackage", "ExecutionRecord", "AcceptanceReview", "Retrospective"],
+  roles: ["负责人", "执行者"],
+  toolModelRule: "角色、工具、模型、推理深度分离；同一角色可使用不同工具，同一工具可使用不同模型。",
+};
+
+export const designSpecification = {
+  visualSource: "NocoBase Executive Dashboard dark cockpit; one visual system only.",
+  coordinateSystem: "All dimensions are CSS pixels. Desktop reading target is the browser viewport; content is centered with a maximum width of 1480px.",
+  colors: {
+    topbar: "#001529",
+    topbarActive: "#173452",
+    canvas: "#080808",
+    panel: "#141414",
+    panelSecondary: "#1f1f1f",
+    panelTertiary: "#242424",
+    divider: "#303030",
+    dividerSoft: "#262626",
+    primaryText: "#f0f0f0",
+    bodyText: "#d9d9d9",
+    mutedText: "#8c8c8c",
+    primaryBlue: "#1677ff",
+    successGreen: "#52c41a",
+    warningOrange: "#fa8c16",
+    dangerRed: "#ff4d4f",
+    reviewPurple: "#9254de",
+    cyan: "#13c2c2",
+    annotationBackground: "#0f1c2a",
+    annotationBorder: "#315a82",
+  },
+  typography: {
+    family: "Inter, system UI, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif",
+    pageTitle: "19px / 1.4 / bold",
+    detailTaskTitle: "23px desktop; 20px mobile",
+    panelTitle: "14px / 650",
+    desktopTaskName: "14px / 600 / one line / ellipsis",
+    desktopMainData: "13px / one line where the list field is primary",
+    tableHeader: "12px / 600",
+    fieldLabel: "11px / 500 / muted",
+    bodyCopy: "12-13px / line-height 1.75",
+    statusTag: "10px / line-height 20px",
+    annotationCopy: "10px / line-height 1.5",
+    code: "ui-monospace, SFMono-Regular, Menlo, monospace",
+  },
+  globalLayout: {
+    topbar: "sticky at top; height 48px; grid columns brand / navigation / actions",
+    titlebar: "minimum height 66px; padding 11px 18px; title left, prototype/annotation/back/actions right",
+    workspace: "width min(1480px, 100% - 32px); centered; padding 16px 0 30px",
+    panel: "#141414 background; 1px #262626 border; 7px radius; 16px vertical gap",
+    panelHeader: "minimum height 48px; horizontal padding 16px; bottom border #303030",
+    footer: "same centered width; top border; muted 9px copy",
+  },
+  homeLayout: {
+    order: ["global topbar", "page titlebar", "project-task panel", "footer"],
+    panelMinimumHeight: "480px",
+    search: "300px × 32px desktop; 100% width mobile",
+    filterbar: "46px high; horizontal tabs",
+    table: "100% width; minimum 1080px desktop; fixed layout",
+    columns: [
+      { label: "所属项目", width: "20%" },
+      { label: "任务编号", width: "11%" },
+      { label: "任务名称", width: "28%" },
+      { label: "当前状态", width: "12%" },
+      { label: "当前执行包", width: "16%" },
+      { label: "是否需要关注", width: "13%" },
+      { label: "进入详情箭头", width: "34px" },
+    ],
+    row: "64px high; 13px horizontal padding per cell; primary values remain on one line with ellipsis if needed",
+  },
+  detailLayout: {
+    order: ["task heading", "object relationship chain", "task layer", "execution-package history", "selected execution package", "execution records", "execution report + owner review", "footer"],
+    heading: "minimum height 128px; padding 22px 20px; task identity left and current-package/attention summary right",
+    objectChain: "46px minimum height; centered horizontal sequence",
+    taskLayer: "two-column grid; wide fields span both columns",
+    packageTabs: "horizontal scroll; each tab minimum 245px × 54px",
+    packageFields: "four-column grid desktop; two columns &lt;=1080px; one column &lt;=720px",
+    executionRecord: "grid columns 28px / 66px / action / result; each row minimum 66px",
+    reportReview: "two columns desktop: report 1fr and review minmax(430px, .9fr); one column &lt;=1080px",
+    annotation: "278px popover anchored under information icon; fixed 12px from mobile viewport edges; hover/focus preview and click-to-pin",
+  },
+  responsive: {
+    breakpoint1080: "detail side summary stacks; package fields become two columns; report and review stack",
+    breakpoint720: "topbar wraps; desktop table becomes readable task cards; task layer and package fields become one column; annotation becomes fixed bottom sheet",
+    mobileViewportTarget: "390px × 844px; document must not overflow horizontally",
+  },
+};
+
+export const pageSpecification = {
+  globalNavigation: {
+    brand: "AI 项目驾驶舱",
+    prototypeLabel: "Project OS · Prototype V3",
+    items: ["任务中心", "项目总览", "风险与决策"],
+    utilityButtons: ["刷新模拟数据", "设置", "通知", "帮助", "用户菜单"],
+    note: "Only 任务中心 is implemented as the prototype's core route; the other navigation items are visual context.",
+  },
+  home: {
+    route: "/ and /#/",
+    pageTitle: "任务中心",
+    subtitle: "负责人按任务管理目标与结果；每个执行包保留一次独立尝试。",
+    panelTitle: "项目任务",
+    searchPlaceholder: "搜索项目、编号或任务名称",
+    filters: ["全部", "需要关注", "进行中", "已完成"],
+    columns: ["所属项目", "任务编号", "任务名称", "当前状态", "当前执行包", "是否需要关注"],
+    footerCopy: ["共 {filteredCount} 项任务", "模拟数据不会写入 NocoBase"],
+    interactions: ["search project/code/name", "filter by attention/active/completed", "click or press Enter/Space on a row to open task detail", "hover/focus attention to see derived risk evidence", "hover/focus/click information icon to read field definition"],
+  },
+  detail: {
+    routeTemplate: "/#/task/{task-id}",
+    canonicalExample: "/#/task/task-031",
+    pageTitle: "任务详情",
+    subtitleTemplate: "{task.code} / {task.name}",
+    sections: [
+      { id: "task-heading", title: "任务标识", content: ["任务编号", "任务状态", "任务名称", "所属项目", "当前执行包", "是否需要关注"] },
+      { id: "object-chain", title: "对象关系", content: ["项目", "任务", "任务包 × N", "执行记录", "验收与复盘"] },
+      { id: "task-layer", title: "任务层", audience: "负责人查看", content: ["任务目标", "所属项目", "当前状态", "为什么做", "验收标准"] },
+      { id: "package-history", title: "任务包历史", content: ["顺序", "任务包编号", "验收状态", "当前标识"] },
+      { id: "package-layer", title: "任务包层", audience: "执行者执行", content: ["本次具体要求", "执行角色", "使用工具", "使用模型", "推理深度", "执行时间", "Token 消耗"] },
+      { id: "execution-records", title: "执行记录", content: ["序号", "时间", "动作", "结果"] },
+      { id: "execution-report", title: "执行报告", audience: "执行者提交", content: ["完成情况", "阶段总结", "遇到问题", "自我评价", "后续建议"] },
+      { id: "owner-review", title: "负责人验收与复盘", audience: "负责人", content: ["验收结果", "需求质量", "执行质量", "改进建议", "自定义补充"] },
+    ],
+    interactions: ["switch immutable historical execution packages", "selected package controls package fields, records, report and review", "return to task list", "open field annotations"],
+  },
+};
+
+export const fieldDefinitions = {
+  project: { label: "所属项目", purpose: "确认任务服务于哪个项目目标。", source: "Project 关联记录", owner: "系统", automatic: "是" },
+  taskCode: { label: "任务编号", purpose: "稳定识别任务并关联全部执行包。", source: "任务创建记录", owner: "系统", automatic: "是" },
+  taskName: { label: "任务名称", purpose: "让负责人快速判断正在解决什么问题。", source: "任务定义", owner: "负责人", automatic: "否，由负责人角色生成" },
+  taskGoal: { label: "任务目标", purpose: "定义任务完成后必须产生的结果。", source: "项目目标与任务拆解", owner: "负责人", automatic: "否，由负责人角色生成" },
+  why: { label: "为什么做", purpose: "保留任务的决策背景，避免执行者只看动作。", source: "负责人任务拆解", owner: "负责人", automatic: "否，由负责人角色生成" },
+  criteria: { label: "验收标准", purpose: "为执行报告和验收提供共同判断依据。", source: "项目约束与任务目标", owner: "负责人", automatic: "否，由负责人角色生成" },
+  taskStatus: { label: "当前状态", purpose: "反映任务整体状态，而不是某次执行包状态。", source: "当前执行包与验收结果", owner: "系统", automatic: "是" },
+  currentPackage: { label: "当前执行包", purpose: "定位这项任务正在使用的执行尝试。", source: "Task.current_package_id", owner: "系统", automatic: "是" },
+  attention: { label: "是否需要关注", purpose: "只把 AI 无法安全继续的任务交给负责人。", source: "失败、返工、阻塞和验收事件", owner: "系统规则", automatic: "是" },
+  packageRequirement: { label: "本次具体要求", purpose: "把任务目标转成这一次可执行、可验收的要求。", source: "任务要求与上次验收反馈", owner: "负责人", automatic: "否，由负责人角色生成" },
+  role: { label: "执行角色", purpose: "记录本次执行承担的职责，不绑定具体产品。", source: "任务包分配记录", owner: "负责人", automatic: "是" },
+  tool: { label: "使用工具", purpose: "分析同一角色使用不同工具时的效率和质量。", source: "执行领取或运行配置", owner: "系统", automatic: "是" },
+  model: { label: "使用模型", purpose: "比较模型对质量、返工和耗时的影响。", source: "执行工具遥测", owner: "系统", automatic: "条件获取" },
+  reasoning: { label: "推理深度", purpose: "判断复杂任务是否使用了合适的推理配置。", source: "执行工具遥测", owner: "系统", automatic: "条件获取" },
+  time: { label: "执行时间", purpose: "识别耗时异常、阻塞和任务拆分问题。", source: "执行事件时间戳", owner: "系统", automatic: "是" },
+  token: { label: "Token 消耗", purpose: "在工具可提供时分析同类任务的资源效率。", source: "执行工具遥测", owner: "系统", automatic: "条件获取" },
+  record: { label: "执行记录", purpose: "保留能够解释结果和问题的关键执行事件。", source: "工具事件与执行者摘要", owner: "系统 / 执行者", automatic: "部分自动" },
+  completion: { label: "完成情况", purpose: "说明本次要求实际完成到什么程度。", source: "执行报告", owner: "执行者", automatic: "否，由执行者角色提交" },
+  stages: { label: "阶段总结", purpose: "解释执行路径，支持定位返工发生在哪一步。", source: "执行记录摘要", owner: "执行者", automatic: "部分自动" },
+  problems: { label: "遇到问题", purpose: "为验收和下一执行包提供事实输入。", source: "执行报告", owner: "执行者", automatic: "否，由执行者角色提交" },
+  selfReview: { label: "自我评价", purpose: "让执行者在验收前指出结果边界与不确定性。", source: "执行报告", owner: "执行者", automatic: "否，由执行者角色提交" },
+  nextSuggestion: { label: "后续建议", purpose: "沉淀下一步或补充执行的建议。", source: "执行报告", owner: "执行者", automatic: "否，由执行者角色提交" },
+  acceptance: { label: "验收结果", purpose: "决定当前执行包通过、返工还是终止。", source: "负责人验收", owner: "负责人", automatic: "否，由负责人角色判断" },
+  requirementClarity: { label: "任务要求是否清晰", purpose: "复盘需求质量是否造成执行偏差。", source: "任务包与执行报告对照", owner: "负责人", automatic: "否，由负责人角色生成" },
+  missingConditions: { label: "是否遗漏重要条件", purpose: "把遗漏条件反馈给下一次任务拆解。", source: "验收差异", owner: "负责人", automatic: "否，由负责人角色生成" },
+  processFlow: { label: "执行过程是否顺畅", purpose: "识别阻塞、工具问题和不必要步骤。", source: "执行记录", owner: "负责人", automatic: "部分自动" },
+  rework: { label: "是否出现返工", purpose: "衡量需求质量与执行稳定性。", source: "任务包数量与验收历史", owner: "系统", automatic: "是" },
+  improvement: { label: "下次任务如何优化", purpose: "形成可被后续任务直接采用的改进。", source: "负责人复盘", owner: "负责人", automatic: "否，由负责人角色生成" },
+  custom: { label: "自定义补充", purpose: "记录固定复盘结构之外的特殊事实。", source: "负责人复盘", owner: "负责人", automatic: "否" },
+};
+
+const package031 = [
+  {
+    id: "pkg-031-01", code: "PKG-031-01", status: "验收未通过", tone: "danger", started: "8月11日 09:12", ended: "8月11日 09:49", duration: "37 分钟",
+    requirement: "以任务包为中心展示创建、执行、报告和验收流程。",
+    tool: "Claude Code", model: null, reasoning: null, token: null,
+    records: [["09:12", "读取旧版需求并建立任务包页面", "完成首页和详情结构"], ["09:34", "补充执行报告与验收模块", "形成首次可演示版本"]],
+    report: { completion: "完成首次原型，但对象层级仍以任务包为主。", stages: "完成首页、详情和流程演示。", problems: "任务与执行尝试没有分层，返工历史难以解释。", selfReview: "页面完整，但不符合 AI 项目负责人的管理对象。", suggestion: "下一版先冻结 Project、Task 与 ExecutionPackage 的关系。" },
+    review: { result: "未通过", resultTone: "danger", clarity: "部分清晰：页面范围明确，但任务与任务包边界未定义。", missing: "遗漏一个任务拥有多个执行包且历史不可覆盖。", flow: "执行顺畅，但方向错误导致整体返工。", rework: "是，生成 PKG-031-02。", improvement: "先定义对象关系，再设计页面层级。", custom: "模型、推理深度和 Token 未能从工具获取，保持未获取。" },
+  },
+  {
+    id: "pkg-031-02", code: "PKG-031-02", status: "验收未通过", tone: "danger", started: "8月11日 10:05", ended: "8月11日 11:21", duration: "1 小时 16 分钟",
+    requirement: "重构为 AI 项目负责人工作台，并沿用 NocoBase 驾驶舱视觉。",
+    tool: "Codex", model: "GPT-5.6", reasoning: "高", token: "18,420",
+    records: [["10:05", "读取 NocoBase 驾驶舱视觉证据", "确认深色全局样式"], ["10:28", "重构首页与详情", "形成 AI 原生流程"], ["11:08", "完成浏览器验收", "桌面与移动端通过"]],
+    report: { completion: "完成 AI 原生工作台 V2，加入负责人验收与补充执行。", stages: "读取视觉证据、重构页面、浏览器验证并发布。", problems: "首页仍以任务包为顶层；编号、名称和描述被压成两行小字。", selfReview: "流程方向正确，但负责人阅读效率不足。", suggestion: "把任务提升为主对象，并让表格主字段保持一行可读。" },
+    review: { result: "未通过", resultTone: "danger", clarity: "清晰：AI 工作模式和视觉要求已明确。", missing: "遗漏任务与多次执行包的稳定关系。", flow: "执行过程顺畅，验收时发现信息架构缺口。", rework: "是，生成 PKG-031-03。", improvement: "首页只保留负责人核心字段；注解脱离业务数据。", custom: "保留 V2 截图作为失败基线。" },
+  },
+  {
+    id: "pkg-031-03", code: "PKG-031-03", status: "验收通过", tone: "success", started: "8月12日 00:45", ended: "8月12日 01:38", duration: "53 分钟",
+    requirement: "建立项目 → 任务 → 多个历史执行包 → 执行记录 → 验收与复盘结构；首页主字段单行可读，字段注解与模拟数据清楚区分。",
+    tool: "Codex", model: "GPT-5.6", reasoning: "高", token: null,
+    records: [["00:45", "冻结对象、字段和负例契约", "关系与缺失规则通过预检"], ["00:57", "重构任务清单与多执行包详情", "历史包可独立切换"], ["01:24", "验证注解、缺失字段和响应式布局", "核心路径通过"]],
+    report: { completion: "完成 V3 信息结构和交互原型；任务成为管理主对象，三次执行尝试均被保留。", stages: "冻结关系、重构首页、重构详情、验证字段注解和响应式布局。", problems: "执行工具没有提供本次 Token 消耗，按字段契约显示未获取。", selfReview: "对象关系、阅读密度与字段可获取性符合本轮目标。", suggestion: "下一阶段用一个低风险真实任务验证自动生成、领取、报告和验收状态流转。" },
+    review: { result: "通过", resultTone: "success", clarity: "清晰：任务对象、执行包边界和验收目标完整。", missing: "未发现影响本轮原型判断的重要遗漏。", flow: "顺畅；历史失败被直接用于 V3 约束。", rework: "是，共 3 个执行包；历史均保留。", improvement: "真实开发前先验证工具遥测能否稳定返回模型、推理深度和 Token。", custom: "本结果只证明产品结构可用，不证明 NocoBase 已具备这些字段。" },
+  },
+];
+
+function onePackage({ id, code, status, tone, requirement, tool = "Codex", model = "GPT-5.6", reasoning = "高", token = null, result = "执行中" }) {
+  return {
+    id, code, status, tone, started: "8月12日 00:20", ended: status === "执行中" ? "—" : "8月12日 00:58", duration: status === "执行中" ? "38 分钟（进行中）" : "38 分钟", requirement, tool, model, reasoning, token,
+    records: [["00:20", "领取任务包并确认要求", "执行环境已就绪"], ["00:38", "完成主要执行步骤", result]],
+    report: { completion: result, stages: "领取、执行、检查并形成阶段结论。", problems: status === "阻塞" ? "外部接口连续不可用。" : "未发现阻断问题。", selfReview: status === "执行中" ? "仍在执行，尚未提交最终评价。" : "已覆盖当前要求。", suggestion: "按验收结果决定结束或生成下一执行包。" },
+    review: { result: status === "待验收" ? "待验收" : status === "执行中" ? "尚未验收" : status, resultTone: tone, clarity: "要求清晰。", missing: "当前未发现。", flow: status === "阻塞" ? "因外部依赖阻塞。" : "执行过程正常。", rework: "否。", improvement: "根据最终验收补充。", custom: "无。" },
+  };
+}
+
+export const tasks = [
+  {
+    id: "task-031", code: "TASK-031", project: "AI 项目驾驶舱建设", name: "任务中心对象层级重构", status: "已完成", tone: "success", currentPackageId: "pkg-031-03", attention: false, attentionReason: "",
+    goal: "验证任务作为管理对象、任务包作为执行尝试的完整结构。", why: "旧原型无法在任务层保留多次失败和不同方案尝试。", criteria: "首页任务主字段单行可读；三个历史包可切换；报告、验收与复盘归属明确。", packages: package031,
+  },
+  {
+    id: "task-042", code: "TASK-042", project: "AI 项目驾驶舱建设", name: "自动验收规则验证", status: "需要关注", tone: "danger", currentPackageId: "pkg-042-03", attention: true, attentionReason: "最近 2 个执行包验收未通过",
+    goal: "验证 AI 负责人何时可以自动验收，何时必须升级。", why: "避免 AI 在相同失败上无限生成补充执行包。", criteria: "连续失败达到阈值后暂停自动推进并显示事实来源。", packages: [
+      onePackage({ id: "pkg-042-01", code: "PKG-042-01", status: "验收未通过", tone: "danger", requirement: "验证基础验收规则。", result: "规则未覆盖边界条件" }),
+      onePackage({ id: "pkg-042-02", code: "PKG-042-02", status: "验收未通过", tone: "danger", requirement: "补充边界条件并再次验证。", result: "仍出现同类误判" }),
+      onePackage({ id: "pkg-042-03", code: "PKG-042-03", status: "已暂停", tone: "warning", requirement: "等待负责人确认验收边界后继续。", model: null, reasoning: null, result: "暂停自动推进" }),
+    ],
+  },
+  {
+    id: "task-039", code: "TASK-039", project: "Agent 运行治理", name: "Agent 执行记录标准化", status: "执行中", tone: "processing", currentPackageId: "pkg-039-01", attention: false, attentionReason: "",
+    goal: "统一保留可解释结果的关键执行事件。", why: "完整日志噪声过高，负责人难以理解执行过程。", criteria: "事件包含时间、动作和结果，并能解释问题来源。", packages: [onePackage({ id: "pkg-039-01", code: "PKG-039-01", status: "执行中", tone: "processing", requirement: "整理关键事件字段并制作示例。", result: "字段映射完成 70%" })],
+  },
+  {
+    id: "task-024", code: "TASK-024", project: "AI 项目驾驶舱建设", name: "字段来源与可获取性核验", status: "待验收", tone: "review", currentPackageId: "pkg-024-02", attention: false, attentionReason: "",
+    goal: "确认任务字段是否能从角色、工具或系统事件可靠获得。", why: "避免为了记录而记录，或把估算值当成真实数据。", criteria: "每个字段说明用途、来源、填写角色与自动获取条件。", packages: [
+      onePackage({ id: "pkg-024-01", code: "PKG-024-01", status: "验收未通过", tone: "danger", requirement: "整理第一版字段清单。", result: "部分字段缺少来源说明" }),
+      onePackage({ id: "pkg-024-02", code: "PKG-024-02", status: "待验收", tone: "review", requirement: "补全用途、来源、填写角色和自动获取说明。", token: "9,840", result: "字段说明已补全" }),
+    ],
+  },
+  {
+    id: "task-017", code: "TASK-017", project: "模型与成本治理", name: "模型成本采集接入评估", status: "已阻塞", tone: "warning", currentPackageId: "pkg-017-01", attention: true, attentionReason: "阻塞 27 小时，超过 24 小时阈值",
+    goal: "判断不同执行工具是否能提供模型和 Token 遥测。", why: "成本分析必须建立在可获取数据上。", criteria: "分别记录可获取、条件获取和无法获取的字段。", packages: [onePackage({ id: "pkg-017-01", code: "PKG-017-01", status: "阻塞", tone: "warning", requirement: "读取三种执行工具的遥测能力。", model: null, reasoning: null, result: "等待工具权限与接口说明" })],
+  },
+];
+```
+
+## Complete source: src/App.jsx
+
+```jsx
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowsClockwise,
+  Bell,
+  CaretDown,
+  CaretRight,
+  Check,
+  CheckCircle,
+  Clock,
+  Cube,
+  DotsThree,
+  FileText,
+  FolderSimple,
+  Gear,
+  GitBranch,
+  Info,
+  ListChecks,
+  MagnifyingGlass,
+  Package,
+  Question,
+  Robot,
+  SealCheck,
+  SquaresFour,
+  Target,
+  UserCircle,
+  Warning,
+  Wrench,
+  XCircle,
+} from "@phosphor-icons/react";
+import { fieldDefinitions, tasks } from "./prototypeData.js";
+
+function go(path) {
+  window.location.hash = path;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function useRoute() {
+  const read = () =&gt; window.location.hash.replace(/^#/, "") || "/";
+  const [route, setRoute] = useState(read);
+  useEffect(() =&gt; {
+    const onHash = () =&gt; setRoute(read());
+    window.addEventListener("hashchange", onHash);
+    return () =&gt; window.removeEventListener("hashchange", onHash);
+  }, []);
+  return route;
+}
+
+function StatusTag({ tone = "default", children }) {
+  return &lt;span className={`tag tag-${tone}`}&gt;{children}&lt;/span&gt;;
+}
+
+function FieldHelp({ field }) {
+  const [pinned, setPinned] = useState(false);
+  const definition = fieldDefinitions[field];
+  if (!definition) return null;
+  return (
+    &lt;span className={`field-help ${pinned ? "pinned" : ""}`}&gt;
+      &lt;button type="button" aria-label={`查看“${definition.label}”字段说明`} aria-expanded={pinned} onClick={(event) =&gt; { event.stopPropagation(); setPinned((value) =&gt; !value); }}&gt;&lt;Info size={13} weight="bold" /&gt;&lt;/button&gt;
+      &lt;span className="field-popover" role="note" onClick={(event) =&gt; event.stopPropagation()}&gt;
+        &lt;span className="annotation-kicker"&gt;&lt;Info size={12} /&gt;字段注解&lt;/span&gt;
+        &lt;strong&gt;{definition.label}&lt;/strong&gt;
+        &lt;span&gt;&lt;b&gt;用途&lt;/b&gt;{definition.purpose}&lt;/span&gt;
+        &lt;span&gt;&lt;b&gt;来源&lt;/b&gt;{definition.source}&lt;/span&gt;
+        &lt;span&gt;&lt;b&gt;填写角色&lt;/b&gt;{definition.owner}&lt;/span&gt;
+        &lt;span&gt;&lt;b&gt;自动获取&lt;/b&gt;{definition.automatic}&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  );
+}
+
+function FieldLabel({ field, children }) {
+  return &lt;span className="field-label"&gt;{children || fieldDefinitions[field]?.label}&lt;FieldHelp field={field} /&gt;&lt;/span&gt;;
+}
+
+function TopBar({ route }) {
+  return (
+    &lt;header className="topbar"&gt;
+      &lt;div className="brand-lockup" onClick={() =&gt; go("/")}&gt;
+        &lt;Cube size={27} weight="fill" /&gt;
+        &lt;span&gt;&lt;strong&gt;AI 项目驾驶舱&lt;/strong&gt;&lt;small&gt;Project OS · Prototype V3&lt;/small&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;nav className="topnav" aria-label="驾驶舱导航"&gt;
+        &lt;button onClick={() =&gt; go("/")} className={route === "/" || route.startsWith("/task") ? "active" : ""}&gt;&lt;ListChecks size={17} /&gt;任务中心&lt;/button&gt;
+        &lt;button&gt;&lt;SquaresFour size={17} /&gt;项目总览&lt;/button&gt;
+        &lt;button&gt;&lt;Warning size={17} /&gt;风险与决策&lt;/button&gt;
+      &lt;/nav&gt;
+      &lt;div className="top-actions"&gt;
+        &lt;button aria-label="刷新模拟数据"&gt;&lt;ArrowsClockwise size={17} /&gt;&lt;/button&gt;
+        &lt;button aria-label="设置"&gt;&lt;Gear size={17} /&gt;&lt;/button&gt;
+        &lt;button className="has-alert" aria-label="通知"&gt;&lt;Bell size={17} /&gt;&lt;/button&gt;
+        &lt;button aria-label="帮助"&gt;&lt;Question size={17} /&gt;&lt;/button&gt;
+        &lt;button className="profile-button" aria-label="用户菜单"&gt;&lt;UserCircle size={19} /&gt;&lt;CaretDown size={12} /&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+  );
+}
+
+function PageTitle({ title, subtitle, back }) {
+  return (
+    &lt;div className="page-titlebar"&gt;
+      &lt;div&gt;&lt;h1&gt;{title}&lt;/h1&gt;{subtitle &amp;&amp; &lt;p&gt;{subtitle}&lt;/p&gt;}&lt;/div&gt;
+      &lt;div className="page-actions"&gt;
+        &lt;span className="prototype-chip"&gt;&lt;Robot size={14} /&gt;模拟业务数据&lt;/span&gt;
+        &lt;span className="annotation-chip"&gt;&lt;Info size={13} /&gt;字段注解&lt;/span&gt;
+        {back &amp;&amp; &lt;button className="button secondary" onClick={() =&gt; go("/")}&gt;&lt;ArrowLeft size={15} /&gt;返回任务列表&lt;/button&gt;}
+        &lt;button className="icon-button" aria-label="更多操作"&gt;&lt;DotsThree size={19} /&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+function AttentionBadge({ task }) {
+  return (
+    &lt;span className={`attention-badge ${task.attention ? "needs-attention" : "normal"}`} tabIndex={0} aria-label={task.attention ? `需要关注：${task.attentionReason}` : "无需关注"}&gt;
+      {task.attention ? &lt;Warning size={15} weight="fill" /&gt; : &lt;CheckCircle size={15} /&gt;}
+      {task.attention ? "需要关注" : "无需关注"}
+      {task.attention &amp;&amp; &lt;span className="attention-popover"&gt;&lt;b&gt;系统判定依据&lt;/b&gt;{task.attentionReason}&lt;small&gt;风险由执行与验收事实自动生成，不支持人工填写。&lt;/small&gt;&lt;/span&gt;}
+    &lt;/span&gt;
+  );
+}
+
+function TaskTable({ items }) {
+  return (
+    &lt;div className="table-scroll"&gt;
+      &lt;table className="task-table"&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th&gt;&lt;FieldLabel field="project" /&gt;&lt;/th&gt;
+            &lt;th&gt;&lt;FieldLabel field="taskCode" /&gt;&lt;/th&gt;
+            &lt;th&gt;&lt;FieldLabel field="taskName" /&gt;&lt;/th&gt;
+            &lt;th&gt;&lt;FieldLabel field="taskStatus" /&gt;&lt;/th&gt;
+            &lt;th&gt;&lt;FieldLabel field="currentPackage" /&gt;&lt;/th&gt;
+            &lt;th&gt;&lt;FieldLabel field="attention" /&gt;&lt;/th&gt;
+            &lt;th aria-label="进入详情" /&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          {items.map((task) =&gt; {
+            const currentPackage = task.packages.find((item) =&gt; item.id === task.currentPackageId);
+            return (
+              &lt;tr key={task.id} tabIndex={0} onClick={() =&gt; go(`/task/${task.id}`)} onKeyDown={(event) =&gt; (event.key === "Enter" || event.key === " ") &amp;&amp; go(`/task/${task.id}`)}&gt;
+                &lt;td data-label="项目"&gt;&lt;span className="cell-main project-cell"&gt;&lt;FolderSimple size={15} /&gt;{task.project}&lt;/span&gt;&lt;/td&gt;
+                &lt;td data-label="任务编号"&gt;&lt;span className="task-code"&gt;{task.code}&lt;/span&gt;&lt;/td&gt;
+                &lt;td data-label="任务名称"&gt;&lt;strong className="task-name"&gt;{task.name}&lt;/strong&gt;&lt;/td&gt;
+                &lt;td data-label="当前状态"&gt;&lt;StatusTag tone={task.tone}&gt;{task.status}&lt;/StatusTag&gt;&lt;/td&gt;
+                &lt;td data-label="当前执行包"&gt;&lt;span className="package-code"&gt;&lt;Package size={15} /&gt;{currentPackage.code}&lt;/span&gt;&lt;/td&gt;
+                &lt;td data-label="是否关注"&gt;&lt;AttentionBadge task={task} /&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;CaretRight size={17} /&gt;&lt;/td&gt;
+              &lt;/tr&gt;
+            );
+          })}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      {items.length === 0 &amp;&amp; &lt;div className="empty-state"&gt;&lt;MagnifyingGlass size={24} /&gt;&lt;strong&gt;没有符合条件的任务&lt;/strong&gt;&lt;span&gt;调整搜索词或筛选条件后再看。&lt;/span&gt;&lt;/div&gt;}
+    &lt;/div&gt;
+  );
+}
+
+function HomePage() {
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const filtered = useMemo(() =&gt; tasks.filter((task) =&gt; {
+    const matchesQuery = `${task.project} ${task.code} ${task.name}`.toLowerCase().includes(query.trim().toLowerCase());
+    const matchesFilter = filter === "all" || (filter === "attention" &amp;&amp; task.attention) || (filter === "active" &amp;&amp; ["执行中", "待验收"].includes(task.status)) || (filter === "completed" &amp;&amp; task.status === "已完成");
+    return matchesQuery &amp;&amp; matchesFilter;
+  }), [query, filter]);
+  const counts = { all: tasks.length, attention: tasks.filter((item) =&gt; item.attention).length, active: tasks.filter((item) =&gt; ["执行中", "待验收"].includes(item.status)).length, completed: tasks.filter((item) =&gt; item.status === "已完成").length };
+
+  return (
+    &lt;&gt;
+      &lt;PageTitle title="任务中心" subtitle="负责人按任务管理目标与结果；每个执行包保留一次独立尝试。" /&gt;
+      &lt;main className="workspace"&gt;
+        &lt;section className="panel task-list-panel"&gt;
+          &lt;div className="panel-title task-list-title"&gt;
+            &lt;div&gt;&lt;ListChecks size={18} /&gt;&lt;h2&gt;项目任务&lt;/h2&gt;&lt;StatusTag tone="processing"&gt;{filtered.length} 项&lt;/StatusTag&gt;&lt;/div&gt;
+            &lt;label className="search-box"&gt;&lt;MagnifyingGlass size={15} /&gt;&lt;input value={query} onChange={(event) =&gt; setQuery(event.target.value)} placeholder="搜索项目、编号或任务名称" /&gt;&lt;/label&gt;
+          &lt;/div&gt;
+          &lt;div className="filterbar"&gt;
+            {[
+              ["all", "全部", counts.all],
+              ["attention", "需要关注", counts.attention],
+              ["active", "进行中", counts.active],
+              ["completed", "已完成", counts.completed],
+            ].map(([id, label, count]) =&gt; &lt;button key={id} className={filter === id ? "active" : ""} onClick={() =&gt; setFilter(id)}&gt;{label}&lt;span&gt;{count}&lt;/span&gt;&lt;/button&gt;)}
+          &lt;/div&gt;
+          &lt;TaskTable items={filtered} /&gt;
+          &lt;div className="table-footer"&gt;&lt;span&gt;共 {filtered.length} 项任务&lt;/span&gt;&lt;span&gt;模拟数据不会写入 NocoBase&lt;/span&gt;&lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}
+
+function DataField({ field, value, wide = false, missing = false }) {
+  return (
+    &lt;div className={`data-field ${wide ? "wide" : ""} ${missing ? "missing" : ""}`}&gt;
+      &lt;FieldLabel field={field} /&gt;
+      &lt;strong&gt;{missing ? "未获取" : value}&lt;/strong&gt;
+      {missing &amp;&amp; &lt;small&gt;当前执行工具未提供&lt;/small&gt;}
+    &lt;/div&gt;
+  );
+}
+
+function TaskOverview({ task }) {
+  return (
+    &lt;section className="panel task-overview"&gt;
+      &lt;div className="panel-title"&gt;&lt;div&gt;&lt;Target size={18} /&gt;&lt;h2&gt;任务层&lt;/h2&gt;&lt;StatusTag tone="processing"&gt;负责人查看&lt;/StatusTag&gt;&lt;/div&gt;&lt;span&gt;任务目标不会因执行包返工而被覆盖&lt;/span&gt;&lt;/div&gt;
+      &lt;div className="task-field-grid"&gt;
+        &lt;DataField field="taskGoal" value={task.goal} wide /&gt;
+        &lt;DataField field="project" value={task.project} /&gt;
+        &lt;DataField field="taskStatus" value={task.status} /&gt;
+        &lt;DataField field="why" value={task.why} wide /&gt;
+        &lt;DataField field="criteria" value={task.criteria} wide /&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+function PackageHistory({ task, selectedId, onSelect }) {
+  return (
+    &lt;section className="panel package-history"&gt;
+      &lt;div className="panel-title"&gt;&lt;div&gt;&lt;GitBranch size={18} /&gt;&lt;h2&gt;任务包历史&lt;/h2&gt;&lt;StatusTag&gt;{task.packages.length} 次执行尝试&lt;/StatusTag&gt;&lt;/div&gt;&lt;span&gt;历史包只读保留，当前包不覆盖过去&lt;/span&gt;&lt;/div&gt;
+      &lt;div className="package-tabs" role="tablist" aria-label="任务包历史"&gt;
+        {task.packages.map((item, index) =&gt; (
+          &lt;button key={item.id} role="tab" aria-selected={selectedId === item.id} className={selectedId === item.id ? "active" : ""} onClick={() =&gt; onSelect(item.id)}&gt;
+            &lt;span&gt;{index + 1}&lt;/span&gt;&lt;strong&gt;{item.code}&lt;/strong&gt;&lt;StatusTag tone={item.tone}&gt;{item.status}&lt;/StatusTag&gt;{task.currentPackageId === item.id &amp;&amp; &lt;em&gt;当前&lt;/em&gt;}
+          &lt;/button&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+function ExecutionPackage({ item, isCurrent }) {
+  return (
+    &lt;section className="panel execution-package"&gt;
+      &lt;div className="panel-title"&gt;&lt;div&gt;&lt;Package size={18} /&gt;&lt;h2&gt;任务包层&lt;/h2&gt;&lt;StatusTag tone={item.tone}&gt;{item.status}&lt;/StatusTag&gt;{isCurrent &amp;&amp; &lt;StatusTag tone="processing"&gt;当前执行包&lt;/StatusTag&gt;}&lt;/div&gt;&lt;span&gt;一次独立执行尝试&lt;/span&gt;&lt;/div&gt;
+      &lt;div className="package-requirement"&gt;&lt;FieldLabel field="packageRequirement" /&gt;&lt;p&gt;{item.requirement}&lt;/p&gt;&lt;/div&gt;
+      &lt;div className="package-field-grid"&gt;
+        &lt;DataField field="role" value="执行者" /&gt;
+        &lt;DataField field="tool" value={item.tool} /&gt;
+        &lt;DataField field="model" value={item.model} missing={!item.model} /&gt;
+        &lt;DataField field="reasoning" value={item.reasoning} missing={!item.reasoning} /&gt;
+        &lt;DataField field="time" value={`${item.started} → ${item.ended} · ${item.duration}`} wide /&gt;
+        &lt;DataField field="token" value={item.token} missing={!item.token} /&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+function ExecutionRecords({ records }) {
+  return (
+    &lt;section className="panel record-panel"&gt;
+      &lt;div className="panel-title"&gt;&lt;div&gt;&lt;Clock size={18} /&gt;&lt;h2&gt;执行记录&lt;/h2&gt;&lt;FieldHelp field="record" /&gt;&lt;/div&gt;&lt;span&gt;只保留能解释结果的关键事件&lt;/span&gt;&lt;/div&gt;
+      &lt;div className="record-list"&gt;
+        {records.map(([time, action, result], index) =&gt; (
+          &lt;article key={`${time}-${action}`}&gt;
+            &lt;span className="record-index"&gt;{index + 1}&lt;/span&gt;&lt;time&gt;{time}&lt;/time&gt;&lt;strong&gt;{action}&lt;/strong&gt;&lt;p&gt;{result}&lt;/p&gt;
+          &lt;/article&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+function ReportSection({ report }) {
+  const rows = [
+    ["completion", report.completion], ["stages", report.stages], ["problems", report.problems], ["selfReview", report.selfReview], ["nextSuggestion", report.suggestion],
+  ];
+  return (
+    &lt;section className="panel report-panel"&gt;
+      &lt;div className="panel-title"&gt;&lt;div&gt;&lt;FileText size={18} /&gt;&lt;h2&gt;执行报告&lt;/h2&gt;&lt;StatusTag tone="processing"&gt;执行者提交&lt;/StatusTag&gt;&lt;/div&gt;&lt;span&gt;报告归属于当前所选任务包&lt;/span&gt;&lt;/div&gt;
+      &lt;div className="report-fields"&gt;
+        {rows.map(([field, value]) =&gt; &lt;div key={field}&gt;&lt;FieldLabel field={field} /&gt;&lt;p&gt;{value}&lt;/p&gt;&lt;/div&gt;)}
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+function ReviewSection({ review }) {
+  const rows = [
+    ["requirementClarity", review.clarity], ["missingConditions", review.missing], ["processFlow", review.flow], ["rework", review.rework], ["improvement", review.improvement], ["custom", review.custom],
+  ];
+  return (
+    &lt;section className="panel review-panel"&gt;
+      &lt;div className="panel-title"&gt;&lt;div&gt;&lt;SealCheck size={18} /&gt;&lt;h2&gt;负责人验收与复盘&lt;/h2&gt;&lt;StatusTag tone={review.resultTone}&gt;{review.result}&lt;/StatusTag&gt;&lt;/div&gt;&lt;span&gt;固定结构 + 自定义补充&lt;/span&gt;&lt;/div&gt;
+      &lt;div className="acceptance-result"&gt;&lt;FieldLabel field="acceptance" /&gt;&lt;strong&gt;{review.result}&lt;/strong&gt;&lt;/div&gt;
+      &lt;div className="review-group"&gt;&lt;h3&gt;需求质量&lt;/h3&gt;{rows.slice(0, 2).map(([field, value]) =&gt; &lt;div key={field}&gt;&lt;FieldLabel field={field} /&gt;&lt;p&gt;{value}&lt;/p&gt;&lt;/div&gt;)}&lt;/div&gt;
+      &lt;div className="review-group"&gt;&lt;h3&gt;执行质量&lt;/h3&gt;{rows.slice(2, 4).map(([field, value]) =&gt; &lt;div key={field}&gt;&lt;FieldLabel field={field} /&gt;&lt;p&gt;{value}&lt;/p&gt;&lt;/div&gt;)}&lt;/div&gt;
+      &lt;div className="review-group"&gt;&lt;h3&gt;改进建议&lt;/h3&gt;{rows.slice(4).map(([field, value]) =&gt; &lt;div key={field}&gt;&lt;FieldLabel field={field} /&gt;&lt;p&gt;{value}&lt;/p&gt;&lt;/div&gt;)}&lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+function TaskDetail({ task }) {
+  const [selectedPackageId, setSelectedPackageId] = useState(task.currentPackageId);
+  useEffect(() =&gt; setSelectedPackageId(task.currentPackageId), [task]);
+  const selectedPackage = task.packages.find((item) =&gt; item.id === selectedPackageId) || task.packages[0];
+  return (
+    &lt;&gt;
+      &lt;PageTitle title="任务详情" subtitle={`${task.code}　/　${task.name}`} back /&gt;
+      &lt;main className="workspace detail-workspace"&gt;
+        &lt;section className="panel detail-heading"&gt;
+          &lt;div&gt;&lt;div className="heading-meta"&gt;&lt;span className="task-code"&gt;{task.code}&lt;/span&gt;&lt;StatusTag tone={task.tone}&gt;{task.status}&lt;/StatusTag&gt;&lt;/div&gt;&lt;h2&gt;{task.name}&lt;/h2&gt;&lt;p&gt;&lt;FolderSimple size={15} /&gt;{task.project}&lt;/p&gt;&lt;/div&gt;
+          &lt;div className="detail-head-side"&gt;&lt;span&gt;&lt;FieldLabel field="currentPackage" /&gt;&lt;strong&gt;{task.packages.find((item) =&gt; item.id === task.currentPackageId)?.code}&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;&lt;FieldLabel field="attention" /&gt;&lt;AttentionBadge task={task} /&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;/section&gt;
+        &lt;div className="object-chain" aria-label="对象关系"&gt;&lt;span&gt;项目&lt;/span&gt;&lt;CaretRight /&gt;&lt;strong&gt;任务&lt;/strong&gt;&lt;CaretRight /&gt;&lt;span&gt;任务包 × {task.packages.length}&lt;/span&gt;&lt;CaretRight /&gt;&lt;span&gt;执行记录&lt;/span&gt;&lt;CaretRight /&gt;&lt;span&gt;验收与复盘&lt;/span&gt;&lt;/div&gt;
+        &lt;TaskOverview task={task} /&gt;
+        &lt;PackageHistory task={task} selectedId={selectedPackageId} onSelect={setSelectedPackageId} /&gt;
+        &lt;ExecutionPackage item={selectedPackage} isCurrent={selectedPackage.id === task.currentPackageId} /&gt;
+        &lt;ExecutionRecords records={selectedPackage.records} /&gt;
+        &lt;div className="report-review-grid"&gt;&lt;ReportSection report={selectedPackage.report} /&gt;&lt;ReviewSection review={selectedPackage.review} /&gt;&lt;/div&gt;
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}
+
+function App() {
+  const route = useRoute();
+  const taskId = route.startsWith("/task/") ? route.split("/")[2] : null;
+  const task = tasks.find((item) =&gt; item.id === taskId) || tasks[0];
+  return (
+    &lt;div className="app-shell"&gt;
+      &lt;TopBar route={route} /&gt;
+      {taskId ? &lt;TaskDetail task={task} /&gt; : &lt;HomePage /&gt;}
+      &lt;footer className="footer"&gt;&lt;span&gt;任务中心 H5 原型 V3&lt;/span&gt;&lt;span&gt;Simulation only · No NocoBase writes&lt;/span&gt;&lt;/footer&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+export { App };
+```
+
+## Complete source: src/styles.css
+
+```css
+:root {
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #d9d9d9;
+  background: #080808;
+  font-synthesis: none;
+  --topbar: #001529;
+  --topbar-active: #173452;
+  --canvas: #080808;
+  --panel: #141414;
+  --panel-2: #1f1f1f;
+  --panel-3: #242424;
+  --line: #303030;
+  --line-soft: #262626;
+  --text: #f0f0f0;
+  --muted: #8c8c8c;
+  --blue: #1677ff;
+  --green: #52c41a;
+  --orange: #fa8c16;
+  --red: #ff4d4f;
+  --purple: #9254de;
+  --cyan: #13c2c2;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--canvas); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid #69b1ff; outline-offset: 2px; }
+.app-shell { min-height: 100vh; background: var(--canvas); }
+
+.topbar { position: sticky; top: 0; z-index: 50; height: 48px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; color: white; background: var(--topbar); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.brand-lockup { height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.brand-lockup &gt; svg { color: #e6f4ff; }
+.brand-lockup span, .brand-lockup strong, .brand-lockup small { display: block; }
+.brand-lockup strong { font-size: 15px; letter-spacing: .01em; }
+.brand-lockup small { margin-top: 1px; color: #91a7bd; font-size: 8px; letter-spacing: .04em; }
+.topnav { height: 100%; display: flex; align-items: center; gap: 4px; }
+.topnav button { height: 34px; padding: 0 13px; display: flex; align-items: center; gap: 7px; border: 0; border-radius: 3px; background: transparent; color: #b6c6d7; font-size: 12px; cursor: pointer; }
+.topnav button:hover, .topnav button.active { color: white; background: var(--topbar-active); }
+.top-actions { height: 100%; padding: 0 13px; display: flex; align-items: center; gap: 2px; }
+.top-actions &gt; button { position: relative; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 3px; background: transparent; color: #b6c6d7; cursor: pointer; }
+.top-actions &gt; button:hover { color: white; background: rgba(255,255,255,.08); }
+.top-actions .has-alert::after { content: ""; position: absolute; top: 7px; right: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+.top-actions .profile-button { width: 44px; display: flex; gap: 3px; }
+
+.page-titlebar { min-height: 66px; padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #222; background: #181818; }
+.page-titlebar h1 { margin: 0; color: var(--text); font-size: 19px; line-height: 1.4; }
+.page-titlebar p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.page-actions { display: flex; align-items: center; gap: 8px; }
+.prototype-chip, .annotation-chip { min-height: 28px; padding: 5px 9px; display: inline-flex; align-items: center; gap: 5px; border-radius: 4px; font-size: 10px; white-space: nowrap; }
+.prototype-chip { border: 1px solid #3b3b3b; color: #bfbfbf; background: #222; }
+.annotation-chip { border: 1px solid #15395b; color: #91caff; background: #111d2c; }
+.workspace, .footer { width: min(1480px, calc(100% - 32px)); margin: 0 auto; }
+.workspace { padding: 16px 0 30px; }
+.panel { position: relative; margin-bottom: 16px; border: 1px solid #262626; border-radius: 7px; background: var(--panel); box-shadow: 0 2px 4px rgba(0,0,0,.16); }
+.panel-title { min-height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--line); }
+.panel-title &gt; div { display: flex; align-items: center; gap: 8px; }
+.panel-title svg { color: #8c8c8c; }
+.panel-title h2 { margin: 0; color: var(--text); font-size: 14px; font-weight: 650; }
+.panel-title &gt; span { color: var(--muted); font-size: 10px; }
+.button { min-height: 32px; padding: 0 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; border-radius: 4px; font-size: 11px; cursor: pointer; }
+.button.secondary { border-color: #424242; background: #1f1f1f; }
+.button.secondary:hover { color: #69b1ff; border-color: #1677ff; }
+.icon-button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #424242; border-radius: 4px; background: #1f1f1f; cursor: pointer; }
+.icon-button:hover { border-color: #1668dc; color: #69b1ff; }
+.tag { width: fit-content; display: inline-flex; align-items: center; padding: 1px 7px; border: 1px solid #434343; border-radius: 4px; color: #bfbfbf; background: #1f1f1f; font-size: 10px; line-height: 20px; white-space: nowrap; }
+.tag-processing { color: #69b1ff; border-color: #15395b; background: #111d2c; }
+.tag-success { color: #95de64; border-color: #274916; background: #162312; }
+.tag-warning { color: #ffc069; border-color: #594214; background: #2b2111; }
+.tag-danger { color: #ff7875; border-color: #5c2223; background: #2a1215; }
+.tag-review { color: #b37feb; border-color: #3e2069; background: #1a1325; }
+
+.field-label { display: inline-flex; align-items: center; gap: 5px; color: #8c8c8c; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.field-help { position: relative; display: inline-flex; align-items: center; vertical-align: middle; }
+.field-help &gt; button { width: 17px; height: 17px; padding: 0; display: grid; place-items: center; border: 1px solid #15395b; border-radius: 50%; color: #69b1ff; background: #111d2c; cursor: help; }
+.field-help &gt; button:hover, .field-help.pinned &gt; button { color: white; border-color: #1677ff; background: #1677ff; }
+.field-popover { position: absolute; z-index: 90; left: 50%; top: calc(100% + 8px); width: 278px; padding: 12px; display: none; transform: translateX(-50%); border: 1px solid #315a82; border-radius: 6px; color: #d9e8f7; background: #0f1c2a; box-shadow: 0 12px 36px rgba(0,0,0,.52); white-space: normal; }
+.field-help:hover .field-popover, .field-help:focus-within .field-popover, .field-help.pinned .field-popover { display: grid; gap: 7px; }
+.field-popover::before { content: ""; position: absolute; left: calc(50% - 5px); top: -6px; width: 9px; height: 9px; transform: rotate(45deg); border-top: 1px solid #315a82; border-left: 1px solid #315a82; background: #0f1c2a; }
+.field-popover .annotation-kicker { display: inline-flex; align-items: center; gap: 4px; color: #69b1ff; font-size: 9px; letter-spacing: .04em; }
+.field-popover &gt; strong { color: white; font-size: 13px; }
+.field-popover &gt; span:not(.annotation-kicker) { display: grid; grid-template-columns: 62px 1fr; gap: 7px; color: #b8c5d1; font-size: 10px; line-height: 1.5; }
+.field-popover b { color: #7da9d2; font-weight: 600; }
+
+.task-list-panel { min-height: 480px; }
+.task-list-title { background: #171717; }
+.search-box { width: 300px; height: 32px; padding: 0 10px; display: flex; align-items: center; gap: 8px; border: 1px solid #424242; border-radius: 4px; background: #1f1f1f; }
+.search-box input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: #d9d9d9; font-size: 12px; }
+.search-box input::placeholder { color: #686868; }
+.filterbar { height: 46px; padding: 0 16px; display: flex; align-items: end; gap: 24px; border-bottom: 1px solid var(--line); }
+.filterbar button { height: 46px; padding: 0 1px; display: flex; align-items: center; gap: 7px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #9a9a9a; font-size: 12px; cursor: pointer; }
+.filterbar button span { min-width: 20px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 9px; color: #999; background: #262626; font-size: 9px; }
+.filterbar button.active { color: #69b1ff; border-bottom-color: #1677ff; }
+.filterbar button.active span { color: #91caff; background: #112a45; }
+.table-scroll { overflow-x: auto; padding: 14px 16px 0; }
+.task-table { width: 100%; min-width: 1080px; border-collapse: collapse; table-layout: fixed; }
+.task-table th { height: 43px; padding: 0 13px; color: #bfbfbf; background: #1f1f1f; border-bottom: 1px solid #3a3a3a; text-align: left; font-size: 12px; font-weight: 600; }
+.task-table th:nth-child(1) { width: 20%; }
+.task-table th:nth-child(2) { width: 11%; }
+.task-table th:nth-child(3) { width: 28%; }
+.task-table th:nth-child(4) { width: 12%; }
+.task-table th:nth-child(5) { width: 16%; }
+.task-table th:nth-child(6) { width: 13%; }
+.task-table th:last-child { width: 34px; }
+.task-table th:first-child .field-popover { left: 0; transform: none; }
+.task-table th:first-child .field-popover::before { left: 77px; }
+.task-table th:nth-child(6) .field-popover { left: auto; right: 0; transform: none; }
+.task-table th:nth-child(6) .field-popover::before { left: auto; right: 58px; }
+.task-table td { height: 64px; padding: 0 13px; color: #c9c9c9; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+.task-table tbody tr { cursor: pointer; transition: background .15s; }
+.task-table tbody tr:hover { background: #1d1d1d; }
+.task-table td &gt; *:not(.field-help) { max-width: 100%; }
+.cell-main, .package-code { display: flex; align-items: center; gap: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell-main svg, .package-code svg { flex: 0 0 auto; color: #6f93b5; }
+.project-cell { color: #d2d2d2; }
+.task-code { display: inline-block; color: #69b1ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; white-space: nowrap; }
+.task-name { display: block; color: #f0f0f0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.package-code { color: #d6d6d6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.attention-badge { position: relative; width: fit-content; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+.attention-badge.normal { color: #95de64; }
+.attention-badge.needs-attention { color: #ff7875; cursor: help; }
+.attention-popover { position: absolute; z-index: 80; right: 0; top: calc(100% + 8px); width: 255px; padding: 11px; display: none; border: 1px solid #5c2223; border-radius: 6px; color: #e8b5b4; background: #2a1215; box-shadow: 0 12px 30px rgba(0,0,0,.45); white-space: normal; }
+.attention-badge:hover .attention-popover, .attention-badge:focus .attention-popover { display: grid; gap: 6px; }
+.attention-popover b { color: #ff7875; }
+.attention-popover small { color: #a37b7b; line-height: 1.5; }
+.table-footer { min-height: 50px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; color: #737373; font-size: 10px; }
+.empty-state { min-height: 250px; display: grid; place-content: center; justify-items: center; gap: 8px; color: #666; }
+.empty-state strong { color: #a7a7a7; font-size: 13px; }
+.empty-state span { font-size: 11px; }
+
+.detail-workspace { padding-top: 16px; }
+.detail-heading { min-height: 128px; padding: 22px 20px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.heading-meta { display: flex; align-items: center; gap: 9px; }
+.detail-heading h2 { margin: 11px 0 8px; color: white; font-size: 23px; }
+.detail-heading p { margin: 0; display: flex; align-items: center; gap: 7px; color: #8c8c8c; font-size: 12px; }
+.detail-head-side { display: grid; grid-template-columns: auto auto; border: 1px solid #303030; border-radius: 6px; background: #181818; }
+.detail-head-side &gt; span { min-width: 190px; min-height: 72px; padding: 13px 16px; display: grid; align-content: center; gap: 8px; border-right: 1px solid #303030; }
+.detail-head-side &gt; span:last-child { border-right: 0; }
+.detail-head-side strong { color: #f0f0f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.object-chain { min-height: 46px; margin-bottom: 16px; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid #26384b; border-radius: 7px; color: #75889a; background: #111820; font-size: 11px; }
+.object-chain strong { color: #91caff; }
+.object-chain svg { color: #40566a; }
+
+.task-field-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.data-field { min-height: 90px; padding: 17px 18px; display: grid; align-content: start; gap: 10px; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.data-field:nth-child(2n) { border-right: 0; }
+.data-field.wide { grid-column: 1 / -1; border-right: 0; }
+.data-field strong { color: #e2e2e2; font-size: 13px; font-weight: 550; line-height: 1.75; }
+.data-field.missing strong { width: fit-content; padding: 2px 8px; border: 1px dashed #595959; border-radius: 4px; color: #8c8c8c; background: #1d1d1d; font-weight: 500; }
+.data-field.missing small { color: #666; font-size: 9px; }
+
+.package-history .panel-title { background: #171717; }
+.package-tabs { padding: 14px 16px; display: flex; gap: 10px; overflow-x: auto; }
+.package-tabs &gt; button { position: relative; min-width: 245px; height: 54px; padding: 0 12px; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 9px; border: 1px solid #3a3a3a; border-radius: 5px; background: #191919; text-align: left; cursor: pointer; }
+.package-tabs &gt; button:hover { border-color: #1668dc; }
+.package-tabs &gt; button.active { border-color: #1677ff; background: #111d2c; box-shadow: inset 3px 0 #1677ff; }
+.package-tabs &gt; button &gt; span { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; color: #91caff; background: #112a45; font-size: 10px; }
+.package-tabs &gt; button strong { color: #e7e7e7; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; }
+.package-tabs &gt; button em { position: absolute; right: 7px; top: -8px; padding: 1px 6px; border: 1px solid #15395b; border-radius: 8px; color: #69b1ff; background: #111d2c; font-size: 8px; font-style: normal; }
+.package-requirement { min-height: 96px; padding: 17px 18px; border-bottom: 1px solid var(--line); background: #111820; }
+.package-requirement p { margin: 9px 0 0; color: #e0e5ea; font-size: 13px; line-height: 1.75; }
+.package-field-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.package-field-grid .data-field { min-height: 96px; }
+.package-field-grid .data-field:nth-child(2n) { border-right: 1px solid var(--line-soft); }
+.package-field-grid .data-field:nth-child(4n) { border-right: 0; }
+.package-field-grid .data-field.wide { grid-column: span 3; border-right: 1px solid var(--line-soft); }
+
+.record-list { padding: 4px 16px 12px; }
+.record-list article { min-height: 66px; display: grid; grid-template-columns: 28px 66px minmax(260px,.9fr) minmax(320px,1.3fr); align-items: center; gap: 12px; border-bottom: 1px solid var(--line-soft); }
+.record-list article:last-child { border-bottom: 0; }
+.record-index { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid #15395b; border-radius: 50%; color: #69b1ff; background: #111d2c; font-size: 10px; }
+.record-list time { color: #777; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+.record-list strong { color: #dcdcdc; font-size: 12px; }
+.record-list p { margin: 0; color: #8d8d8d; font-size: 11px; line-height: 1.6; }
+
+.report-review-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(430px,.9fr); gap: 16px; align-items: start; }
+.report-review-grid &gt; .panel { margin-bottom: 0; }
+.report-fields &gt; div { min-height: 82px; padding: 15px 17px; border-bottom: 1px solid var(--line-soft); }
+.report-fields &gt; div:last-child { border-bottom: 0; }
+.report-fields p, .review-group p { margin: 8px 0 0; color: #bcbcbc; font-size: 12px; line-height: 1.75; }
+.acceptance-result { min-height: 68px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: #111820; }
+.acceptance-result strong { color: #f0f0f0; font-size: 16px; }
+.review-group { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.review-group:last-child { border-bottom: 0; }
+.review-group h3 { margin: 0 0 5px; color: #91caff; font-size: 12px; }
+.review-group &gt; div { padding: 9px 0; border-bottom: 1px solid #242424; }
+.review-group &gt; div:last-child { border-bottom: 0; }
+
+.footer { padding: 14px 0 24px; display: flex; justify-content: space-between; border-top: 1px solid #1f1f1f; color: #555; font-size: 9px; }
+
+@media (max-width: 1080px) {
+  .topnav button { padding-inline: 9px; }
+  .detail-heading { align-items: flex-start; }
+  .detail-head-side { grid-template-columns: 1fr; }
+  .detail-head-side &gt; span { min-width: 210px; border-right: 0; border-bottom: 1px solid #303030; }
+  .detail-head-side &gt; span:last-child { border-bottom: 0; }
+  .package-field-grid { grid-template-columns: repeat(2, 1fr); }
+  .package-field-grid .data-field:nth-child(2n) { border-right: 0; }
+  .package-field-grid .data-field.wide { grid-column: 1 / -1; border-right: 0; }
+  .report-review-grid { grid-template-columns: 1fr; }
+  .record-list article { grid-template-columns: 28px 55px 1fr; padding: 10px 0; }
+  .record-list p { grid-column: 3; }
+}
+
+@media (max-width: 720px) {
+  .topbar { height: auto; grid-template-columns: 1fr auto; }
+  .brand-lockup { height: 46px; padding-left: 12px; }
+  .brand-lockup small { display: none; }
+  .topnav { grid-column: 1 / -1; grid-row: 2; padding: 0 8px 6px; overflow-x: auto; }
+  .topnav button { min-width: 42px; height: 32px; flex: 1; justify-content: center; font-size: 10px; }
+  .top-actions { padding-right: 7px; }
+  .top-actions &gt; button:nth-child(-n+3) { display: none; }
+  .page-titlebar { align-items: flex-start; padding: 12px; }
+  .page-titlebar h1 { font-size: 17px; }
+  .page-titlebar p { max-width: 250px; font-size: 11px; line-height: 1.5; }
+  .prototype-chip, .annotation-chip { display: none; }
+  .page-actions .button { font-size: 0; padding: 0 8px; }
+  .page-actions .button svg { margin: 0; }
+  .workspace, .footer { width: calc(100% - 20px); }
+  .task-list-title { min-height: 94px; padding: 11px 13px; display: grid; align-content: center; }
+  .task-list-title &gt; div { justify-content: space-between; }
+  .search-box { width: 100%; }
+  .filterbar { gap: 20px; overflow-x: auto; }
+  .filterbar button { flex: 0 0 auto; }
+  .table-scroll { padding: 7px 0 0; overflow: visible; }
+  .task-table { min-width: 0; }
+  .task-table thead { display: none; }
+  .task-table tbody { display: block; }
+  .task-table tr { position: relative; display: grid; grid-template-columns: 1fr auto; padding: 15px 14px; border-bottom: 1px solid var(--line); }
+  .task-table td { height: auto; min-width: 0; padding: 4px 0; border: 0; font-size: 13px; }
+  .task-table td::before { display: block; margin-bottom: 4px; color: #666; font-size: 9px; }
+  .task-table td:nth-child(1) { grid-column: 1 / -1; }
+  .task-table td:nth-child(1)::before { content: "项目"; }
+  .task-table td:nth-child(2) { grid-column: 1; }
+  .task-table td:nth-child(2)::before { content: "任务编号"; }
+  .task-table td:nth-child(3) { grid-column: 1 / -1; padding-block: 8px; }
+  .task-table td:nth-child(3)::before { content: "任务名称"; }
+  .task-table td:nth-child(4) { grid-column: 2; grid-row: 2; justify-self: end; }
+  .task-table td:nth-child(4)::before { content: "状态"; text-align: right; }
+  .task-table td:nth-child(5) { grid-column: 1; }
+  .task-table td:nth-child(5)::before { content: "当前执行包"; }
+  .task-table td:nth-child(6) { grid-column: 2; justify-self: end; }
+  .task-table td:nth-child(6)::before { content: "是否关注"; text-align: right; }
+  .task-table td:nth-child(7) { position: absolute; right: 10px; top: 17px; }
+  .task-name { font-size: 15px; white-space: normal; line-height: 1.5; }
+  .attention-popover { right: -4px; width: 235px; }
+  .table-footer { padding-inline: 13px; }
+  .detail-heading { min-height: 0; padding: 18px 16px; display: block; }
+  .detail-heading h2 { font-size: 20px; }
+  .detail-head-side { margin-top: 18px; grid-template-columns: 1fr; }
+  .detail-head-side &gt; span { min-width: 0; min-height: 65px; }
+  .object-chain { justify-content: flex-start; overflow-x: auto; white-space: nowrap; }
+  .task-overview .panel-title &gt; span, .package-history .panel-title &gt; span, .execution-package .panel-title &gt; span, .record-panel .panel-title &gt; span, .report-panel .panel-title &gt; span, .review-panel .panel-title &gt; span { display: none; }
+  .task-field-grid { grid-template-columns: 1fr; }
+  .data-field, .data-field.wide { grid-column: auto; min-height: 82px; border-right: 0; }
+  .field-popover { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; transform: none; }
+  .field-popover::before { display: none; }
+  .package-tabs { padding: 12px; }
+  .package-tabs &gt; button { min-width: 226px; }
+  .package-field-grid { grid-template-columns: 1fr; }
+  .package-field-grid .data-field, .package-field-grid .data-field.wide { grid-column: auto; border-right: 0; }
+  .record-list article { grid-template-columns: 28px 48px 1fr; gap: 8px; }
+  .record-list p { grid-column: 1 / -1; padding-left: 84px; }
+  .report-review-grid { grid-template-columns: 1fr; }
+  .footer { display: grid; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+```
+
+## Complete source: index.html
+
+```html
+&lt;!doctype html&gt;
+&lt;html lang="zh-CN"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;meta name="description" content="以任务为主对象、保留多次执行包历史的 AI 项目负责人工作台原型 V3" /&gt;
+    &lt;meta name="ai-readable-source" content="/" /&gt;
+    &lt;link rel="canonical" href="https://indivisualhub-hue.github.io/task-package-center-ai/" /&gt;
+    &lt;link rel="alternate" type="text/markdown" title="AI-readable complete source" href="./ai-source.md" /&gt;
+    &lt;link rel="alternate" type="application/json" title="AI-readable structured source" href="./ai-source.json" /&gt;
+    &lt;link rel="help" type="text/plain" title="LLM source index" href="./llms.txt" /&gt;
+    &lt;script type="application/ld+json"&gt;
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "任务中心 V3 · AI 项目驾驶舱",
+        "applicationCategory": "ProjectManagementApplication",
+        "isAccessibleForFree": true,
+        "description": "模拟项目、任务、多次执行包、执行记录、验收与复盘的 AI 项目负责人工作台原型。",
+        "subjectOf": [
+          { "@type": "DigitalDocument", "name": "AI-readable complete source", "encodingFormat": "text/markdown", "url": "./ai-source.md" },
+          { "@type": "DataDownload", "name": "AI-readable structured source", "encodingFormat": "application/json", "contentUrl": "./ai-source.json" }
+        ]
+      }
+    &lt;/script&gt;
+    &lt;!-- AI_READABLE_SOURCE_START --&gt;
+    &lt;script id="ai-readable-prototype-source" type="application/json"&gt;
+      {"generationStatus":"Run node scripts/generate-ai-source.mjs before serving or building."}
+    &lt;/script&gt;
+&lt;!-- AI_READABLE_SOURCE_END --&gt;
+    &lt;style&gt;
+      .ai-readable-machine-source {
+        position: absolute;
+        left: -10000px;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: pre-wrap;
+      }
+    &lt;/style&gt;
+    &lt;title&gt;任务中心 V3 · AI 项目驾驶舱&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- AI_READABLE_BODY_START --&gt;
+    &lt;section class="ai-readable-machine-source" data-ai-readable-source="complete"&gt;
+      Run node scripts/generate-ai-source.mjs before serving or building.
+    &lt;/section&gt;
+    &lt;!-- AI_READABLE_BODY_END --&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+    &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+```
+
+      </pre>
+    </section>
+    <!-- AI_READABLE_BODY_END -->
+    <div id="root"></div>
+  </body>
+</html>
