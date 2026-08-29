@@ -18,6 +18,7 @@
     "test:legacy-reconnect": "node scripts/test-legacy-client-reconnect.mjs",
     "read:after": "node scripts/read-after.mjs",
     "capture:deployment": "node scripts/capture-deployment-evidence.mjs",
+    "reconcile:retired-project-relations": "node scripts/reconcile-retired-project-relations.mjs",
     "rollback:nocobase": "node scripts/rollback-nocobase.mjs"
   },
   "dependencies": {
