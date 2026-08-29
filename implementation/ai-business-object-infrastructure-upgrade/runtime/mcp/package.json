@@ -1,0 +1,29 @@
+{
+  "name": "middle-platform-unified-business-data-mcp",
+  "version": "0.4.5",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/start.mjs",
+    "test": "node --test test/*.test.mjs",
+    "read:before": "node scripts/read-before.mjs",
+    "probe:control": "node scripts/probe-control-plane.mjs",
+    "provision:nocobase": "node scripts/provision-nocobase.mjs",
+    "test:live-local": "node scripts/live-local-test.mjs",
+    "configure:railway": "node scripts/configure-railway.mjs",
+    "test:remote": "node scripts/remote-live-test.mjs",
+    "test:legacy-reconnect": "node scripts/test-legacy-client-reconnect.mjs",
+    "read:after": "node scripts/read-after.mjs",
+    "capture:deployment": "node scripts/capture-deployment-evidence.mjs",
+    "rollback:nocobase": "node scripts/rollback-nocobase.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "express": "5.2.1",
+    "jose": "6.2.8",
+    "zod": "4.4.3"
+  }
+}
