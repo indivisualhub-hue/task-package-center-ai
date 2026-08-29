@@ -1,0 +1,86 @@
+{
+  "thread": {
+    "id": "01a09999-0000-0000-0000-000000000001",
+    "title": "聊天记录四表隔离验收",
+    "source_system": "Codex Desktop",
+    "account_range_alias": "isolated-staging-test",
+    "archive_confirmed": true
+  },
+  "messages": [
+    {
+      "id": "test-message-001",
+      "sequence": 1,
+      "created_at": "2026-08-30T00:00:01Z",
+      "role": "user",
+      "phase": "input",
+      "content": [{ "type": "text", "text": "开始隔离测试，关键词是紫藤验收词。" }]
+    },
+    {
+      "id": "test-message-002",
+      "sequence": 2,
+      "created_at": "2026-08-30T00:00:02Z",
+      "role": "assistant",
+      "phase": "final",
+      "content": [{ "type": "output_text", "text": "收到，先检查数据合同。" }]
+    },
+    {
+      "id": "test-message-003",
+      "sequence": 3,
+      "created_at": "2026-08-30T00:00:03Z",
+      "role": "user",
+      "phase": "input",
+      "content": [{ "type": "input_text", "text": "请确认不会保存隐藏内容。" }]
+    },
+    {
+      "id": "test-message-004",
+      "sequence": 4,
+      "created_at": "2026-08-30T00:00:04Z",
+      "role": "assistant",
+      "phase": "final",
+      "content": [
+        { "type": "text", "text": "只保存可见回复，并登记一个合成附件。" },
+        { "type": "attachment", "id": "test-attachment-001", "path": "synthetic-attachment.txt", "filename": "synthetic-attachment.txt", "mime": "text/plain" }
+      ]
+    },
+    {
+      "id": "hidden-tool-001",
+      "sequence": 5,
+      "created_at": "2026-08-30T00:00:05Z",
+      "role": "tool",
+      "phase": "tool",
+      "content": [{ "type": "text", "text": "HIDDEN_TOOL_RESULT_MUST_NOT_PERSIST" }]
+    },
+    {
+      "id": "test-message-005",
+      "sequence": 6,
+      "created_at": "2026-08-30T00:00:06Z",
+      "role": "user",
+      "phase": "input",
+      "content": [{ "type": "text", "text": "再查一次紫藤验收词，应当正好命中两条消息。" }]
+    },
+    {
+      "id": "test-message-006",
+      "sequence": 7,
+      "created_at": "2026-08-30T00:00:07Z",
+      "role": "assistant",
+      "phase": "final",
+      "content": [{ "type": "text", "text": "关键词命中数量会由独立查询核对。" }]
+    },
+    {
+      "id": "test-message-007",
+      "sequence": 8,
+      "created_at": "2026-08-30T00:00:08Z",
+      "role": "user",
+      "phase": "input",
+      "content": [{ "type": "text", "text": "完成后清空所有测试记录和对象。" }]
+    },
+    {
+      "id": "test-message-008",
+      "sequence": 9,
+      "created_at": "2026-08-30T00:00:09Z",
+      "role": "assistant",
+      "phase": "final",
+      "content": [{ "type": "text", "text": "验收完成后按精确编号清理并验证不可读取。" }]
+    }
+  ]
+}

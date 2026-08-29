@@ -1,0 +1,212 @@
+{
+  "result": "PASS",
+  "environment": "isolated-staging",
+  "completed_at": "2026-08-29T19:03:54.250Z",
+  "page": {
+    "title": "聊天记录",
+    "route": "/admin/ztchatpage01",
+    "page_uid": "ztchatpage01",
+    "parent_route_id": 383791878242304
+  },
+  "tabs": [
+    {
+      "key": "chat_records_conversations",
+      "title": "会话表",
+      "grid_uid": "ztchatconv01",
+      "route_id": 383791878242305,
+      "collection": "zt_chat_v01_conversations",
+      "visible_fields": [
+        "data_type",
+        "conversation_key",
+        "source_system",
+        "account_range_alias",
+        "source_thread_ref",
+        "title",
+        "manual_archive_confirmation",
+        "ingest_status",
+        "first_ingest_batch",
+        "createdAt",
+        "updatedAt"
+      ],
+      "schema_sha256": "de878c06fa6a8bcd7befd79a1b2c686258c48f17e634a227f943978fbbaacef8"
+    },
+    {
+      "key": "chat_records_messages",
+      "title": "消息表",
+      "grid_uid": "ztchatmsg001",
+      "route_id": 383791880339456,
+      "collection": "zt_chat_v01_messages",
+      "visible_fields": [
+        "data_type",
+        "message_key",
+        "conversation_ref",
+        "source_message_id",
+        "source_sequence",
+        "source_occurred_at",
+        "role",
+        "phase",
+        "visible_original_text",
+        "original_visible_content_json",
+        "content_bytes",
+        "original_sha256",
+        "first_ingest_batch",
+        "createdAt"
+      ],
+      "schema_sha256": "9644b6646b9a9969725b140e6a63c7258d9846387fc1256a300ef175a619ece5"
+    },
+    {
+      "key": "chat_records_attachments",
+      "title": "附件表",
+      "grid_uid": "ztchatatt001",
+      "route_id": 383791880339457,
+      "collection": "zt_chat_v01_assets",
+      "visible_fields": [
+        "data_type",
+        "asset_key",
+        "message_ref",
+        "source_attachment_id",
+        "message_sequence",
+        "original_filename",
+        "mime",
+        "bytes",
+        "sha256",
+        "r2_object_key",
+        "first_ingest_batch",
+        "createdAt"
+      ],
+      "schema_sha256": "31eca160a09ee037cacbfe48a3f3be0e1345c0f0a8651407f20518331edbcd87"
+    },
+    {
+      "key": "chat_records_ingest_ledger",
+      "title": "导入台账",
+      "grid_uid": "ztchatled001",
+      "route_id": 383791880339458,
+      "collection": "zt_chat_v01_ingest_ledger",
+      "visible_fields": [
+        "data_type",
+        "ingest_key",
+        "conversation_ref",
+        "source_system",
+        "source_thread_ref",
+        "source_file_sha256",
+        "source_file_bytes",
+        "parser_version",
+        "plane_approval_ref",
+        "expected_count",
+        "written_count",
+        "deduplicated_count",
+        "failed_count",
+        "attachment_count",
+        "status",
+        "failure_summary",
+        "canonical_sha256",
+        "started_at",
+        "completed_at",
+        "evidence_reference",
+        "createdAt"
+      ],
+      "schema_sha256": "aae4a14f1228ddee0c49f738cae14774fef96904940923a63da0bc8110176eef"
+    }
+  ],
+  "counts": [
+    {
+      "collection": "zt_chat_v01_conversations",
+      "formal": 0,
+      "test": 1
+    },
+    {
+      "collection": "zt_chat_v01_messages",
+      "formal": 0,
+      "test": 8
+    },
+    {
+      "collection": "zt_chat_v01_assets",
+      "formal": 0,
+      "test": 1
+    },
+    {
+      "collection": "zt_chat_v01_ingest_ledger",
+      "formal": 0,
+      "test": 3
+    }
+  ],
+  "roles": [
+    "admin",
+    "chatgpt_project_os_readonly_v01",
+    "chatgpt_action_task_rw_v01"
+  ],
+  "route_role_maps": [
+    {
+      "role_name": "admin",
+      "desktop_route_id": 383791878242304
+    },
+    {
+      "role_name": "chatgpt_project_os_readonly_v01",
+      "desktop_route_id": 383791878242304
+    },
+    {
+      "role_name": "chatgpt_action_task_rw_v01",
+      "desktop_route_id": 383791878242304
+    },
+    {
+      "role_name": "admin",
+      "desktop_route_id": 383791878242305
+    },
+    {
+      "role_name": "chatgpt_project_os_readonly_v01",
+      "desktop_route_id": 383791878242305
+    },
+    {
+      "role_name": "chatgpt_action_task_rw_v01",
+      "desktop_route_id": 383791878242305
+    },
+    {
+      "role_name": "chatgpt_project_os_readonly_v01",
+      "desktop_route_id": 383791880339456
+    },
+    {
+      "role_name": "chatgpt_action_task_rw_v01",
+      "desktop_route_id": 383791880339456
+    },
+    {
+      "role_name": "admin",
+      "desktop_route_id": 383791880339456
+    },
+    {
+      "role_name": "chatgpt_action_task_rw_v01",
+      "desktop_route_id": 383791880339457
+    },
+    {
+      "role_name": "admin",
+      "desktop_route_id": 383791880339457
+    },
+    {
+      "role_name": "chatgpt_project_os_readonly_v01",
+      "desktop_route_id": 383791880339457
+    },
+    {
+      "role_name": "chatgpt_action_task_rw_v01",
+      "desktop_route_id": 383791880339458
+    },
+    {
+      "role_name": "admin",
+      "desktop_route_id": 383791880339458
+    },
+    {
+      "role_name": "chatgpt_project_os_readonly_v01",
+      "desktop_route_id": 383791880339458
+    }
+  ],
+  "guarantees": {
+    "top_level_visible": true,
+    "tab_count": 4,
+    "default_data_type": "正式记录",
+    "filter_available": true,
+    "create_edit_delete_absent": true,
+    "records_written": 0,
+    "data_permissions_changed": false,
+    "route_visibility_scoped": true,
+    "production_changed": false
+  },
+  "secrets_recorded": false
+}

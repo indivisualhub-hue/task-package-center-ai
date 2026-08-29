@@ -1,0 +1,2735 @@
+{
+  "captured_at": "2026-08-29T19:18:24.110Z",
+  "collections": [
+    {
+      "name": "zt_chat_v01_conversations",
+      "title": "聊天记录｜会话表",
+      "titleField": "conversation_key",
+      "fields": [
+        {
+          "name": "id",
+          "key": "g7l1dw84s5m",
+          "type": "snowflakeId",
+          "interface": "snowflakeId",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "number",
+            "title": "ID",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "separator": "0.00",
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "primaryKey": true,
+          "allowNull": false,
+          "autoIncrement": false,
+          "__sort": 1
+        },
+        {
+          "name": "createdAt",
+          "key": "mu97twhlwq5",
+          "type": "date",
+          "interface": "createdAt",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "datetime",
+            "title": "Created at",
+            "x-component": "DatePicker",
+            "x-read-pretty": true
+          },
+          "field": "createdAt",
+          "__sort": 2
+        },
+        {
+          "name": "createdBy",
+          "key": "wiy270djupu",
+          "type": "belongsTo",
+          "interface": "createdBy",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "object",
+            "title": "Created by",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "fieldNames": {
+                "value": "id",
+                "label": "nickname"
+              }
+            },
+            "x-read-pretty": true
+          },
+          "target": "users",
+          "foreignKey": "createdById",
+          "targetKey": "id",
+          "__sort": 3
+        },
+        {
+          "name": "updatedAt",
+          "key": "z62bwxb355w",
+          "type": "date",
+          "interface": "updatedAt",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "datetime",
+            "title": "Last updated at",
+            "x-component": "DatePicker",
+            "x-read-pretty": true
+          },
+          "field": "updatedAt",
+          "__sort": 4
+        },
+        {
+          "name": "updatedBy",
+          "key": "h1f9zxx4yw5",
+          "type": "belongsTo",
+          "interface": "updatedBy",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "object",
+            "title": "Last updated by",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "fieldNames": {
+                "value": "id",
+                "label": "nickname"
+              }
+            },
+            "x-read-pretty": true
+          },
+          "target": "users",
+          "foreignKey": "updatedById",
+          "targetKey": "id",
+          "__sort": 5
+        },
+        {
+          "name": "conversation_key",
+          "key": "7p4npw72th8",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": true,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_k8n7xa7tlbs"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "会话稳定键",
+            "x-component": "Input"
+          },
+          "__sort": 6
+        },
+        {
+          "name": "source_system",
+          "key": "8s0zr5iqb10",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_mef7f13yueq"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "来源系统",
+            "x-component": "Input"
+          },
+          "__sort": 7
+        },
+        {
+          "name": "account_range_alias",
+          "key": "25r1t09544j",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_3yhbcwjyl1r"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "账号范围",
+            "x-component": "Input"
+          },
+          "__sort": 8
+        },
+        {
+          "name": "source_thread_ref",
+          "key": "m73p7ohc27h",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_blxgugi829j"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "Codex任务ID",
+            "x-component": "Input"
+          },
+          "__sort": 9
+        },
+        {
+          "name": "title",
+          "key": "nwxhmm7lirv",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "unique": false,
+          "uiSchema": {
+            "type": "string",
+            "title": "任务标题",
+            "x-component": "Input"
+          },
+          "__sort": 10
+        },
+        {
+          "name": "manual_archive_confirmation",
+          "key": "mvd1m16jsqm",
+          "type": "string",
+          "interface": "select",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_5924j0reckn"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "归档确认",
+            "x-component": "Select",
+            "enum": [
+              {
+                "value": "未确认",
+                "label": "未确认",
+                "color": "blue"
+              },
+              {
+                "value": "已确认",
+                "label": "已确认",
+                "color": "green"
+              }
+            ]
+          },
+          "enum": [
+            {
+              "value": "未确认",
+              "label": "未确认",
+              "color": "blue"
+            },
+            {
+              "value": "已确认",
+              "label": "已确认",
+              "color": "green"
+            }
+          ],
+          "defaultValue": "未确认",
+          "__sort": 11
+        },
+        {
+          "name": "ingest_status",
+          "key": "888i1zwsbdi",
+          "type": "string",
+          "interface": "select",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_vhku6te6yn5"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "导入状态",
+            "x-component": "Select",
+            "enum": [
+              {
+                "value": "待导入",
+                "label": "待导入",
+                "color": "blue"
+              },
+              {
+                "value": "已导入",
+                "label": "已导入",
+                "color": "green"
+              },
+              {
+                "value": "冲突停止",
+                "label": "冲突停止",
+                "color": "orange"
+              }
+            ]
+          },
+          "enum": [
+            {
+              "value": "待导入",
+              "label": "待导入",
+              "color": "blue"
+            },
+            {
+              "value": "已导入",
+              "label": "已导入",
+              "color": "green"
+            },
+            {
+              "value": "冲突停止",
+              "label": "冲突停止",
+              "color": "orange"
+            }
+          ],
+          "defaultValue": "待导入",
+          "__sort": 12
+        },
+        {
+          "name": "data_type",
+          "key": "teyftavp1ew",
+          "type": "string",
+          "interface": "select",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "enum": [
+            {
+              "value": "正式记录",
+              "label": "正式记录",
+              "color": "blue"
+            },
+            {
+              "value": "测试记录",
+              "label": "测试记录",
+              "color": "green"
+            }
+          ],
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_bqzs9824ap8"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "数据类型",
+            "x-component": "Select",
+            "enum": [
+              {
+                "value": "正式记录",
+                "label": "正式记录",
+                "color": "blue"
+              },
+              {
+                "value": "测试记录",
+                "label": "测试记录",
+                "color": "green"
+              }
+            ]
+          },
+          "defaultValue": "正式记录",
+          "__sort": 13
+        },
+        {
+          "name": "first_ingest_batch",
+          "key": "majeq4x3gm6",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_bgjitv2o17k"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "首次导入批次",
+            "x-component": "Input"
+          },
+          "__sort": 14
+        },
+        {
+          "name": "messages",
+          "key": "ft3bl3hah80",
+          "type": "hasMany",
+          "interface": "o2m",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": "9aav8enkt2e",
+          "target": "zt_chat_v01_messages",
+          "targetKey": "id",
+          "foreignKey": "conversation_key",
+          "otherKey": "conversation_key",
+          "sourceKey": "conversation_key",
+          "uiSchema": {
+            "type": "array",
+            "title": "Messages",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "multiple": true,
+              "fieldNames": {
+                "value": "id",
+                "label": "id"
+              }
+            }
+          },
+          "onDelete": "RESTRICT",
+          "__sort": 15
+        },
+        {
+          "name": "ingest_ledgers",
+          "key": "kcrja4ybf0v",
+          "type": "hasMany",
+          "interface": "o2m",
+          "description": null,
+          "collectionName": "zt_chat_v01_conversations",
+          "parentKey": null,
+          "reverseKey": "ao2u64kdq42",
+          "target": "zt_chat_v01_ingest_ledger",
+          "targetKey": "id",
+          "foreignKey": "conversation_key",
+          "otherKey": "conversation_key",
+          "sourceKey": "conversation_key",
+          "uiSchema": {
+            "type": "array",
+            "title": "Ingest Ledgers",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "multiple": true,
+              "fieldNames": {
+                "value": "id",
+                "label": "id"
+              }
+            }
+          },
+          "onDelete": "RESTRICT",
+          "__sort": 16
+        },
+        {
+          "name": "createdById",
+          "type": "context",
+          "dataType": "bigInt",
+          "dataIndex": "state.currentUser.id",
+          "createOnly": true,
+          "visible": true,
+          "index": true
+        },
+        {
+          "name": "updatedById",
+          "type": "context",
+          "dataType": "bigInt",
+          "dataIndex": "state.currentUser.id",
+          "visible": true,
+          "index": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_zt_chat_v01_conversations_conversation_key",
+          "fields": [
+            "conversation_key"
+          ],
+          "unique": true,
+          "type": "",
+          "parser": null
+        },
+        {
+          "name": "idx_zt_chat_v01_conversations_conversation_key",
+          "fields": [
+            "conversation_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_conversations_source_thread",
+          "fields": [
+            "source_thread_ref"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_conversations_data_type",
+          "fields": [
+            "data_type"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_zt_chat_v01_conversations_conversation_key",
+          "fields": [
+            "conversation_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_conversations_source_thread",
+          "fields": [
+            "source_thread_ref"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_conversations_data_type",
+          "fields": [
+            "data_type"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "zt_chat_v01_messages",
+      "title": "聊天记录｜消息表",
+      "titleField": "message_key",
+      "fields": [
+        {
+          "name": "id",
+          "key": "8h4t8p86tc3",
+          "type": "snowflakeId",
+          "interface": "snowflakeId",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "number",
+            "title": "ID",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "separator": "0.00",
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "primaryKey": true,
+          "allowNull": false,
+          "autoIncrement": false,
+          "__sort": 0
+        },
+        {
+          "name": "conversation_key",
+          "key": "i7w4ce7s319",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "isForeignKey": true,
+          "uiSchema": {
+            "type": "string",
+            "title": "conversation_key",
+            "x-component": "Input",
+            "x-read-pretty": true
+          },
+          "__sort": 1
+        },
+        {
+          "name": "createdAt",
+          "key": "mojrzp2s7d2",
+          "type": "date",
+          "interface": "createdAt",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "datetime",
+            "title": "Created at",
+            "x-component": "DatePicker",
+            "x-read-pretty": true
+          },
+          "field": "createdAt",
+          "__sort": 2
+        },
+        {
+          "name": "createdBy",
+          "key": "m4zgosa7mb9",
+          "type": "belongsTo",
+          "interface": "createdBy",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "object",
+            "title": "Created by",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "fieldNames": {
+                "value": "id",
+                "label": "nickname"
+              }
+            },
+            "x-read-pretty": true
+          },
+          "target": "users",
+          "foreignKey": "createdById",
+          "targetKey": "id",
+          "__sort": 3
+        },
+        {
+          "name": "updatedAt",
+          "key": "lgbt0e67dyv",
+          "type": "date",
+          "interface": "updatedAt",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "datetime",
+            "title": "Last updated at",
+            "x-component": "DatePicker",
+            "x-read-pretty": true
+          },
+          "field": "updatedAt",
+          "__sort": 4
+        },
+        {
+          "name": "updatedBy",
+          "key": "26g261pbvhm",
+          "type": "belongsTo",
+          "interface": "updatedBy",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "object",
+            "title": "Last updated by",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "fieldNames": {
+                "value": "id",
+                "label": "nickname"
+              }
+            },
+            "x-read-pretty": true
+          },
+          "target": "users",
+          "foreignKey": "updatedById",
+          "targetKey": "id",
+          "__sort": 5
+        },
+        {
+          "name": "message_key",
+          "key": "zo1sw1q6fpg",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": true,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_2p7luh83adj"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "消息稳定键",
+            "x-component": "Input"
+          },
+          "__sort": 6
+        },
+        {
+          "name": "conversation_ref",
+          "key": "9aav8enkt2e",
+          "type": "belongsTo",
+          "interface": "m2o",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": "ft3bl3hah80",
+          "target": "zt_chat_v01_conversations",
+          "foreignKey": "conversation_key",
+          "targetKey": "conversation_key",
+          "onDelete": "RESTRICT",
+          "constraints": true,
+          "allowNull": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_h3pbwpbgupv"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "object",
+            "title": "所属会话",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "multiple": false,
+              "fieldNames": {
+                "value": "conversation_key",
+                "label": "conversation_key"
+              }
+            }
+          },
+          "__sort": 7
+        },
+        {
+          "name": "source_sequence",
+          "key": "ebmqytk06j4",
+          "type": "integer",
+          "interface": "integer",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_wztc5oc1php"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "原始顺序",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "__sort": 8
+        },
+        {
+          "name": "role",
+          "key": "x92s070cpkd",
+          "type": "string",
+          "interface": "select",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_phv7lvvxz9x"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "用户/AI角色",
+            "x-component": "Select",
+            "enum": [
+              {
+                "value": "user",
+                "label": "user",
+                "color": "blue"
+              },
+              {
+                "value": "assistant",
+                "label": "assistant",
+                "color": "green"
+              }
+            ]
+          },
+          "enum": [
+            {
+              "value": "user",
+              "label": "user",
+              "color": "blue"
+            },
+            {
+              "value": "assistant",
+              "label": "assistant",
+              "color": "green"
+            }
+          ],
+          "__sort": 9
+        },
+        {
+          "name": "visible_original_text",
+          "key": "k09nup9eqj2",
+          "type": "text",
+          "interface": "textarea",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_lvkhtp8avgx"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "可搜索原文",
+            "x-component": "Input.TextArea"
+          },
+          "__sort": 10
+        },
+        {
+          "name": "original_sha256",
+          "key": "25wmaeja0t9",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_bqlg2bj9tsq"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "内容指纹",
+            "x-component": "Input"
+          },
+          "__sort": 11
+        },
+        {
+          "name": "source_occurred_at",
+          "key": "vy5x5kj3psp",
+          "type": "date",
+          "interface": "datetime",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "date",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_p6xb9xzzft8"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "原始时间",
+            "x-component": "DatePicker",
+            "x-component-props": {
+              "showTime": true,
+              "utc": true
+            }
+          },
+          "__sort": 12
+        },
+        {
+          "name": "data_type",
+          "key": "tby0r8z0zmq",
+          "type": "string",
+          "interface": "select",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "enum": [
+            {
+              "value": "正式记录",
+              "label": "正式记录",
+              "color": "blue"
+            },
+            {
+              "value": "测试记录",
+              "label": "测试记录",
+              "color": "green"
+            }
+          ],
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_zqge42rymps"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "数据类型",
+            "x-component": "Select",
+            "enum": [
+              {
+                "value": "正式记录",
+                "label": "正式记录",
+                "color": "blue"
+              },
+              {
+                "value": "测试记录",
+                "label": "测试记录",
+                "color": "green"
+              }
+            ]
+          },
+          "defaultValue": "正式记录",
+          "__sort": 13
+        },
+        {
+          "name": "source_message_id",
+          "key": "iix706jsmx8",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_rzqb4rqteh4"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "Codex原消息ID",
+            "x-component": "Input"
+          },
+          "__sort": 14
+        },
+        {
+          "name": "phase",
+          "key": "ddqyd9y6bg6",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "unique": false,
+          "uiSchema": {
+            "type": "string",
+            "title": "消息阶段",
+            "x-component": "Input"
+          },
+          "__sort": 15
+        },
+        {
+          "name": "original_visible_content_json",
+          "key": "8o3x37aml1p",
+          "type": "text",
+          "interface": "textarea",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_zoo6xb2v7ot"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "原始可见内容结构",
+            "x-component": "Input.TextArea"
+          },
+          "__sort": 16
+        },
+        {
+          "name": "content_bytes",
+          "key": "5scn27c8bqm",
+          "type": "integer",
+          "interface": "integer",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_ih1kp72fvpu"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "字节数",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "__sort": 17
+        },
+        {
+          "name": "first_ingest_batch",
+          "key": "j8smd4dy352",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_xjq4on9lxqg"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "首次导入批次",
+            "x-component": "Input"
+          },
+          "__sort": 18
+        },
+        {
+          "name": "attachments",
+          "key": "lk21ojuacjl",
+          "type": "hasMany",
+          "interface": "o2m",
+          "description": null,
+          "collectionName": "zt_chat_v01_messages",
+          "parentKey": null,
+          "reverseKey": "ixe4xqiefb0",
+          "target": "zt_chat_v01_assets",
+          "targetKey": "id",
+          "foreignKey": "message_key",
+          "otherKey": "message_key",
+          "sourceKey": "message_key",
+          "uiSchema": {
+            "type": "array",
+            "title": "Attachments",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "multiple": true,
+              "fieldNames": {
+                "value": "id",
+                "label": "id"
+              }
+            }
+          },
+          "onDelete": "RESTRICT",
+          "__sort": 19
+        },
+        {
+          "name": "updatedById",
+          "type": "context",
+          "dataType": "bigInt",
+          "dataIndex": "state.currentUser.id",
+          "visible": true,
+          "index": true
+        },
+        {
+          "name": "createdById",
+          "type": "context",
+          "dataType": "bigInt",
+          "dataIndex": "state.currentUser.id",
+          "createOnly": true,
+          "visible": true,
+          "index": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_zt_chat_v01_messages_message_key",
+          "fields": [
+            "message_key"
+          ],
+          "unique": true,
+          "type": "",
+          "parser": null
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_conversation_sequence",
+          "fields": [
+            "conversation_key",
+            "source_sequence"
+          ],
+          "unique": true,
+          "type": "",
+          "parser": null
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_message_key",
+          "fields": [
+            "message_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_source_message",
+          "fields": [
+            "source_message_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_conversation_sequence",
+          "fields": [
+            "conversation_key",
+            "source_sequence"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_data_type",
+          "fields": [
+            "data_type"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_message_key",
+          "fields": [
+            "message_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_source_message",
+          "fields": [
+            "source_message_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_conversation_sequence",
+          "fields": [
+            "conversation_key",
+            "source_sequence"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_messages_data_type",
+          "fields": [
+            "data_type"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "zt_chat_v01_assets",
+      "title": "聊天记录｜附件表",
+      "titleField": "asset_key",
+      "fields": [
+        {
+          "name": "id",
+          "key": "bypgk8ln0ss",
+          "type": "snowflakeId",
+          "interface": "snowflakeId",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "number",
+            "title": "ID",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "separator": "0.00",
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "primaryKey": true,
+          "allowNull": false,
+          "autoIncrement": false,
+          "__sort": 1
+        },
+        {
+          "name": "message_key",
+          "key": "jkx53tl6q6u",
+          "collectionName": "zt_chat_v01_assets",
+          "interface": "input",
+          "type": "string",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "isForeignKey": true,
+          "uiSchema": {
+            "type": "string",
+            "title": "message_key",
+            "x-component": "Input",
+            "x-read-pretty": true
+          },
+          "__sort": 1
+        },
+        {
+          "name": "createdAt",
+          "key": "k0im37xfhqi",
+          "type": "date",
+          "interface": "createdAt",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "datetime",
+            "title": "Created at",
+            "x-component": "DatePicker",
+            "x-read-pretty": true
+          },
+          "field": "createdAt",
+          "__sort": 2
+        },
+        {
+          "name": "createdBy",
+          "key": "09ghzu6e6vs",
+          "type": "belongsTo",
+          "interface": "createdBy",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "object",
+            "title": "Created by",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "fieldNames": {
+                "value": "id",
+                "label": "nickname"
+              }
+            },
+            "x-read-pretty": true
+          },
+          "target": "users",
+          "foreignKey": "createdById",
+          "targetKey": "id",
+          "__sort": 3
+        },
+        {
+          "name": "updatedAt",
+          "key": "f69th4oxvmi",
+          "type": "date",
+          "interface": "updatedAt",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "datetime",
+            "title": "Last updated at",
+            "x-component": "DatePicker",
+            "x-read-pretty": true
+          },
+          "field": "updatedAt",
+          "__sort": 4
+        },
+        {
+          "name": "updatedBy",
+          "key": "hig0sw92il0",
+          "type": "belongsTo",
+          "interface": "updatedBy",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "object",
+            "title": "Last updated by",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "fieldNames": {
+                "value": "id",
+                "label": "nickname"
+              }
+            },
+            "x-read-pretty": true
+          },
+          "target": "users",
+          "foreignKey": "updatedById",
+          "targetKey": "id",
+          "__sort": 5
+        },
+        {
+          "name": "asset_key",
+          "key": "9el83oohlxa",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": true,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_1duar2ek0dm"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "附件稳定键",
+            "x-component": "Input"
+          },
+          "__sort": 6
+        },
+        {
+          "name": "message_ref",
+          "key": "ixe4xqiefb0",
+          "type": "belongsTo",
+          "interface": "m2o",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "target": "zt_chat_v01_messages",
+          "foreignKey": "message_key",
+          "targetKey": "message_key",
+          "onDelete": "RESTRICT",
+          "constraints": true,
+          "allowNull": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_v8kphcadlhz"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "object",
+            "title": "所属消息",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "multiple": false,
+              "fieldNames": {
+                "value": "message_key",
+                "label": "message_key"
+              }
+            }
+          },
+          "__sort": 7
+        },
+        {
+          "name": "r2_object_key",
+          "key": "1wiyt88sxix",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": true,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_ipiyjn1op2b"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "对象存储位置",
+            "x-component": "Input"
+          },
+          "__sort": 8
+        },
+        {
+          "name": "mime",
+          "key": "4pn7b1m9aup",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_68ov0osj9o8"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "文件类型",
+            "x-component": "Input"
+          },
+          "__sort": 9
+        },
+        {
+          "name": "bytes",
+          "key": "8tkr8u1n55s",
+          "type": "integer",
+          "interface": "integer",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_vfap1euoxis"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "字节数",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "__sort": 10
+        },
+        {
+          "name": "sha256",
+          "key": "sih45v8hyvp",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_z1slz3roodw"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "文件指纹",
+            "x-component": "Input"
+          },
+          "__sort": 11
+        },
+        {
+          "name": "original_filename",
+          "key": "81fs9f3m4yr",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_assets",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "unique": false,
+          "uiSchema": {
+            "type": "string",
+            "title": "原文件名",
+            "x-component": "Input"
+          },
+          "__sort": 12
+        },
+        {
+          "name": "data_type",
+          "key": "4ijis4m88qd",
+          "type": "string",
+          "interface": "select",
+          "collectionName": "zt_chat_v01_assets",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "enum": [
+            {
+              "value": "正式记录",
+              "label": "正式记录",
+              "color": "blue"
+            },
+            {
+              "value": "测试记录",
+              "label": "测试记录",
+              "color": "green"
+            }
+          ],
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_k5of0hq8b39"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "数据类型",
+            "x-component": "Select",
+            "enum": [
+              {
+                "value": "正式记录",
+                "label": "正式记录",
+                "color": "blue"
+              },
+              {
+                "value": "测试记录",
+                "label": "测试记录",
+                "color": "green"
+              }
+            ]
+          },
+          "defaultValue": "正式记录",
+          "__sort": 13
+        },
+        {
+          "name": "source_attachment_id",
+          "key": "h9v7s7b0iwp",
+          "type": "string",
+          "interface": "input",
+          "collectionName": "zt_chat_v01_assets",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_gutdj1pymzj"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "原附件标识",
+            "x-component": "Input"
+          },
+          "__sort": 14
+        },
+        {
+          "name": "message_sequence",
+          "key": "vvnjg4vg2gx",
+          "type": "integer",
+          "interface": "integer",
+          "collectionName": "zt_chat_v01_assets",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_l14haf9ply1"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "消息内顺序",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "__sort": 15
+        },
+        {
+          "name": "first_ingest_batch",
+          "key": "5qve4z6mlur",
+          "type": "string",
+          "interface": "input",
+          "collectionName": "zt_chat_v01_assets",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_91grv9bsb2d"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "首次导入批次",
+            "x-component": "Input"
+          },
+          "__sort": 16
+        },
+        {
+          "name": "createdById",
+          "type": "context",
+          "dataType": "bigInt",
+          "dataIndex": "state.currentUser.id",
+          "createOnly": true,
+          "visible": true,
+          "index": true
+        },
+        {
+          "name": "updatedById",
+          "type": "context",
+          "dataType": "bigInt",
+          "dataIndex": "state.currentUser.id",
+          "visible": true,
+          "index": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_zt_chat_v01_assets_asset_key",
+          "fields": [
+            "asset_key"
+          ],
+          "unique": true,
+          "type": "",
+          "parser": null
+        },
+        {
+          "name": "idx_zt_chat_v01_assets_r2_object_key",
+          "fields": [
+            "r2_object_key"
+          ],
+          "unique": true,
+          "type": "",
+          "parser": null
+        },
+        {
+          "name": "idx_zt_chat_v01_assets_asset_key",
+          "fields": [
+            "asset_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_assets_source_attachment",
+          "fields": [
+            "source_attachment_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_assets_r2_object_key",
+          "fields": [
+            "r2_object_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_assets_data_type",
+          "fields": [
+            "data_type"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "name": "zt_chat_v01_ingest_ledger",
+      "title": "聊天记录｜导入台账",
+      "titleField": "ingest_key",
+      "fields": [
+        {
+          "name": "id",
+          "key": "zllhnbj27qv",
+          "type": "snowflakeId",
+          "interface": "snowflakeId",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "number",
+            "title": "ID",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "separator": "0.00",
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "primaryKey": true,
+          "allowNull": false,
+          "autoIncrement": false,
+          "__sort": 1
+        },
+        {
+          "name": "conversation_key",
+          "key": "7fd1wmbuuub",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "interface": "input",
+          "type": "string",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "isForeignKey": true,
+          "uiSchema": {
+            "type": "string",
+            "title": "conversation_key",
+            "x-component": "Input",
+            "x-read-pretty": true
+          },
+          "__sort": 1
+        },
+        {
+          "name": "createdAt",
+          "key": "e4fljc4395x",
+          "type": "date",
+          "interface": "createdAt",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "datetime",
+            "title": "Created at",
+            "x-component": "DatePicker",
+            "x-read-pretty": true
+          },
+          "field": "createdAt",
+          "__sort": 2
+        },
+        {
+          "name": "createdBy",
+          "key": "ul48u3zavoy",
+          "type": "belongsTo",
+          "interface": "createdBy",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "object",
+            "title": "Created by",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "fieldNames": {
+                "value": "id",
+                "label": "nickname"
+              }
+            },
+            "x-read-pretty": true
+          },
+          "target": "users",
+          "foreignKey": "createdById",
+          "targetKey": "id",
+          "__sort": 3
+        },
+        {
+          "name": "updatedAt",
+          "key": "ilszqg5oo8d",
+          "type": "date",
+          "interface": "updatedAt",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "datetime",
+            "title": "Last updated at",
+            "x-component": "DatePicker",
+            "x-read-pretty": true
+          },
+          "field": "updatedAt",
+          "__sort": 4
+        },
+        {
+          "name": "updatedBy",
+          "key": "0ivcwxrwugt",
+          "type": "belongsTo",
+          "interface": "updatedBy",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "uiSchema": {
+            "type": "object",
+            "title": "Last updated by",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "fieldNames": {
+                "value": "id",
+                "label": "nickname"
+              }
+            },
+            "x-read-pretty": true
+          },
+          "target": "users",
+          "foreignKey": "updatedById",
+          "targetKey": "id",
+          "__sort": 5
+        },
+        {
+          "name": "ingest_key",
+          "key": "ykx4brhuyxf",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": true,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_e4hm3uujot8"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "导入批次键",
+            "x-component": "Input"
+          },
+          "__sort": 6
+        },
+        {
+          "name": "conversation_ref",
+          "key": "ao2u64kdq42",
+          "type": "belongsTo",
+          "interface": "m2o",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "target": "zt_chat_v01_conversations",
+          "foreignKey": "conversation_key",
+          "targetKey": "conversation_key",
+          "onDelete": "RESTRICT",
+          "constraints": true,
+          "allowNull": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_u234d3tfhxh"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "object",
+            "title": "所属会话",
+            "x-component": "AssociationField",
+            "x-component-props": {
+              "multiple": false,
+              "fieldNames": {
+                "value": "conversation_key",
+                "label": "conversation_key"
+              }
+            }
+          },
+          "__sort": 7
+        },
+        {
+          "name": "source_system",
+          "key": "hk4647t714o",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_tvhebrf7n4m"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "来源系统",
+            "x-component": "Input"
+          },
+          "__sort": 8
+        },
+        {
+          "name": "source_checkpoint_ref",
+          "key": "if3wwcztew2",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_0rjjlz77e0o"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "来源检查点",
+            "x-component": "Input"
+          },
+          "validators": [],
+          "__sort": 9
+        },
+        {
+          "name": "source_checkpoint_at",
+          "key": "hosfwest78o",
+          "type": "date",
+          "interface": "datetime",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "validation": {
+            "type": "date",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_on71bc5ij1k"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "来源检查时间",
+            "x-component": "DatePicker",
+            "x-component-props": {
+              "showTime": true,
+              "utc": true
+            }
+          },
+          "validators": [],
+          "__sort": 10
+        },
+        {
+          "name": "status",
+          "key": "7cm3sn7pjxk",
+          "type": "string",
+          "interface": "select",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_nlurtfc46ba"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "状态",
+            "x-component": "Select",
+            "enum": [
+              {
+                "value": "dry_run",
+                "label": "dry_run",
+                "color": "blue"
+              },
+              {
+                "value": "running",
+                "label": "running",
+                "color": "green"
+              },
+              {
+                "value": "completed",
+                "label": "completed",
+                "color": "orange"
+              },
+              {
+                "value": "conflict",
+                "label": "conflict",
+                "color": "red"
+              },
+              {
+                "value": "failed",
+                "label": "failed",
+                "color": "purple"
+              }
+            ]
+          },
+          "enum": [
+            {
+              "value": "dry_run",
+              "label": "dry_run",
+              "color": "blue"
+            },
+            {
+              "value": "running",
+              "label": "running",
+              "color": "green"
+            },
+            {
+              "value": "completed",
+              "label": "completed",
+              "color": "orange"
+            },
+            {
+              "value": "conflict",
+              "label": "conflict",
+              "color": "red"
+            },
+            {
+              "value": "failed",
+              "label": "failed",
+              "color": "purple"
+            }
+          ],
+          "defaultValue": "dry_run",
+          "__sort": 11
+        },
+        {
+          "name": "expected_count",
+          "key": "ly6jcy7cgss",
+          "type": "integer",
+          "interface": "integer",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_zxv9dtvac1f"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "预期消息数",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "__sort": 12
+        },
+        {
+          "name": "written_count",
+          "key": "cxmjl5pb6nl",
+          "type": "integer",
+          "interface": "integer",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_rbt9ai2loto"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "写入消息数",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "defaultValue": 0,
+          "__sort": 13
+        },
+        {
+          "name": "deduplicated_count",
+          "key": "49l9jrlqmpx",
+          "type": "integer",
+          "interface": "integer",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_50abczmr1iv"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "去重消息数",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "defaultValue": 0,
+          "__sort": 14
+        },
+        {
+          "name": "failed_count",
+          "key": "8xoboh80ujf",
+          "type": "integer",
+          "interface": "integer",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_49tfz4num42"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "失败消息数",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "defaultValue": 0,
+          "__sort": 15
+        },
+        {
+          "name": "canonical_sha256",
+          "key": "lrkdeejb3ro",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_541kegzb0b8"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "整体指纹",
+            "x-component": "Input"
+          },
+          "__sort": 16
+        },
+        {
+          "name": "canonical_bytes",
+          "key": "we2thcrjbax",
+          "type": "integer",
+          "interface": "integer",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_mo7ycxhin9g"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "规范内容字节数",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "validators": [],
+          "__sort": 17
+        },
+        {
+          "name": "source_scope",
+          "key": "dxsqejau0fi",
+          "type": "text",
+          "interface": "textarea",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_ljgngh3ner7"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "来源范围",
+            "x-component": "Input.TextArea"
+          },
+          "validators": [],
+          "__sort": 18
+        },
+        {
+          "name": "started_at",
+          "key": "okpn5o86sg1",
+          "type": "date",
+          "interface": "datetime",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "date",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_x5bix7y24tp"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "开始时间",
+            "x-component": "DatePicker",
+            "x-component-props": {
+              "showTime": true,
+              "utc": true
+            }
+          },
+          "__sort": 19
+        },
+        {
+          "name": "completed_at",
+          "key": "zk7ebd4g4p7",
+          "type": "date",
+          "interface": "datetime",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "uiSchema": {
+            "type": "string",
+            "title": "完成时间",
+            "x-component": "DatePicker",
+            "x-component-props": {
+              "showTime": true,
+              "utc": true
+            }
+          },
+          "__sort": 20
+        },
+        {
+          "name": "evidence_reference",
+          "key": "9hw98juz8m5",
+          "type": "string",
+          "interface": "input",
+          "description": null,
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_fyb6fykuxyk"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "证据指针",
+            "x-component": "Input"
+          },
+          "__sort": 21
+        },
+        {
+          "name": "data_type",
+          "key": "ejou7svf0rm",
+          "type": "string",
+          "interface": "select",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "enum": [
+            {
+              "value": "正式记录",
+              "label": "正式记录",
+              "color": "blue"
+            },
+            {
+              "value": "测试记录",
+              "label": "测试记录",
+              "color": "green"
+            }
+          ],
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_yejbwfhu5x1"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "数据类型",
+            "x-component": "Select",
+            "enum": [
+              {
+                "value": "正式记录",
+                "label": "正式记录",
+                "color": "blue"
+              },
+              {
+                "value": "测试记录",
+                "label": "测试记录",
+                "color": "green"
+              }
+            ]
+          },
+          "defaultValue": "正式记录",
+          "__sort": 22
+        },
+        {
+          "name": "source_thread_ref",
+          "key": "deunis2izys",
+          "type": "string",
+          "interface": "input",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_p1hc68a3uu1"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "来源任务ID",
+            "x-component": "Input"
+          },
+          "__sort": 23
+        },
+        {
+          "name": "source_file_sha256",
+          "key": "zdfi4rzt3rk",
+          "type": "string",
+          "interface": "input",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_zwnnh3gsrg2"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "来源文件指纹",
+            "x-component": "Input"
+          },
+          "__sort": 24
+        },
+        {
+          "name": "source_file_bytes",
+          "key": "j8yutveci5v",
+          "type": "integer",
+          "interface": "integer",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_cfhgr95g224"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "来源文件大小",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "__sort": 25
+        },
+        {
+          "name": "parser_version",
+          "key": "7a10talbzrv",
+          "type": "string",
+          "interface": "input",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_o2m141bqc0f"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "解析版本",
+            "x-component": "Input"
+          },
+          "__sort": 26
+        },
+        {
+          "name": "plane_approval_ref",
+          "key": "7qef8qk8wrt",
+          "type": "string",
+          "interface": "input",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "unique": false,
+          "validation": {
+            "type": "string",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_umu5cfqvlge"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "string",
+            "title": "Plane批准指针",
+            "x-component": "Input"
+          },
+          "__sort": 27
+        },
+        {
+          "name": "attachment_count",
+          "key": "ccm65khil5s",
+          "type": "integer",
+          "interface": "integer",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": false,
+          "validation": {
+            "type": "number",
+            "rules": [
+              {
+                "name": "required",
+                "key": "r_8uls135ibll"
+              }
+            ]
+          },
+          "uiSchema": {
+            "type": "number",
+            "title": "附件数量",
+            "x-component": "InputNumber",
+            "x-component-props": {
+              "stringMode": true,
+              "step": "1"
+            },
+            "x-validator": "integer"
+          },
+          "defaultValue": 0,
+          "__sort": 28
+        },
+        {
+          "name": "failure_summary",
+          "key": "qqq4rt37ffl",
+          "type": "text",
+          "interface": "textarea",
+          "collectionName": "zt_chat_v01_ingest_ledger",
+          "description": null,
+          "parentKey": null,
+          "reverseKey": null,
+          "allowNull": true,
+          "uiSchema": {
+            "type": "string",
+            "title": "失败摘要",
+            "x-component": "Input.TextArea"
+          },
+          "__sort": 29
+        },
+        {
+          "name": "createdById",
+          "type": "context",
+          "dataType": "bigInt",
+          "dataIndex": "state.currentUser.id",
+          "createOnly": true,
+          "visible": true,
+          "index": true
+        },
+        {
+          "name": "updatedById",
+          "type": "context",
+          "dataType": "bigInt",
+          "dataIndex": "state.currentUser.id",
+          "visible": true,
+          "index": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_zt_chat_v01_ingest_ledger_ingest_key",
+          "fields": [
+            "ingest_key"
+          ],
+          "unique": true,
+          "type": "",
+          "parser": null
+        },
+        {
+          "name": "idx_zt_chat_v01_ingest_ledger_ingest_key",
+          "fields": [
+            "ingest_key"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_zt_chat_v01_ingest_ledger_conversation",
+          "fields": [
+            "conversation_key"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_zt_chat_v01_ingest_ledger_data_type",
+          "fields": [
+            "data_type"
+          ],
+          "unique": false
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "zt_chat_v01_conversations": 0,
+    "zt_chat_v01_messages": 0,
+    "zt_chat_v01_assets": 0,
+    "zt_chat_v01_ingest_ledger": 0
+  },
+  "secrets_recorded": false
+}

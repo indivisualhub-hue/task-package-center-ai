@@ -1,0 +1,89 @@
+{
+  "result": "PASS",
+  "unit": "test_cleanup",
+  "environment": "isolated-staging",
+  "completed_at": "2026-08-29T19:18:16.675Z",
+  "preflight": {
+    "result": "PASS",
+    "mode": "execute_requested",
+    "environment": "isolated-staging",
+    "captured_at": "2026-08-29T19:18:09.516Z",
+    "exact_test_scope": {
+      "source_thread_ref": "01a09999-0000-0000-0000-000000000001",
+      "batches": [
+        "MTE15-U2-TEST-BATCH-A-20260830",
+        "MTE15-U2-TEST-BATCH-B-20260830",
+        "MTE15-U2-TEST-BATCH-C-CONFLICT-20260830"
+      ],
+      "row_counts": {
+        "conversations": 1,
+        "messages": 8,
+        "attachments": 1,
+        "ledgers": 3
+      },
+      "keyword_hits": 2,
+      "r2_object_key": "middle-platform/conversations/01a09999-0000-0000-0000-000000000001/cbff5c6786a3d34a533f92d2de5e5effdd07f040c0e1785a5f83440eb55aea69/synthetic-attachment.txt",
+      "r2_sha256": "cbff5c6786a3d34a533f92d2de5e5effdd07f040c0e1785a5f83440eb55aea69",
+      "r2_bytes": 73
+    },
+    "formal_row_counts": {
+      "conversations": 0,
+      "messages": 0,
+      "attachments": 0,
+      "ledgers": 0
+    },
+    "registry": {
+      "active_count": 9,
+      "registry_versions": [
+        "bo-registry-sha256-78fd7339bf0629804c9fe9ad"
+      ],
+      "non_chat_counts": {
+        "audit_logs": 1075,
+        "acceptance_dynamic_objects": 43,
+        "conversation_test_threads": 1,
+        "conversation_test_events": 431,
+        "conversation_test_ingest_runs": 1
+      }
+    },
+    "target_ids_sha256": "5a438642c19d9ce4afaec85aa1f8367a62c85527d26389089d16dafed2bac250",
+    "records_outside_exact_scope_to_delete": 0,
+    "production_changes": 0,
+    "secrets_recorded": false
+  },
+  "deleted": {
+    "exact_test_rows": {
+      "conversations": 1,
+      "messages": 8,
+      "attachments": 1,
+      "ledgers": 3
+    },
+    "r2_object": {
+      "deleted": true,
+      "terminal_absent": true
+    }
+  },
+  "final_chat_counts": {
+    "conversations": 0,
+    "messages": 0,
+    "attachments": 0,
+    "ledgers": 0
+  },
+  "retained": {
+    "active_business_objects": 9,
+    "non_chat_counts": {
+      "audit_logs": 1075,
+      "acceptance_dynamic_objects": 43,
+      "conversation_test_threads": 1,
+      "conversation_test_events": 431,
+      "conversation_test_ingest_runs": 1
+    },
+    "audit_logs": 1075
+  },
+  "guarantees": {
+    "formal_chat_records_deleted": 0,
+    "records_outside_exact_scope_deleted": 0,
+    "production_changes": 0,
+    "object_storage_terminal_absent": true
+  },
+  "secrets_recorded": false
+}

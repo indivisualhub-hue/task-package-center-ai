@@ -1,0 +1,16 @@
+{
+  "name": "chatgpt-56-xhigh-nocobase-action-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs worker/test/*.test.mjs",
+    "provision:unified-read-key": "node scripts/provision-unified-read-key.mjs",
+    "provision:dry-run": "node scripts/provision-nocobase.mjs",
+    "rollback:dry-run": "node scripts/rollback-nocobase.mjs"
+  }
+}

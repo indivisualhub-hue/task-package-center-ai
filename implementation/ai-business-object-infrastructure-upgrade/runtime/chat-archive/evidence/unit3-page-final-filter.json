@@ -1,0 +1,76 @@
+{
+  "result": "PASS",
+  "unit": "page_formal_default_filter",
+  "environment": "isolated-staging",
+  "completed_at": "2026-08-29T19:29:48.568Z",
+  "tables": [
+    {
+      "grid_uid": "ztchatconv01",
+      "collection": "zt_chat_v01_conversations",
+      "provider_uid": "cdfd4a6f8b47",
+      "before_sha256": "83833f54901e3a004a85d729aa263118670285ad7ac155b20a12844a0fa904b8",
+      "after_sha256": "a6bcb0c0f5844efdee1a7b1fe70af755723bf3628945e68ba606694ba27bd981",
+      "formal_filter": {
+        "data_type": {
+          "$eq": "正式记录"
+        }
+      },
+      "filter_action_title": "筛选（正式记录）",
+      "markdown_sha256": "63ef61815546a670ee7c34f012c32e0f806c6a374117a503e3d70dfec4fdfa65",
+      "row_count": 0
+    },
+    {
+      "grid_uid": "ztchatmsg001",
+      "collection": "zt_chat_v01_messages",
+      "provider_uid": "acf300fd0fac",
+      "before_sha256": "685cebb6941696e7373311ba45390f32cee432ad9281a3dfd2f16d511f8cb068",
+      "after_sha256": "0477508db6b7b730e5e978d07d83636b10d17a0d1f4e6d28b195dee8109c5e5a",
+      "formal_filter": {
+        "data_type": {
+          "$eq": "正式记录"
+        }
+      },
+      "filter_action_title": "筛选（正式记录）",
+      "markdown_sha256": "f5dae767514aa703965c6105b496b850fe5da3618ccbb2f570d974ad4aa6c2ba",
+      "row_count": 0
+    },
+    {
+      "grid_uid": "ztchatatt001",
+      "collection": "zt_chat_v01_assets",
+      "provider_uid": "5599ffb9b979",
+      "before_sha256": "2fb12053a551c1e154d4aa5f022acee3fb68c527faefa2eef25d27c9a21ee7e8",
+      "after_sha256": "24eab582dbbe8b9816f75fd5197f48a7c8da7e811d0f1edd68e94a0d806271ae",
+      "formal_filter": {
+        "data_type": {
+          "$eq": "正式记录"
+        }
+      },
+      "filter_action_title": "筛选（正式记录）",
+      "markdown_sha256": "8f8dc5b530d95173bea7542880bdd794394f9e6148f08107a2c6646a5c238d8d",
+      "row_count": 0
+    },
+    {
+      "grid_uid": "ztchatled001",
+      "collection": "zt_chat_v01_ingest_ledger",
+      "provider_uid": "d7e0bcf2d4c3",
+      "before_sha256": "7c281f4636eec78f34dddd32433c6be4fe390a3d7343783d46940cb411e2be34",
+      "after_sha256": "efb9f3900933c7a805aa3d7b531c55f3cab12c7f90245ade9ca1276e779567f9",
+      "formal_filter": {
+        "data_type": {
+          "$eq": "正式记录"
+        }
+      },
+      "filter_action_title": "筛选（正式记录）",
+      "markdown_sha256": "e0bdcc7bde026ebe136b23a3945becb92b082c68011f92f6eb5ecd20b9e97830",
+      "row_count": 0
+    }
+  ],
+  "guarantees": {
+    "default_scope": "正式记录",
+    "test_scope_switch": "controlled_admin_during_test_acceptance_only",
+    "records_written": 0,
+    "permissions_changed": false,
+    "production_changed": false
+  },
+  "secrets_recorded": false
+}

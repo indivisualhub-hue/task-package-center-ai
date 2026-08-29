@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dune-nocobase-task-action",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-08-12",
+  "workers_dev": true,
+  "preview_urls": false,
+  "secrets": {
+    "required": ["ACTION_API_KEY", "NOCOBASE_API_KEY", "UNIFIED_API_READ_KEY"]
+  }
+}

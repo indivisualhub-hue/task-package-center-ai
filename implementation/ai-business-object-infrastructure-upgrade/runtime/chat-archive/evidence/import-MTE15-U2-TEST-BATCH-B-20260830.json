@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "mode": "execute",
+  "environment": "isolated-staging",
+  "thread_id": "01a09999-0000-0000-0000-000000000001",
+  "batch": "MTE15-U2-TEST-BATCH-B-20260830",
+  "data_type": "测试记录",
+  "source_file_sha256": "b1700bead3aadd30650271a4c8cf1a48e2828e4d783993b901fcd32a26941687",
+  "source_file_bytes": 2746,
+  "canonical_sha256": "834d59826107360ca624cee42cfdf802da72ed186a75a6ae7017478b3f068c7e",
+  "visible_messages": 8,
+  "visible_attachments": 1,
+  "skipped_non_visible_items": 1,
+  "created": {
+    "conversation": 0,
+    "messages": 0,
+    "attachments": 0,
+    "ledger": 1
+  },
+  "deduplicated_messages": 8,
+  "storage": [
+    {
+      "key": "middle-platform/conversations/01a09999-0000-0000-0000-000000000001/cbff5c6786a3d34a533f92d2de5e5effdd07f040c0e1785a5f83440eb55aea69/synthetic-attachment.txt",
+      "bytes": 73,
+      "sha256": "cbff5c6786a3d34a533f92d2de5e5effdd07f040c0e1785a5f83440eb55aea69",
+      "created": false
+    }
+  ],
+  "readback_counts": {
+    "conversations": 1,
+    "messages": 8,
+    "attachments": 1,
+    "ledgers": 2
+  },
+  "ordinary_ai_write_exposed": false,
+  "production": 0,
+  "secrets_recorded": false
+}

@@ -1,0 +1,123 @@
+{
+  "result": "PASS",
+  "environment": "isolated-staging",
+  "completed_at": "2026-08-29T18:48:08.996Z",
+  "identities": [
+    {
+      "identity": "chatgpt_project_os_readonly_v01",
+      "checks": [
+        {
+          "collection": "zt_chat_v01_conversations",
+          "list_status": 200,
+          "get_status": 200,
+          "write_denials": {
+            "create": 403,
+            "update": 403,
+            "destroy": 403
+          },
+          "count_before": 1,
+          "count_after": 1,
+          "record_unchanged": true
+        },
+        {
+          "collection": "zt_chat_v01_messages",
+          "list_status": 200,
+          "get_status": 200,
+          "write_denials": {
+            "create": 403,
+            "update": 403,
+            "destroy": 403
+          },
+          "count_before": 8,
+          "count_after": 8,
+          "record_unchanged": true
+        },
+        {
+          "collection": "zt_chat_v01_assets",
+          "list_status": 200,
+          "get_status": 200,
+          "write_denials": {
+            "create": 403,
+            "update": 403,
+            "destroy": 403
+          },
+          "count_before": 1,
+          "count_after": 1,
+          "record_unchanged": true
+        },
+        {
+          "collection": "zt_chat_v01_ingest_ledger",
+          "list_status": 200,
+          "get_status": 200,
+          "write_denials": {
+            "create": 403,
+            "update": 403,
+            "destroy": 403
+          },
+          "count_before": 3,
+          "count_after": 3,
+          "record_unchanged": true
+        }
+      ]
+    },
+    {
+      "identity": "chatgpt_action_task_rw_v01",
+      "checks": [
+        {
+          "collection": "zt_chat_v01_conversations",
+          "list_status": 200,
+          "get_status": 200,
+          "write_denials": {
+            "create": 403,
+            "update": 403,
+            "destroy": 403
+          },
+          "count_before": 1,
+          "count_after": 1,
+          "record_unchanged": true
+        },
+        {
+          "collection": "zt_chat_v01_messages",
+          "list_status": 200,
+          "get_status": 200,
+          "write_denials": {
+            "create": 403,
+            "update": 403,
+            "destroy": 403
+          },
+          "count_before": 8,
+          "count_after": 8,
+          "record_unchanged": true
+        },
+        {
+          "collection": "zt_chat_v01_assets",
+          "list_status": 200,
+          "get_status": 200,
+          "write_denials": {
+            "create": 403,
+            "update": 403,
+            "destroy": 403
+          },
+          "count_before": 1,
+          "count_after": 1,
+          "record_unchanged": true
+        },
+        {
+          "collection": "zt_chat_v01_ingest_ledger",
+          "list_status": 200,
+          "get_status": 200,
+          "write_denials": {
+            "create": 403,
+            "update": 403,
+            "destroy": 403
+          },
+          "count_before": 3,
+          "count_after": 3,
+          "record_unchanged": true
+        }
+      ]
+    }
+  ],
+  "conclusion": "four_chat_tables_list_get_only_for_existing_ai_identities",
+  "secrets_recorded": false
+}

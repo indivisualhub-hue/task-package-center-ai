@@ -1,0 +1,21 @@
+{
+  "result": "BLOCKED_NOT_DEPLOYED",
+  "environment": "isolated-staging",
+  "verified_at": "2026-08-29T19:31:00.000Z",
+  "worker": "dune-nocobase-task-action",
+  "live_health_version": "0.5.1",
+  "source_target_version": "0.5.2",
+  "blocker": "No existing CLOUDFLARE_API_TOKEN is available to the non-interactive deployment task.",
+  "credential_checks": {
+    "process_environment": "absent",
+    "macos_keychain_cloudflare_worker_token": "absent",
+    "github_repository_actions_secret": "absent",
+    "existing_chrome_cloudflare_tab": "absent"
+  },
+  "attempted_mutation": false,
+  "cloudflare_changed": false,
+  "production_changed": false,
+  "fallback": "Existing live Worker 0.5.1 remains unchanged.",
+  "plane_boundary_correction_comment_id": "ea6c6744-76fe-4b7f-a60c-64cb4d8a955e",
+  "secrets_recorded": false
+}

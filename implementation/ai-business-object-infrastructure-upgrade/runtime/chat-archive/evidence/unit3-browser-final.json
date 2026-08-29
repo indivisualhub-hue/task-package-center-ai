@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "unit": "final_browser_acceptance",
+  "environment": "isolated-staging",
+  "verified_at": "2026-08-29T19:30:00.000Z",
+  "page": {
+    "title": "聊天记录 - INDIVISUAL",
+    "route": "/admin/ztchatpage01",
+    "top_level_entry_visible": true,
+    "tabs": [
+      "会话表",
+      "消息表",
+      "附件表",
+      "导入台账"
+    ]
+  },
+  "checks": {
+    "all_four_tabs_opened": true,
+    "all_four_tabs_show_empty_state": true,
+    "default_scope_label": "筛选（正式记录）",
+    "create_action_visible": false,
+    "edit_action_visible": false,
+    "delete_action_visible": false,
+    "console_errors": 0
+  },
+  "screenshot": "output/playwright/chat-records-final-empty.png",
+  "secrets_recorded": false
+}
