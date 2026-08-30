@@ -36,7 +36,7 @@ test('OAuth + Streamable HTTP MCP works read-only and revokes fail-closed', asyn
   try {
     const railwayHealth = await fetch(`${base}/healthz`, { headers: { Host: 'healthcheck.railway.app' } });
     assert.equal(railwayHealth.status, 200);
-    assert.equal((await railwayHealth.json()).version, '0.4.5');
+    assert.equal((await railwayHealth.json()).version, '0.4.6');
 
     assert.equal((await fetch(`${base}/action/openapi.json`)).status, 404);
     assert.equal((await fetch(`${base}/action/cockpit-overview`)).status, 404);
@@ -109,6 +109,8 @@ test('OAuth + Streamable HTTP MCP works read-only and revokes fail-closed', asyn
       'get_frontend_page_contract', 'list_frontend_pages', 'query_business_objects',
     ]);
     assert.ok(tools.tools.every((item) => item.annotations?.readOnlyHint === true));
+    assert.match(tools.tools.find((item) => item.name === 'get_business_object_manifest')?.description ?? '', /approved production business objects/);
+    assert.ok(tools.tools.every((item) => !String(item.description ?? '').includes('isolated-staging')));
     const manifest = await client.callTool({ name: 'get_business_object_manifest', arguments: {} });
     assert.equal(manifest.isError, undefined);
     assert.equal(manifest.structuredContent.registry_version, 'bo-registry-test-v1');

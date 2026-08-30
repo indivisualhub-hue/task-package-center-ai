@@ -39,7 +39,7 @@ export function registerReadTools(server, service) {
 
   server.registerTool('get_business_object_manifest', {
     title: 'Get business object manifest',
-    description: 'Read the live shared registry of approved isolated-staging business objects, safe fields, enums, relations, query fields and MCP read-only actions.',
+    description: 'Read the live shared registry of approved production business objects, safe fields, enums, relations, query fields and MCP read-only actions.',
     inputSchema: {},
     annotations,
   }, async () => {

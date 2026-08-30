@@ -32,7 +32,7 @@ test('production MCP source exposes only the six retained API tools with no data
 test('MCP package, lock, server and tool declarations share one version source', () => {
   const packageJson = JSON.parse(readFileSync(join(runtimeRoot, 'package.json'), 'utf8'));
   const packageLock = JSON.parse(readFileSync(join(runtimeRoot, 'package-lock.json'), 'utf8'));
-  assert.equal(MCP_VERSION, '0.4.5');
+  assert.equal(MCP_VERSION, '0.4.6');
   assert.equal(packageJson.name, 'middle-platform-unified-business-data-mcp');
   assert.equal(packageLock.name, 'middle-platform-unified-business-data-mcp');
   assert.equal(packageJson.version, MCP_VERSION);
