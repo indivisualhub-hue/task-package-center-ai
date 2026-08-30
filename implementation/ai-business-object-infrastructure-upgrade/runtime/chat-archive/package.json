@@ -12,6 +12,7 @@
     "provision": "node scripts/provision-chat-archive.mjs --execute",
     "import": "node scripts/import-codex-chat.mjs",
     "inventory": "node scripts/build-codex-archive-inventory.mjs",
+    "export:archived": "node scripts/export-codex-archived-chat.mjs",
     "test:live-conflict": "node scripts/live-conflict-test.mjs",
     "test:live-readonly": "node scripts/live-readonly-boundary-test.mjs",
     "page:dry-run": "node scripts/provision-chat-page.mjs",
