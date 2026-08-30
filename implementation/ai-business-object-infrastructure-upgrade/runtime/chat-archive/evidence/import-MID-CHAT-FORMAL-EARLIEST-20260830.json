@@ -1,0 +1,128 @@
+{
+  "result": "PASS",
+  "mode": "execute",
+  "environment": "production",
+  "thread_id": "019e00b0-0a71-7770-807c-b9e6dd1f25d3",
+  "batch": "MID-CHAT-FORMAL-EARLIEST-20260830",
+  "data_type": "正式记录",
+  "source_file_sha256": "ea32fae1317697268c1fe39aa8f32754bc5069d6cf0272432b81c9d51c34ffb9",
+  "source_file_bytes": 1495883,
+  "canonical_sha256": "9a5208223f3f75155a59898390fc3156826a96f30c575ada4ad4505c3c92a122",
+  "visible_messages": 2934,
+  "visible_attachments": 16,
+  "skipped_non_visible_items": 0,
+  "created": {
+    "conversation": 1,
+    "messages": 2934,
+    "attachments": 16,
+    "ledger": 1
+  },
+  "deduplicated_messages": 0,
+  "storage": [
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/569a15b8f00dfe4e9920e9dec930f0d8d3d6af967334205a30e2314a568656ee/native-line-000006703-image-003.png",
+      "bytes": 244749,
+      "sha256": "569a15b8f00dfe4e9920e9dec930f0d8d3d6af967334205a30e2314a568656ee",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/26cd231073dd89f3d55faae2151dc0dd2b10d0b68a2dd131f06872ffced2fee6/native-line-000007874-image-003.png",
+      "bytes": 193778,
+      "sha256": "26cd231073dd89f3d55faae2151dc0dd2b10d0b68a2dd131f06872ffced2fee6",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/782019449019260b87708b6d0632681032eef66bca6d4ad96f9d0c46005c7552/native-line-000008128-image-003.png",
+      "bytes": 110175,
+      "sha256": "782019449019260b87708b6d0632681032eef66bca6d4ad96f9d0c46005c7552",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/4e801a19e1177373e33eed3e3e4151893d81e2e3cc4d9f2d5a3aefdca3bd7085/native-line-000012107-image-003.png",
+      "bytes": 62385,
+      "sha256": "4e801a19e1177373e33eed3e3e4151893d81e2e3cc4d9f2d5a3aefdca3bd7085",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/790cef23ebd0025ee6bc0127cdd9ce56706c6c1e38ccee1dc5654f4027a892e6/native-line-000012119-image-003.png",
+      "bytes": 287060,
+      "sha256": "790cef23ebd0025ee6bc0127cdd9ce56706c6c1e38ccee1dc5654f4027a892e6",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/cebf2a2d2b8e2037eb3f6adf26d3333ddbede67158ecd1055c25a3452ae9a788/native-line-000012131-image-003.png",
+      "bytes": 97322,
+      "sha256": "cebf2a2d2b8e2037eb3f6adf26d3333ddbede67158ecd1055c25a3452ae9a788",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/66410f9aaf3e2c8d48430a1b807944f7389d461b7cb9ee5e86dcc9a7570fdad1/native-line-000012355-image-003.png",
+      "bytes": 123390,
+      "sha256": "66410f9aaf3e2c8d48430a1b807944f7389d461b7cb9ee5e86dcc9a7570fdad1",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/fec6c86f50fdacb05ed169b6c28d75e58d3dce7e7b54d930368c504b72fef178/native-line-000012712-image-003.png",
+      "bytes": 164433,
+      "sha256": "fec6c86f50fdacb05ed169b6c28d75e58d3dce7e7b54d930368c504b72fef178",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/46737c2a5d4446306a8b94562e7e377766b2c90de3e523887f7ae2d70b74dd94/native-line-000013419-image-003.png",
+      "bytes": 178474,
+      "sha256": "46737c2a5d4446306a8b94562e7e377766b2c90de3e523887f7ae2d70b74dd94",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/e0f1ad82672c299ea6eb838dc96f54b32a6ebcfb15393f0caf63cd6e2c222b1d/native-line-000014546-image-003.png",
+      "bytes": 9088,
+      "sha256": "e0f1ad82672c299ea6eb838dc96f54b32a6ebcfb15393f0caf63cd6e2c222b1d",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/ef669a9027ff91b96148db8e11cabbacb6bf367eec7434fcda5a9570e2399082/native-line-000017625-image-002.png",
+      "bytes": 148828,
+      "sha256": "ef669a9027ff91b96148db8e11cabbacb6bf367eec7434fcda5a9570e2399082",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/e51f801b39f54f14c3d64fb44e6cb113b429520cabacf6434058316ec040b055/native-line-000019747-image-002.png",
+      "bytes": 18234,
+      "sha256": "e51f801b39f54f14c3d64fb44e6cb113b429520cabacf6434058316ec040b055",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/5ce9c31b6e0e5b1ca80129aae36dd44efb64720d9d9ed1a8b82aae0a61fd1ac5/native-line-000021693-image-002.png",
+      "bytes": 12926,
+      "sha256": "5ce9c31b6e0e5b1ca80129aae36dd44efb64720d9d9ed1a8b82aae0a61fd1ac5",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/0cd72c05c36d645de4af00f20f131ae976f38bf0075ced64d8c4d883a572abb9/native-line-000026163-image-003.png",
+      "bytes": 419878,
+      "sha256": "0cd72c05c36d645de4af00f20f131ae976f38bf0075ced64d8c4d883a572abb9",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/88cc17b0cbde397d87507068a0b832dd8afa80acde343ae2e982246ef4f0b75e/native-line-000027535-image-003.png",
+      "bytes": 21302,
+      "sha256": "88cc17b0cbde397d87507068a0b832dd8afa80acde343ae2e982246ef4f0b75e",
+      "created": true
+    },
+    {
+      "key": "middle-platform/conversations/019e00b0-0a71-7770-807c-b9e6dd1f25d3/e4832e5f935d49bc82832e86a483d6a69a1b505355a46ebb80f2ba5148908aac/native-line-000029586-image-003.png",
+      "bytes": 190513,
+      "sha256": "e4832e5f935d49bc82832e86a483d6a69a1b505355a46ebb80f2ba5148908aac",
+      "created": true
+    }
+  ],
+  "readback_counts": {
+    "conversations": 1,
+    "messages": 2934,
+    "attachments": 16,
+    "ledgers": 1
+  },
+  "ordinary_ai_write_exposed": false,
+  "production_record_creates": 2952,
+  "secrets_recorded": false
+}

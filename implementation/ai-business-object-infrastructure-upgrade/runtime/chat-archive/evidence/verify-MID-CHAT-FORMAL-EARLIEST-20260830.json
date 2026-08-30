@@ -1,0 +1,51 @@
+{
+  "result": "PASS",
+  "verification_mode": "independent_read_only",
+  "captured_at": "2026-08-30T09:25:02.958Z",
+  "environment": "production",
+  "base_url": "https://nocobase-app-production.up.railway.app",
+  "thread_id": "019e00b0-0a71-7770-807c-b9e6dd1f25d3",
+  "batch": "MID-CHAT-FORMAL-EARLIEST-20260830",
+  "source_file_sha256": "ea32fae1317697268c1fe39aa8f32754bc5069d6cf0272432b81c9d51c34ffb9",
+  "canonical_sha256": "9a5208223f3f75155a59898390fc3156826a96f30c575ada4ad4505c3c92a122",
+  "counts": {
+    "conversations": 1,
+    "messages": 2934,
+    "attachments": 16,
+    "ledgers": 1
+  },
+  "roles": {
+    "user": 245,
+    "assistant": 2689
+  },
+  "unique": {
+    "conversation_keys": 1,
+    "message_keys": 2934,
+    "source_message_ids": 2934,
+    "source_sequences": 2934,
+    "asset_keys": 16,
+    "source_attachment_ids": 16
+  },
+  "sequence": {
+    "minimum": 1,
+    "maximum": 2934
+  },
+  "content_bytes": 667073,
+  "attachment_bytes": 2282535,
+  "storage": {
+    "verified_objects": 16,
+    "verified_bytes": 2282535
+  },
+  "ledger": {
+    "status": "completed",
+    "expected_count": 2934,
+    "written_count": 2934,
+    "deduplicated_count": 0,
+    "failed_count": 0,
+    "attachment_count": 16
+  },
+  "mismatches": [],
+  "database_writes": 0,
+  "storage_writes": 0,
+  "secrets_recorded": false
+}
