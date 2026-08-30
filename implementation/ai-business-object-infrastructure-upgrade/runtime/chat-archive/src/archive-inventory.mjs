@@ -31,6 +31,11 @@ export function isPlatformInjectedLegacyUserText(text) {
 export function isVisibleUserMessage(payload) {
   if (payload?.role !== 'user') return false;
   const kinds = payload?.internal_chat_message_metadata_passthrough?.content_item_kinds;
+  const hasContent = (Array.isArray(payload.content) ? payload.content : []).some((block) => (
+    (block?.type === 'input_text' && typeof block.text === 'string' && block.text.length > 0)
+    || (block?.type === 'input_image' && typeof block.image_url === 'string' && block.image_url.length > 0)
+  ));
+  if (!hasContent) return false;
   if (Array.isArray(kinds) && kinds.length > 0) return kinds.some((kind) => String(kind).startsWith('user.'));
   const text = textBlocks(payload).join('\n');
   return !isPlatformInjectedLegacyUserText(text);
@@ -39,7 +44,7 @@ export function isVisibleUserMessage(payload) {
 export function isVisibleAssistantMessage(payload) {
   if (payload?.role !== 'assistant') return false;
   if (!Array.isArray(payload.content)) return false;
-  return payload.content.some((block) => block?.type === 'output_text' && typeof block.text === 'string');
+  return payload.content.some((block) => block?.type === 'output_text' && typeof block.text === 'string' && block.text.length > 0);
 }
 
 function inspectImageUrl(value) {

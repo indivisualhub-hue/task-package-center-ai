@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { analyzeArchiveFile, isPlatformInjectedLegacyUserText, isVisibleUserMessage } from '../src/archive-inventory.mjs';
+import { analyzeArchiveFile, isPlatformInjectedLegacyUserText, isVisibleAssistantMessage, isVisibleUserMessage } from '../src/archive-inventory.mjs';
 
 const threadId = '01a00000-0000-0000-0000-000000000001';
 
@@ -17,6 +17,9 @@ test('legacy platform envelopes are excluded while delegation remains user-visib
   assert.equal(isPlatformInjectedLegacyUserText('<codex_delegation><input>visible</input></codex_delegation>'), false);
   assert.equal(isVisibleUserMessage({ role: 'user', content: [{ type: 'input_text', text: '<codex_delegation>visible</codex_delegation>' }] }), true);
   assert.equal(isVisibleUserMessage({ role: 'user', content: [{ type: 'input_text', text: '<recommended_plugins>injected</recommended_plugins>' }] }), false);
+  assert.equal(isVisibleUserMessage({ role: 'user', content: [{ type: 'input_text', text: '' }] }), false);
+  assert.equal(isVisibleAssistantMessage({ role: 'assistant', content: [{ type: 'output_text', text: '' }] }), false);
+  assert.equal(isVisibleAssistantMessage({ role: 'assistant', content: [{ type: 'output_text', text: 'visible' }] }), true);
 });
 
 test('archive analysis counts only visible user and assistant messages and never returns their bodies', async () => {
@@ -29,6 +32,7 @@ test('archive analysis counts only visible user and assistant messages and never
     record('response_item', { type: 'message', role: 'user', content: [{ type: 'input_text', text: '<codex_delegation>VISIBLE_USER_MARKER</codex_delegation>' }] }),
     record('response_item', { type: 'message', role: 'user', internal_chat_message_metadata_passthrough: { content_item_kinds: ['user.text', 'user.image'] }, content: [{ type: 'input_text', text: 'VISIBLE_IMAGE_MARKER' }, { type: 'input_image', image_url: 'data:image/png;base64,aGVsbG8=', detail: 'auto' }] }),
     record('response_item', { type: 'message', role: 'assistant', phase: 'commentary', content: [{ type: 'output_text', text: 'VISIBLE_ASSISTANT_MARKER' }] }),
+    record('response_item', { type: 'message', role: 'assistant', phase: 'final_answer', content: [{ type: 'output_text', text: '' }] }),
     record('response_item', { type: 'message', role: 'developer', content: [{ type: 'input_text', text: 'HIDDEN_DEVELOPER_MARKER' }] }),
     record('response_item', { type: 'custom_tool_call_output', output: 'HIDDEN_TOOL_MARKER' }),
   ];
