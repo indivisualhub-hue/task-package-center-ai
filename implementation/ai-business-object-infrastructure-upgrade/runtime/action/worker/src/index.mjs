@@ -1,4 +1,4 @@
-import { handleV2, v2OpenApi } from './v2.mjs';
+import { handleV2, resolveRegistryEnvironment, v2OpenApi } from './v2.mjs';
 import { handleDataApi } from './data-api.mjs';
 import { handleUiApi } from './ui-api.mjs';
 import { SERVICE_VERSION } from './version.mjs';
@@ -16,6 +16,7 @@ export default {
         ok: true,
         version: SERVICE_VERSION,
         mode: 'shared_registry_business_object_rw',
+        environment: resolveRegistryEnvironment(env),
         registry_source: 'zt_ai_business_object_registry_v01',
         delete: true,
         system_admin: false,

@@ -10,12 +10,22 @@ import {
   getRegisteredOperationReceipt,
   projectRegisteredRecord,
   projectRegisteredFieldDisplayTitles,
+  resolveRegistryEnvironment,
+  resolveUpstreamBaseUrl,
   updateRegisteredObject,
 } from '../src/v2.mjs';
 import { ORDINARY_TEXT_CONTRACT, normalizeOrdinaryText } from '../src/text-policy.mjs';
 
 const env = { ACTION_API_KEY: 'action-test', NOCOBASE_API_KEY: 'nocobase-test' };
 const originalFetch = globalThis.fetch;
+
+test('formal runtime is the default and an explicit staging override remains available for controlled tests', () => {
+  assert.equal(resolveUpstreamBaseUrl().origin, 'https://nocobase-app-production.up.railway.app');
+  assert.equal(resolveRegistryEnvironment(), 'production');
+  assert.equal(resolveRegistryEnvironment({ REGISTRY_ENVIRONMENT: 'isolated_staging' }), 'isolated_staging');
+  assert.throws(() => resolveUpstreamBaseUrl({ NOCOBASE_BASE_URL: 'http://unsafe.example.test' }), /invalid_nocobase_base_url/);
+  assert.throws(() => resolveRegistryEnvironment({ REGISTRY_ENVIRONMENT: 'unknown' }), /invalid_registry_environment/);
+});
 
 test('ordinary text contract and validator share trim-aware UTF-16 code-unit boundaries', () => {
   const cases = [

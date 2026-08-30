@@ -5,6 +5,10 @@
   "compatibility_date": "2026-08-12",
   "workers_dev": true,
   "preview_urls": false,
+  "vars": {
+    "NOCOBASE_BASE_URL": "https://nocobase-app-production.up.railway.app",
+    "REGISTRY_ENVIRONMENT": "production"
+  },
   "secrets": {
     "required": ["ACTION_API_KEY", "NOCOBASE_API_KEY", "UNIFIED_API_READ_KEY"]
   }

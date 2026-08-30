@@ -4,7 +4,7 @@ import { uiApiPaths } from './ui-openapi.mjs';
 import { SERVICE_VERSION } from './version.mjs';
 import { ORDINARY_TEXT_CONTRACT, normalizeOrdinaryText, ordinaryTextContractFor } from './text-policy.mjs';
 
-const BASE_URL = 'https://nocobase-app-staging.up.railway.app';
+const DEFAULT_BASE_URL = 'https://nocobase-app-production.up.railway.app';
 const ROLE = 'chatgpt_action_task_rw_v01';
 const MAX_BODY = 1024 * 1024;
 const MAX_UPSTREAM_RESPONSE_BYTES = 500_000;
@@ -15,10 +15,23 @@ const fail = (code, status = 400, retryable = undefined) => { throw Object.assig
 const payloadData = (value) => value?.data?.data ?? value?.data ?? value;
 const payloadRows = (value) => Array.isArray(value?.data) ? value.data : Array.isArray(value?.data?.rows) ? value.data.rows : Array.isArray(value?.rows) ? value.rows : [];
 
+export function resolveUpstreamBaseUrl(env = {}) {
+  let url;
+  try { url = new URL(String(env.NOCOBASE_BASE_URL || DEFAULT_BASE_URL)); } catch { fail('invalid_nocobase_base_url', 500); }
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) fail('invalid_nocobase_base_url', 500);
+  return url;
+}
+
+export function resolveRegistryEnvironment(env = {}) {
+  const value = String(env.REGISTRY_ENVIRONMENT || 'production');
+  if (!['production', 'isolated_staging'].includes(value)) fail('invalid_registry_environment', 500);
+  return value;
+}
+
 async function upstream(path, env, { method = 'GET', body, maxResponseBytes = MAX_UPSTREAM_RESPONSE_BYTES } = {}) {
   let response;
   try {
-    response = await fetch(new URL(path, BASE_URL), {
+    response = await fetch(new URL(path, resolveUpstreamBaseUrl(env)), {
       method,
       headers: { Accept: 'application/json', Authorization: `Bearer ${env.NOCOBASE_API_KEY}`, 'X-Role': ROLE, 'X-Timezone': '+08:00', 'X-Locale': 'zh-CN', ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -40,7 +53,7 @@ async function upstream(path, env, { method = 'GET', body, maxResponseBytes = MA
 }
 
 async function context(env) {
-  const registry = await loadRuntimeRegistry((path) => upstream(path, env));
+  const registry = await loadRuntimeRegistry((path) => upstream(path, env), resolveRegistryEnvironment(env));
   return { env, registry };
 }
 

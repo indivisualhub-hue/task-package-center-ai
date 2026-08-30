@@ -31,10 +31,10 @@ function parseRow(row) {
   });
 }
 
-export async function loadRuntimeRegistry(upstream) {
+export async function loadRuntimeRegistry(upstream, environment = 'production') {
   const params = new URLSearchParams({
     page: '1', pageSize: '200', sort: 'object_type', fields: REGISTRY_FIELDS.join(','),
-    filter: JSON.stringify({ environment: 'isolated_staging', active: true }),
+    filter: JSON.stringify({ environment, active: true }),
   });
   const payload = await upstream(`/api/${REGISTRY_COLLECTION}:list?${params}`);
   const entries = rows(payload).map(parseRow);
