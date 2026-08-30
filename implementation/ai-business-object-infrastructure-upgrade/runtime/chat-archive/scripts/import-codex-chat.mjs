@@ -7,7 +7,7 @@ import {
   parseCodexVisibleExport,
   sha256,
 } from '../src/importer.mjs';
-import { adminToken, listAll, payloadData, request } from '../src/nocobase.mjs';
+import { adminToken, DATA_ENVIRONMENT, listAll, payloadData, request } from '../src/nocobase.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const evidenceDir = resolve(root, 'evidence');
@@ -171,7 +171,7 @@ const toCreate = {
 const dryRun = {
   result: conflicts.length ? 'CONFLICT' : 'PASS',
   mode: options.execute ? 'execute_requested' : 'dry_run',
-  environment: 'isolated-staging',
+  environment: DATA_ENVIRONMENT,
   source_file: basename(sourcePath),
   source_file_sha256: sourceSha,
   source_file_bytes: sourceBytes.length,
@@ -191,7 +191,9 @@ const dryRun = {
   planned_create: toCreate,
   conflicts,
   zero_write: !options.execute,
-  production: 0,
+  production_record_creates: options.execute && DATA_ENVIRONMENT === 'production'
+    ? Object.values(toCreate).reduce((total, count) => total + count, 0)
+    : 0,
   secrets_recorded: false,
 };
 if (!options.execute) {
@@ -333,7 +335,7 @@ for (const attachment of parsed.attachments) {
 const result = {
   result: 'PASS',
   mode: 'execute',
-  environment: 'isolated-staging',
+  environment: DATA_ENVIRONMENT,
   thread_id: parsed.thread_id,
   batch: options.batch,
   data_type: options.dataType,
@@ -353,7 +355,9 @@ const result = {
     ledgers: afterLedgers.filter((row) => row.data_type === options.dataType).length,
   },
   ordinary_ai_write_exposed: false,
-  production: 0,
+  production_record_creates: DATA_ENVIRONMENT === 'production'
+    ? toCreate.conversation + writtenMessages + writtenAttachments + 1
+    : 0,
   secrets_recorded: false,
 };
 mkdirSync(evidenceDir, { recursive: true });

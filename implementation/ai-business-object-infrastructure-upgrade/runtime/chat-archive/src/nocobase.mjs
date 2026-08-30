@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
 
-export const BASE_URL = 'https://nocobase-app-staging.up.railway.app';
-export const ADMIN_SERVICE = 'com.indivisual.nocobase.staging.20260809';
+export const BASE_URL = process.env.NOCOBASE_BASE_URL || 'https://nocobase-app-production.up.railway.app';
+export const ADMIN_SERVICE = process.env.NOCOBASE_ADMIN_KEYCHAIN_SERVICE || 'com.indivisual.nocobase.production.20260830';
+export const DATA_ENVIRONMENT = process.env.MIDDLE_PLATFORM_DATA_ENVIRONMENT || 'production';
 
 function secret(account) {
   return execFileSync('security', ['find-generic-password', '-s', ADMIN_SERVICE, '-a', account, '-w'], {
